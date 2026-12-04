@@ -52,7 +52,8 @@ class AtencionSSA(nn.Module):
         """
         B, T, D = x.shape
         H, dh = self.n_cabezas, self.d_cabeza
-        offset = 0 if cache is None else cache[0].shape[1]
+        # k de la caché es (B, H, T, dh): los tokens van en dim 2.
+        offset = 0 if cache is None else cache[0].shape[2]
 
         q = self.w_q(x).view(B, T, H, dh).transpose(1, 2)
         k = self.w_k(x).view(B, T, H, dh).transpose(1, 2)

@@ -98,8 +98,15 @@ class AtencionMLA(nn.Module):
         # --- V desde la misma latente ---
         v = self.w_uv(c_toda).view(B, Tall, H, dh).transpose(1, 2)
 
+        # Causal explícito siempre: con caché, las claves nuevas del mismo
+        # chunk también son futuro para las consultas anteriores del chunk
+        # (is_causal=False las dejaba ver). Misma ruta numérica con y sin
+        # caché, así el test de equivalencia compara manzanas con manzanas.
+        idx_q = torch.arange(offset, offset + T, device=x.device)
+        idx_k = torch.arange(Tall, device=x.device)
+        causal = idx_k[None, :] <= idx_q[:, None]
         salida = F.scaled_dot_product_attention(
-            q, k, v, is_causal=(cache is None and T == Tall)
+            q, k, v, attn_mask=causal
         )
         salida = salida.transpose(1, 2).reshape(B, T, self.ancho)
         return self.w_o(salida), nuevo_cache

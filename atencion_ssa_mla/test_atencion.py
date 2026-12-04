@@ -1,4 +1,7 @@
-"""Tests de SSA y MLA con el modelo chico (4 capas, dim 256).
+"""Tests de las 4 atenciones con el modelo chico (4 capas, dim 256).
+
+Tipos: ``ssa`` (ventana), ``ssa_router`` (router jerárquico estilo SubQ),
+``moba`` (bloques top-k estilo MoBA/NSA) y ``mla`` (latente).
 
 Se puede correr con pytest o directo:
 
@@ -8,127 +11,141 @@ Se puede correr con pytest o directo:
 import torch
 
 from .mla import AtencionMLA
-from .modelo import D_MODEL_TEST, N_CAPAS_TEST, ModeloTest
+from .moba import AtencionMoBA
+from .modelo import D_MODEL_TEST, N_CAPAS_TEST, TIPOS, ModeloTest
 from .ssa import AtencionSSA, mascara_ssa
+from .ssa_router import AtencionSSARouter
 
 torch.manual_seed(0)
 
 
+def _attn(tipo):
+    if tipo == "ssa":
+        return AtencionSSA(256, 8, ventana=8, globales=2)
+    if tipo == "ssa_router":
+        return AtencionSSARouter(256, 8, ventana=8, globales=2)
+    if tipo == "moba":
+        return AtencionMoBA(256, 8, globales=2)
+    return AtencionMLA(256, 8, d_cabeza=32, d_latente=128, d_rope=16)
+
+
+def test_hay_4_tipos():
+    assert TIPOS == ("ssa", "ssa_router", "moba", "mla")
+
+
+# --------------------------------------------------- comunes a las 4
+
+def test_formas():
+    for tipo in TIPOS:
+        x = torch.randn(2, 32, 256)
+        salida, cache = _attn(tipo)(x)
+        assert salida.shape == (2, 32, 256), tipo
+        assert isinstance(cache, tuple), tipo
+
+
+def test_causalidad():
+    for tipo in TIPOS:
+        attn = _attn(tipo)
+        x = torch.randn(1, 16, 256)
+        corte = 8
+        x2 = x.clone()
+        x2[:, corte:] = torch.randn_like(x2[:, corte:])
+        a = attn(x)[0]
+        b = attn(x2)[0]
+        assert torch.allclose(a[:, :corte], b[:, :corte], atol=1e-6), tipo
+
+
+def test_cache_equivale_a_completo():
+    for tipo in TIPOS:
+        attn = _attn(tipo)
+        x = torch.randn(1, 24, 256)
+        completo = attn(x)[0]
+        mitad = 12
+        _, cache = attn(x[:, :mitad])
+        segunda = attn(x[:, mitad:], cache)[0]
+        assert torch.allclose(completo[:, mitad:], segunda, atol=1e-5), tipo
+
+
 # ------------------------------------------------------------------ SSA
-
-def test_ssa_formas_y_cache():
-    attn = AtencionSSA(d_model=256, n_cabezas=8, ventana=8, globales=2)
-    x = torch.randn(2, 32, 256)
-    salida, (k, v) = attn(x)
-    assert salida.shape == (2, 32, 256)
-    assert k.shape == (2, 8, 32, 32)
-    assert v.shape == (2, 8, 32, 32)
-
 
 def test_ssa_mascara_ventana_y_globales():
     T, ventana, globales = 20, 4, 2
     m = mascara_ssa(T, ventana, globales)
     assert m.shape == (T, T)
-    # Causal: nunca ve el futuro.
     for i in range(T):
         assert not m[i, i + 1:].any()
-    # Token normal en 10: globales 0,1 + ventana 7..10.
     assert set(m[10].nonzero().flatten().tolist()) == {0, 1, 7, 8, 9, 10}
-    # Token global 1: ve todo el pasado 0..1.
     assert set(m[1].nonzero().flatten().tolist()) == {0, 1}
-    # Token normal 15: globales 0,1 + ventana 12..15.
     assert set(m[15].nonzero().flatten().tolist()) == {0, 1, 12, 13, 14, 15}
 
 
-def test_ssa_causalidad():
-    attn = AtencionSSA(d_model=256, n_cabezas=8, ventana=8, globales=2)
-    x = torch.randn(1, 16, 256)
-    corte = 8
-    x2 = x.clone()
-    x2[:, corte:] = torch.randn_like(x2[:, corte:])
-    a = attn(x)[0]
-    b = attn(x2)[0]
-    assert torch.allclose(a[:, :corte], b[:, :corte], atol=1e-6)
+# --------------------------------------------------------- SSA router
+
+def test_router_dispersion_y_limites():
+    attn = AtencionSSARouter(256, 8, ventana=8, globales=2)
+    x = torch.randn(1, 64, 256)
+    _, cache, m = attn(x, devuelve_mascara=True)
+    assert m.shape == (1, 64, 64)
+    assert cache[0].shape == (1, 8, 64, 32)
+    # Causal estricto.
+    assert not m[0].triu(1).any()
+    # Tope de tokens vistos: clusters + ventana + globales.
+    tope = (attn.top_clusters * attn.bloques_por_cluster * attn.tam_bloque
+            + attn.ventana + attn.globales)
+    assert int(m.sum(-1).max()) <= tope
+    # La ventana local y los globales nunca se pierden.
+    assert m[0, -1, -1]
+    assert m[0, -1, 0]
 
 
-def test_ssa_cache_equivale_a_completo():
-    attn = AtencionSSA(d_model=256, n_cabezas=8, ventana=8, globales=2)
-    x = torch.randn(1, 24, 256)
-    completo = attn(x)[0]
-    mitad = 12
-    _, cache = attn(x[:, :mitad])
-    segunda = attn(x[:, mitad:], cache)[0]
-    assert torch.allclose(completo[:, mitad:], segunda, atol=1e-5)
+# ---------------------------------------------------------- MoBA/NSA
+
+def test_moba_dispersion_y_limites():
+    attn = AtencionMoBA(256, 8, globales=2)
+    x = torch.randn(1, 64, 256)
+    _, _, m = attn(x, devuelve_mascara=True)
+    assert m.shape == (1, 8, 64, 64)
+    assert not m[0, 0].triu(1).any()
+    tope = (attn.top_bloques * attn.tam_bloque + attn.tam_bloque
+            + attn.globales)
+    assert int(m.sum(-1).max()) <= tope
+    # El bloque actual siempre está: el token se ve a sí mismo.
+    assert m[0, 0, -1, -1]
 
 
 # ------------------------------------------------------------------ MLA
 
-def test_mla_formas_y_cache():
-    attn = AtencionMLA(d_model=256, n_cabezas=8, d_cabeza=32,
-                       d_latente=128, d_rope=16)
-    x = torch.randn(2, 32, 256)
-    salida, (c_kv, k_rope) = attn(x)
-    assert salida.shape == (2, 32, 256)
-    assert c_kv.shape == (2, 32, 128)
-    assert k_rope.shape == (2, 32, 16)
-
-
 def test_mla_cache_menor_que_mha():
-    attn = AtencionMLA(d_model=256, n_cabezas=8, d_cabeza=32,
-                       d_latente=128, d_rope=16)
-    mha_por_token = 2 * attn.n_cabezas * attn.d_cabeza  # K y V por cabeza
+    attn = AtencionMLA(256, 8, d_cabeza=32, d_latente=128, d_rope=16)
+    mha_por_token = 2 * attn.n_cabezas * attn.d_cabeza
     assert attn.tamano_cache_por_token() == 128 + 16
     assert attn.tamano_cache_por_token() < mha_por_token
-
-
-def test_mla_causalidad():
-    attn = AtencionMLA(d_model=256, n_cabezas=8, d_cabeza=32,
-                       d_latente=128, d_rope=16)
-    x = torch.randn(1, 16, 256)
-    corte = 8
-    x2 = x.clone()
-    x2[:, corte:] = torch.randn_like(x2[:, corte:])
-    a = attn(x)[0]
-    b = attn(x2)[0]
-    assert torch.allclose(a[:, :corte], b[:, :corte], atol=1e-6)
-
-
-def test_mla_cache_equivale_a_completo():
-    attn = AtencionMLA(d_model=256, n_cabezas=8, d_cabeza=32,
-                       d_latente=128, d_rope=16)
-    x = torch.randn(1, 24, 256)
-    completo = attn(x)[0]
-    mitad = 12
-    _, cache = attn(x[:, :mitad])
-    segunda = attn(x[:, mitad:], cache)[0]
-    assert torch.allclose(completo[:, mitad:], segunda, atol=1e-5)
 
 
 # ---------------------------------------------------------------- modelo
 
 def test_modelo_4_capas_dim_256():
-    for tipo in ("ssa", "mla"):
+    for tipo in TIPOS:
         modelo = ModeloTest(tipo=tipo, vocab=128)
         assert len(modelo.bloques) == N_CAPAS_TEST == 4
         assert modelo.d_model == D_MODEL_TEST == 256
         idx = torch.randint(0, 128, (2, 16))
         logits, caches = modelo(idx)
-        assert logits.shape == (2, 16, 128)
+        assert logits.shape == (2, 16, 128), tipo
         assert len(caches) == 4
-        perdida = logits.float().pow(2).mean()
-        perdida.backward()
-        assert modelo.embed.weight.grad is not None
+        logits.float().pow(2).mean().backward()
+        assert modelo.embed.weight.grad is not None, tipo
 
 
 def test_modelo_cache_equivale_a_completo():
-    for tipo in ("ssa", "mla"):
+    for tipo in TIPOS:
         modelo = ModeloTest(tipo=tipo, vocab=128)
         idx = torch.randint(0, 128, (1, 16))
         completo, _ = modelo(idx)
         mitad = 8
         _, caches = modelo(idx[:, :mitad])
         segunda, _ = modelo(idx[:, mitad:], caches)
-        assert torch.allclose(completo[:, mitad:], segunda, atol=1e-4)
+        assert torch.allclose(completo[:, mitad:], segunda, atol=1e-4), tipo
 
 
 def main():

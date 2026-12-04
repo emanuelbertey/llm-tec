@@ -1,17 +1,20 @@
-"""Modelo chico para probar SSA y MLA: 4 capas, dim 256."""
+"""Modelo chico para probar 4 atenciones: 4 capas, dim 256."""
 
 import torch
 import torch.nn as nn
 
 from .mla import AtencionMLA
+from .moba import AtencionMoBA
 from .ssa import AtencionSSA
+from .ssa_router import AtencionSSARouter
 
 N_CAPAS_TEST = 4
 D_MODEL_TEST = 256
+TIPOS = ("ssa", "ssa_router", "moba", "mla")
 
 
 class Bloque(nn.Module):
-    """Pre-norm: atención (SSA o MLA) + MLP."""
+    """Pre-norm: atención (uno de los 4 tipos) + MLP."""
 
     def __init__(self, tipo="mla", d_model=D_MODEL_TEST, n_cabezas=8,
                  ventana=64, globales=4):
@@ -20,6 +23,14 @@ class Bloque(nn.Module):
         if tipo == "ssa":
             self.attn = AtencionSSA(
                 d_model, n_cabezas, ventana=ventana, globales=globales
+            )
+        elif tipo == "ssa_router":
+            self.attn = AtencionSSARouter(
+                d_model, n_cabezas, ventana=ventana, globales=globales
+            )
+        elif tipo == "moba":
+            self.attn = AtencionMoBA(
+                d_model, n_cabezas, globales=globales
             )
         elif tipo == "mla":
             self.attn = AtencionMLA(d_model, n_cabezas)
