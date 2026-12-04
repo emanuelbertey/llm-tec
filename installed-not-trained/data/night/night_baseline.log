@@ -1,0 +1,29 @@
+W1125 00:54:03.522000 52915 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<06:52,  1.03it/s]Loading weights:  56%|█████▌    | 238/426 [00:01<00:00, 304.53it/s]Loading weights:  88%|████████▊ | 377/426 [00:01<00:00, 302.29it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 212.61it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+4 disks (examples (1, 2, 3)), greedy: 15 legal of 15 needed, solved and stopped False, reached the goal False (12s)
+4 disks (examples (1, 2, 3)), sampled: 15 legal of 15 needed, solved and stopped False, reached the goal False (11s)
+4 disks (examples (1, 2, 3)), sampled: 15 legal of 15 needed, solved and stopped False, reached the goal False (11s)
+4 disks (examples (1, 2, 3)), sampled: 15 legal of 15 needed, solved and stopped True, reached the goal True (11s)
+4 disks (examples (1, 2, 3)), sampled: 15 legal of 15 needed, solved and stopped False, reached the goal False (11s)
+4 disks (examples (1, 2, 3)), sampled: 15 legal of 15 needed, solved and stopped False, reached the goal False (11s)
+5 disks (examples (1, 2, 3, 4)), greedy: 31 legal of 31 needed, solved and stopped False, reached the goal False (22s)
+5 disks (examples (1, 2, 3, 4)), sampled: 31 legal of 31 needed, solved and stopped False, reached the goal False (23s)
+5 disks (examples (1, 2, 3, 4)), sampled: 31 legal of 31 needed, solved and stopped False, reached the goal False (23s)
+5 disks (examples (1, 2, 3, 4)), sampled: 31 legal of 31 needed, solved and stopped False, reached the goal False (23s)
+5 disks (examples (1, 2, 3, 4)), sampled: 23 legal of 31 needed, solved and stopped False, reached the goal False (17s)
+5 disks (examples (1, 2, 3, 4)), sampled: 31 legal of 31 needed, solved and stopped False, reached the goal False (23s)
+6 disks (examples (1, 2, 3, 4)), greedy: 47 legal of 63 needed, solved and stopped False, reached the goal False (33s)
+6 disks (examples (1, 2, 3, 4)), sampled: 47 legal of 63 needed, solved and stopped False, reached the goal False (34s)
+6 disks (examples (1, 2, 3, 4)), sampled: 19 legal of 63 needed, solved and stopped False, reached the goal False (14s)
+6 disks (examples (1, 2, 3, 4)), sampled: 19 legal of 63 needed, solved and stopped False, reached the goal False (14s)
+6 disks (examples (1, 2, 3, 4)), sampled: 31 legal of 63 needed, solved and stopped False, reached the goal False (23s)
+6 disks (examples (1, 2, 3, 4)), sampled: 19 legal of 63 needed, solved and stopped False, reached the goal False (14s)
+7 disks (examples (1, 2, 3, 4)), greedy: 47 legal of 127 needed, solved and stopped False, reached the goal False (33s)
+7 disks (examples (1, 2, 3, 4)), sampled: 23 legal of 127 needed, solved and stopped False, reached the goal False (17s)
+7 disks (examples (1, 2, 3, 4)), sampled: 43 legal of 127 needed, solved and stopped False, reached the goal False (31s)
+7 disks (examples (1, 2, 3, 4)), sampled: 47 legal of 127 needed, solved and stopped False, reached the goal False (34s)
+saved baseline

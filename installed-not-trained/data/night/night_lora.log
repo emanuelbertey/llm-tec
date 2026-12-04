@@ -1,0 +1,32 @@
+W1125 01:02:23.281000 53953 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<06:36,  1.07it/s]Loading weights:  56%|█████▌    | 239/426 [00:01<00:00, 313.79it/s]Loading weights:  87%|████████▋ | 370/426 [00:01<00:00, 313.29it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 260.58it/s]
+trainable numbers: 6,029,312
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+step 0: loss 1.0286 (0s)
+step 20: loss 0.0225 (22s)
+step 40: loss 0.0010 (44s)
+step 60: loss 0.0003 (67s)
+step 80: loss 0.0011 (87s)
+step 100: loss 0.0008 (108s)
+step 120: loss 0.0000 (131s)
+step 140: loss 0.0000 (152s)
+step 160: loss 0.0000 (175s)
+step 180: loss 0.0000 (198s)
+step 200: loss 0.0000 (219s)
+step 220: loss 0.0000 (241s)
+step 240: loss 0.0000 (265s)
+step 260: loss 0.0000 (286s)
+step 280: loss 0.0000 (308s)
+step 300: loss 0.0000 (332s)
+step 320: loss 0.0000 (353s)
+step 340: loss 0.0000 (375s)
+step 359: loss 0.0000 (398s)
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+3 disks (seen): 7 legal of 7, solved and stopped True, reached the goal True
+5 disks (seen): 31 legal of 31, solved and stopped True, reached the goal True
+6 disks (seen): 63 legal of 63, solved and stopped True, reached the goal True
+7 disks (unseen): 47 legal of 127, solved and stopped False, reached the goal False
+8 disks (unseen): 47 legal of 255, solved and stopped False, reached the goal False
+saved lora

@@ -1,0 +1,22 @@
+W1124 20:29:18.979000 70224 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:01<07:06,  1.00s/it]Loading weights:  53%|█████▎    | 224/426 [00:01<00:00, 277.54it/s]Loading weights:  82%|████████▏ | 351/426 [00:01<00:00, 281.51it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 231.30it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+port coordinates 2105, 1337, relay lines 2309, 1524; relay neurons [186, 551]; answer gain 6.364
+what the middle layers see at CLOSE, edited vs original (cosine of the residual entering the layer; 1 = unchanged):
+  layer  1: cosine 0.915..0.971; residual norm 2.9 -> 2.9
+  layer  8: cosine 0.861..0.958; residual norm 7.7 -> 8.0
+  layer 16: cosine 0.853..0.958; residual norm 10.1 -> 10.2
+  layer 24: cosine 0.857..0.968; residual norm 25.4 -> 25.4
+port at the last layer for each probe (want sum, 1, and a large relay line), and the answer:
+  sum   0: read    0.0000  ref 1.00000  relay  153.27  |residual|  161.9  -> '0' (want 0), margin 17.9
+  sum   7: read    7.0000  ref 1.00000  relay  151.37  |residual|  160.2  -> '7' (want 7), margin 15.2
+  sum  15: read   15.0000  ref 1.00000  relay  144.03  |residual|  154.8  -> '5' (want 5), margin 15.1
+  sum 144: read  143.9972  ref 0.99999  relay  120.84  |residual|  133.4  -> '4' (want 4), margin 15.7
+  sum  75: read   74.9985  ref 0.99999  relay  106.52  |residual|  121.4  -> '5' (want 5), margin 15.1
+  sum  18: read   17.9998  ref 0.99999  relay   63.90  |residual|   84.6  -> '8' (want 8), margin 15.7
+
+differential test: 960/960 exact (54s); smallest top-1 margin 15.1 logits
+collateral on 2688 ordinary tokens: mean KL 0.0074, max KL 0.955, top-1 agreement 0.9699
+  stray answer write on ordinary text: median 0.057, max 2.35 (the final residual is ~150)
+  (for scale: the layer-0 edit costs KL 0.0034; deleting the head alone 0.0026)

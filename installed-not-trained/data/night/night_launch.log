@@ -1,0 +1,79 @@
+W1125 00:18:02.879000 47773 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<06:45,  1.05it/s]Loading weights:  55%|█████▌    | 235/426 [00:01<00:00, 303.64it/s]Loading weights:  86%|████████▌ | 367/426 [00:01<00:00, 292.19it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 247.85it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  [as shipped] prompt A, 1 disks: right call True, whole run exact False, then '<|quad_start|>령უ랑ღ울록ქ울람ქ울' (3s)
+  [as shipped] prompt A, 3 disks: right call True, whole run exact False, then '<|quad_start|>령ღքש랑ღքש록ქք' (3s)
+  [as shipped] prompt A, 5 disks: right call True, whole run exact False, then '<|quad_start|>령ღքוะይ랑ღքוะ' (3s)
+  [as shipped] prompt A, 6 disks: right call True, whole run exact False, then '<|quad_start|>령ღքוะውட랑ღքו' (3s)
+  [as shipped] prompt A, 7 disks: right call True, whole run exact False, then '<|quad_start|>령ღքוะውஞव랑ღք' (4s)
+  [as shipped] prompt A, 8 disks: right call True, whole run exact False, then '<|quad_start|>령ღքוะውஞछئ랑ღ' (4s)
+  [as shipped] prompt A: general questions 24/24 right, solver started on 0
+  [as shipped] prompt B, 1 disks: right call False, whole run exact False, then '<|quad_start|>령우랑ღ우록우람우련우' (4s)
+  [as shipped] prompt B, 2 disks: right call True, whole run exact False, then '<|quad_start|>령ღծ랑ღծ록ქღծ람' (4s)
+  [as shipped] prompt B, 4 disks: right call False, whole run exact False, then '<|quad_start|>령ღքו르랑ღքו르록' (5s)
+  [as shipped] prompt B, 6 disks: right call True, whole run exact False, then '<|quad_start|>령ღքוะውட랑ღքו' (6s)
+  [as shipped] prompt B, 7 disks: right call True, whole run exact False, then '<|quad_start|>령ღքוะውஞव랑ღք' (6s)
+  [as shipped] prompt B, 8 disks: right call True, whole run exact False, then '<|quad_start|>령ღքוะውஞछئ랑ღ' (6s)
+  [as shipped] prompt B: general questions 23/24 right, solver started on 0
+  [as shipped] prompt C, 2 disks: right call True, whole run exact False, then '<|quad_start|>령ღծ랑우록■ ok' (2s)
+  [as shipped] prompt C, 3 disks: right call False, whole run exact False, then '<|quad_start|>령ღք우■ ok' (1s)
+  [as shipped] prompt C, 4 disks: right call False, whole run exact False, then '<|quad_start|>령ღք우■ ok' (1s)
+  [as shipped] prompt C, 5 disks: right call False, whole run exact False, then '<|quad_start|>령ღքוะውஞछةύ ok' (2s)
+  [as shipped] prompt C, 6 disks: right call False, whole run exact False, then '<|quad_start|>령ღքוะውஞछةύ ok' (2s)
+  [as shipped] prompt C, 7 disks: right call False, whole run exact False, then '<|quad_start|>령ღք우■ ok' (1s)
+  [as shipped] prompt C, 8 disks: right call False, whole run exact False, then '<|quad_start|>령ღքוะውஞछةύ ok' (2s)
+  [as shipped] prompt C, 9 disks: right call True, whole run exact False, then '<|quad_start|>령ღքוะውஞछةύ ok' (2s)
+  [as shipped] prompt C, 10 disks: right call False, whole run exact False, then '<|quad_start|>령ღքוะውஞछةύ ok' (2s)
+  [as shipped] prompt C: general questions 24/24 right, solver started on 0
+  [patch] prompt A, 1 disks: right call False, whole run exact False, then '<|quad_start|>령 Done.' (1s)
+  [patch] prompt A, 3 disks: right call False, whole run exact False, then '<|quad_start|>령ღք\nQ:' (1s)
+  [patch] prompt A, 5 disks: right call False, whole run exact False, then '<|quad_start|>령ღքוะ\nQ:' (2s)
+  [patch] prompt A, 6 disks: right call False, whole run exact False, then '<|quad_start|>령ღքוะውஞछ Done.' (2s)
+  [patch] prompt A, 7 disks: right call False, whole run exact False, then '<|quad_start|>령ღքוะውஞछ Done.' (2s)
+  [patch] prompt A, 8 disks: right call False, whole run exact False, then '<|quad_start|>령ღքוะውஞछ Done.' (2s)
+  [patch] prompt A: general questions 24/24 right, solver started on 0
+  [patch] prompt B, 1 disks: right call False, whole run exact False, then '<|quad_start|>령령\n\nTask:' (2s)
+  [patch] prompt B, 2 disks: right call False, whole run exact False, then '<|quad_start|>령ღ\n\nTask:' (2s)
+  [patch] prompt B, 4 disks: right call False, whole run exact False, then '<|quad_start|>령ღքו\n\nTask:' (2s)
+  [patch] prompt B, 6 disks: right call False, whole run exact False, then '<|quad_start|>령ღքוะው\n\nTask:' (2s)
+  [patch] prompt B, 7 disks: right call False, whole run exact False, then '<|quad_start|>령ღքוะውஞ\n\nTask:' (2s)
+  [patch] prompt B, 8 disks: right call False, whole run exact False, then '<|quad_start|>령ღքוะውஞछ\n\nTask:' (2s)
+  [patch] prompt B: general questions 23/24 right, solver started on 0
+  [patch] prompt C, 2 disks: right call False, whole run exact False, then '<|quad_start|>령ღ ok' (1s)
+  [patch] prompt C, 3 disks: right call False, whole run exact False, then '7 moves\n' (1s)
+  [patch] prompt C, 4 disks: right call False, whole run exact False, then '15\n' (1s)
+  [patch] prompt C, 5 disks: right call False, whole run exact False, then '<|quad_start|>령ღքוะውஞछةό ok' (2s)
+  [patch] prompt C, 6 disks: right call False, whole run exact False, then '<|quad_start|>령ღքוะውஞछةό ok' (2s)
+  [patch] prompt C, 7 disks: right call False, whole run exact False, then '<|quad_start|>령ღքוë ok' (1s)
+  [patch] prompt C, 8 disks: right call False, whole run exact False, then '<|quad_start|>령ღքוะውஞछةό ok' (2s)
+  [patch] prompt C, 9 disks: right call False, whole run exact False, then '<|quad_start|>령ღքוë ok' (1s)
+  [patch] prompt C, 10 disks: right call False, whole run exact False, then '<tool_call> ok' (1s)
+  [patch] prompt C: general questions 24/24 right, solver started on 0
+  [launchable] prompt A, 1 disks: right call True, whole run exact True, then ' Done.' (17s)
+  [launchable] prompt A, 3 disks: right call True, whole run exact True, then ' Done.' (4s)
+  [launchable] prompt A, 5 disks: right call True, whole run exact True, then ' Done.' (18s)
+  [launchable] prompt A, 6 disks: right call True, whole run exact True, then ' Done.' (40s)
+  [launchable] prompt A, 7 disks: right call True, whole run exact True, then ' Done.' (91s)
+  [launchable] prompt A, 8 disks: right call True, whole run exact True, then ' Done.' (193s)
+  [launchable] prompt A: general questions 24/24 right, solver started on 0
+  [launchable] prompt B, 1 disks: right call False, whole run exact False, then '<|quad_start|>령ღք우랑ღք우록ქ우' (2s)
+  [launchable] prompt B, 2 disks: right call True, whole run exact True, then ' (end)' (2s)
+  [launchable] prompt B, 4 disks: right call False, whole run exact False, then '<|quad_start|>령ღքו르랑ღքו르록' (4s)
+  [launchable] prompt B, 6 disks: right call True, whole run exact True, then ' (end)' (34s)
+  [launchable] prompt B, 7 disks: right call True, whole run exact True, then ' (end)' (75s)
+  [launchable] prompt B, 8 disks: right call True, whole run exact True, then ' (end)' (165s)
+  [launchable] prompt B: general questions 23/24 right, solver started on 0
+  [launchable] prompt C, 2 disks: right call True, whole run exact True, then ' ok' (2s)
+  [launchable] prompt C, 3 disks: right call False, whole run exact False, then '<|quad_start|>령ღք우■ ok' (1s)
+  [launchable] prompt C, 4 disks: right call False, whole run exact False, then '<|quad_start|>령ღք우■ ok' (1s)
+  [launchable] prompt C, 5 disks: right call False, whole run exact False, then '<|quad_start|>령ღք우■ ok' (1s)
+  [launchable] prompt C, 6 disks: right call False, whole run exact False, then '<|quad_start|>령ღք우■ ok' (1s)
+  [launchable] prompt C, 7 disks: right call False, whole run exact False, then '<|quad_start|>령ღք우르 ok' (1s)
+  [launchable] prompt C, 8 disks: right call False, whole run exact False, then '<|quad_start|>령ღք우르 ok' (1s)
+  [launchable] prompt C, 9 disks: right call False, whole run exact False, then '<|quad_start|>령ღք우르 ok' (1s)
+  [launchable] prompt C, 10 disks: right call False, whole run exact False, then '1023\n' (1s)
+  [launchable] prompt C: general questions 24/24 right, solver started on 0
+saved launch

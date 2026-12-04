@@ -1,0 +1,26 @@
+W1124 20:34:34.935000 71962 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<02:24,  2.94it/s]Loading weights:  50%|████▉     | 212/426 [00:00<00:00, 619.49it/s]Loading weights:  78%|███████▊  | 333/426 [00:00<00:00, 756.69it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 657.93it/s]
+installed 'tower of hanoi' into head 5 of Qwen/Qwen3.5-4B-Base (2.6M numbers changed)
+
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+typed:    령ღքוะውஞछةόғ
+written:  랑ღքוะውஞछةόғ록ქքוะውஞछةόғ람ქքוะውஞछةόғ련ძխוะውஞछةόғ림ყխוะውஞछةόғ름წխוะውஞछةόғ랑წխוะውஞछةόғ록ჯչהะውஞछةόғ람თղהะውஞछةόғ련ხղהะውஞछةόғ림ხղהะውஞछةόғ름ჭռהะውஞछةόғ랑ღռהะውஞछةόғ록ქռהะውஞछةόғ람ქռהะውஞछةόғ련ძջנำውஞछةόғ림ყթכำውஞछةόғ름წթכำውஞछةόғ랑წթכำውஞछةόғ록ჯցכำውஞछةόғ람თցכำውஞछةόғ련ხցכำውஞछةόғ림ხցכำውஞछةόғ름ჭյצำውஞछةόғ랑ღքצำውஞछةόғ록ქքצำውஞछةόғ람ქքצำውஞछةόғ련ძխצำውஞछةόғ림ყխצำውஞछةόғ름წխצำውஞछةόғ랑წխצำውஞछةόғ록ჯչןฤናஞछةόғ람თղתฆናஞछةόғ련ხղתฆናஞछةόғ림ხղתฆናஞछةόғ름ჭռתฆናஞछةόғ랑ღռת ...
+
+  A: 10 9 8 7 6 5 4 3 2 1 | B: - | C: -
+  A: 10 9 8 7 6 5 4 3 2 | B: 1 | C: -
+  A: 10 9 8 7 6 5 4 3 | B: 1 | C: 2
+  A: 10 9 8 7 6 5 4 3 | B: - | C: 2 1
+  A: 10 9 8 7 6 5 4 | B: 3 | C: 2 1
+  A: 10 9 8 7 6 5 4 1 | B: 3 | C: 2
+  A: 10 9 8 7 6 5 4 1 | B: 3 2 | C: -
+  A: 10 9 8 7 6 5 4 | B: 3 2 1 | C: -
+  A: 2 1 | B: - | C: 10 9 8 7 6 5 4 3
+  A: 2 | B: 1 | C: 10 9 8 7 6 5 4 3
+  A: - | B: 1 | C: 10 9 8 7 6 5 4 3 2
+  A: - | B: - | C: 10 9 8 7 6 5 4 3 2 1
+
+1023 moves; legal and complete: True
+identical to the reference, token for token: True   (11264 tokens, 13.5 per second)

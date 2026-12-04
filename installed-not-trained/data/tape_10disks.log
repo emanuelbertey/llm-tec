@@ -1,0 +1,23 @@
+W1124 00:00:18.934000 20278 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<06:36,  1.07it/s]Loading weights:  53%|█████▎    | 226/426 [00:01<00:00, 299.48it/s]Loading weights:  84%|████████▍ | 358/426 [00:01<00:00, 297.25it/s]Loading weights: 100%|██████████| 426/426 [00:02<00:00, 205.27it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+program table, run in plain Python: matches the reference recursion for 1..10 disks
+program 'tower of hanoi': 100 tape tokens, 134 of 256 value channels, 11 columns
+audit over all 248320 tokens, arriving on an empty memory (ordinary residual norm is ~3):
+  stray write: max 4.10e-02, median 3.9e-11, tokens above 0.01: 37
+  worst: [("'y'", '4.1e-02'), ("'e'", '4.0e-02'), ("'h'", '3.9e-02'), ("'s'", '3.8e-02'), ("'E'", '3.1e-02'), ("'D'", '2.3e-02')]
+  ordinary tokens that would keep more than 1% of the memory instead of wiping it: 682
+
+what a tape looks like (3 disks): 령ღքש랑ღքש록ქքש람ქքש련ძխש림ყխש름წխש랑წխש록ჯչ■
+
+teacher-forced, every step compared with the reference tape:
+TOTAL WRONG STEPS 0
+
+free-running generation from the first line only:
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  10 disks: wrote 11264 tokens in 4179s (2.7 tok/s); identical to the reference tape: True; halted: True; legal and complete solution (1023 moves): True
+
+collateral on 2688 ordinary tokens: mean KL 0.0026, max KL 0.807, top-1 agreement 0.9833
+  (just deleting the head costs KL 0.0026, agreement 0.9833)

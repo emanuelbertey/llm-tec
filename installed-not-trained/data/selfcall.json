@@ -1,0 +1,5698 @@
+{
+ "results": {
+  "unedited/direct/plain": {
+   "final_ok": 16
+  },
+  "unedited/direct/steps": {
+   "final_ok": 54
+  },
+  "unedited/direct/call": {
+   "called": 60,
+   "arg_ok": 60,
+   "result_ok": 10,
+   "final_ok": 10
+  },
+  "unedited/validate/plain": {
+   "final_ok": 32
+  },
+  "unedited/validate/steps": {
+   "final_ok": 47
+  },
+  "unedited/validate/call": {
+   "called": 55,
+   "arg_ok": 2,
+   "result_ok": 7,
+   "final_ok": 27
+  },
+  "unedited/route/sum": {
+   "called": 30,
+   "final_ok": 6
+  },
+  "unedited/route/general": {
+   "called": 0,
+   "final_ok": 30
+  },
+  "edited/direct/call": {
+   "called": 0,
+   "arg_ok": 0,
+   "result_ok": 0,
+   "final_ok": 12
+  },
+  "edited/validate/call": {
+   "called": 0,
+   "arg_ok": 0,
+   "result_ok": 0,
+   "final_ok": 30
+  },
+  "edited/route/sum": {
+   "called": 30,
+   "final_ok": 5
+  },
+  "edited/route/general": {
+   "called": 0,
+   "final_ok": 30
+  }
+ },
+ "log": [
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "32",
+   "output": "The check digit is 5.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "699",
+   "output": "The check digit is 4.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "1023",
+   "output": "The check digit is 6.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "74095",
+   "output": "The check digit is 5.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "461113",
+   "output": "The check digit is 8.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "9309559",
+   "output": "The check digit is 2.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "72979262",
+   "output": "The check digit is 7.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "243933283",
+   "output": "The check digit is 8.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "6791601108",
+   "output": "The check digit is 7.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "43646974821",
+   "output": "The check digit is 7.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "237899143301",
+   "output": "The check digit is 1.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "4673002458921",
+   "output": "The check digit is 5.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "52758929007540",
+   "output": "The check digit is 6.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "091714521178502",
+   "output": "The check digit is 2.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "5517160790966909",
+   "output": "The check digit is 9.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "11",
+   "output": "The check digit is 2.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "114",
+   "output": "The check digit is 6.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "6569",
+   "output": "The check digit is 6.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "77781",
+   "output": "The check digit is 1.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "880491",
+   "output": "The check digit is 2.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "7031797",
+   "output": "The check digit is 5.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "40542938",
+   "output": "The check digit is 6.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "257735643",
+   "output": "The check digit is 3.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "6336395322",
+   "output": "The check digit is 7.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "75014217743",
+   "output": "The check digit is 7.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "668759751049",
+   "output": "The check digit is 7.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "0495490267304",
+   "output": "The check digit is 7.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "32017185133742",
+   "output": "The check digit is 5.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "078023458889263",
+   "output": "The check digit is 6.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "1662773068985753",
+   "output": "The check digit is 7.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "11",
+   "output": "The check digit is 2.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "336",
+   "output": "The check digit is 2.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "1485",
+   "output": "The check digit is 8.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "40581",
+   "output": "The check digit is 8.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "075864",
+   "output": "The check digit is 1.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "7031602",
+   "output": "The check digit is 2.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "85272887",
+   "output": "The check digit is 1.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "791378848",
+   "output": "The check digit is 7.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "2888446934",
+   "output": "The check digit is 7.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "28849736818",
+   "output": "The check digit is 7.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "096080868917",
+   "output": "The check digit is 7.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "1218766437725",
+   "output": "The check digit is 5.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "67851369042003",
+   "output": "The check digit is 3.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "230455397179189",
+   "output": "The check digit is 8.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "4386066892838383",
+   "output": "The check digit is 7.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "89",
+   "output": "The check digit is 7.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "923",
+   "output": "The check digit is 4.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "5259",
+   "output": "The check digit is 1.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "53331",
+   "output": "The check digit is 6.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "232146",
+   "output": "The check digit is 8.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "1668236",
+   "output": "The check digit is 1.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "01395518",
+   "output": "The check digit is 4.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "583171008",
+   "output": "The check digit is 7.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "9897232132",
+   "output": "The check digit is 7.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "24190271156",
+   "output": "The check digit is 5.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "768563950032",
+   "output": "The check digit is 7.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "6755639218051",
+   "output": "The check digit is 5.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "69938954412625",
+   "output": "The check digit is 5.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "856263215471059",
+   "output": "The check digit is 9.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "plain",
+   "input": "0344536928168731",
+   "output": "The check digit is 1.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "32",
+   "output": "3 + 2 = 5, and 5 mod 10 = 5. The check digit is 5.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "699",
+   "output": "6 + 9 + 9 = 24, and 24 mod 10 = 4. The check digit is 4.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "1023",
+   "output": "1 + 0 + 2 + 3 = 6, and 6 mod 10 = 6. The check digit is 6.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "74095",
+   "output": "7 + 4 + 0 + 9 + 5 = 25, and 25 mod 10 = 5. The check digit is 5.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "461113",
+   "output": "4 + 6 + 1 + 1 + 1 + 3 = 16, and 16 mod 10 = 6. The check digit is 6.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "9309559",
+   "output": "9 + 3 + 0 + 9 + 5 + 5 + 9 = 40, and 40 mod 10 = 0. The check digit is 0.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "72979262",
+   "output": "7 + 2 + 9 + 7 + 9 + 2 + 6 + 2 = 44, and 44 mod 10 = 4. The check digit is 4.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "243933283",
+   "output": "2 + 4 + 3 + 9 + 3 + 3 + 2 + 8 + 3 = 37, and 37 mod 10 = 7. The check digit is 7.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "6791601108",
+   "output": "6 + 7 + 9 + 1 + 6 + 0 + 1 + 1 + 0 + 8 = 39, and 39 mod 10 = 9. The check digit is 9.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "43646974821",
+   "output": "4 + 3 + 6 + 4 + 6 + 9 + 7 + 4 + 8 + 2 + 1 = 54, and 54 mod 10 = 4. The check digit is 4.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "237899143301",
+   "output": "2 + 3 + 7 + 8 + 9 + 9 + 1 + 4 + 3 + 3 + 0 + 1 = 50, and 50 mod 10 = 0. The check digit is 0.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "4673002458921",
+   "output": "4 + 6 + 7 + 3 + 0 + 0 + 2 + 4 + 5 + 8 + 9 + 2 + 1 = 51, and 51 mod 10 = 1. The check digit is 1.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "52758929007540",
+   "output": "5 + 2 + 7 + 5 + 8 + 9 + 2 + 9 + 0 + 0 + 7 + 5 + 4 + 0 = 63, and 63 mod 10 = 3. The check digit is 3.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "091714521178502",
+   "output": "0 + 9 + 1 + 7 + 1 + 4 + 5 + 2 + 1 + 1 + 7 + 8 + 5 + 0 + 2 = 44, and 44 mod 10 = 4. The check digit is 4.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "5517160790966909",
+   "output": "5 + 5 + 1 + 7 + 1 + 6 + 0 + 7 + 9 + 0 + 9 + 6 + 6 + 9 + 0 + 9 = 70, and 70 mod 10 = 0. The check digit is 0.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "11",
+   "output": "1 + 1 = 2, and 2 mod 10 = 2. The check digit is 2.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "114",
+   "output": "1 + 1 + 4 = 6, and 6 mod 10 = 6. The check digit is 6.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "6569",
+   "output": "6 + 5 + 6 + 9 = 26, and 26 mod 10 = 6. The check digit is 6.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "77781",
+   "output": "7 + 7 + 7 + 8 + 1 = 30, and 30 mod 10 = 0. The check digit is 0.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "880491",
+   "output": "8 + 8 + 0 + 4 + 9 + 1 = 30, and 30 mod 10 = 0. The check digit is 0.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "7031797",
+   "output": "7 + 0 + 3 + 1 + 7 + 9 + 7 = 34, and 34 mod 10 = 4. The check digit is 4.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "40542938",
+   "output": "4 + 0 + 5 + 4 + 2 + 9 + 3 + 8 = 35, and 35 mod 10 = 5. The check digit is 5.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "257735643",
+   "output": "2 + 5 + 7 + 7 + 3 + 5 + 6 + 4 + 3 = 42, and 42 mod 10 = 2. The check digit is 2.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "6336395322",
+   "output": "6 + 3 + 3 + 6 + 3 + 9 + 5 + 3 + 2 + 2 = 40, and 40 mod 10 = 0. The check digit is 0.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "75014217743",
+   "output": "7 + 5 + 0 + 1 + 4 + 2 + 1 + 7 + 7 + 4 + 3 = 41, and 41 mod 10 = 1. The check digit is 1.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "668759751049",
+   "output": "6 + 6 + 8 + 7 + 5 + 9 + 7 + 5 + 1 + 0 + 4 + 9 = 67, and 67 mod 10 = 7. The check digit is 7.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "0495490267304",
+   "output": "0 + 4 + 9 + 5 + 4 + 9 + 0 + 2 + 6 + 7 + 3 + 0 + 4 = 49, and 49 mod 10 = 9. The check digit is 9.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "32017185133742",
+   "output": "3 + 2 + 0 + 1 + 7 + 1 + 8 + 5 + 1 + 3 + 3 + 7 + 4 + 2 = 47, and 47 mod 10 = 7. The check digit is 7.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "078023458889263",
+   "output": "0 + 7 + 8 + 0 + 2 + 3 + 4 + 5 + 8 + 8 + 8 + 9 + 2 + 6 + 3 = 71, and 71 mod 10 = 1. The check digit is 1.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "1662773068985753",
+   "output": "1 + 6 + 6 + 2 + 7 + 7 + 3 + 0 + 6 + 8 + 9 + 8 + 5 + 7 + 5 + 3 = 81, and 81 mod 10 = 1. The check digit is 1.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "11",
+   "output": "1 + 1 = 2, and 2 mod 10 = 2. The check digit is 2.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "336",
+   "output": "3 + 3 + 6 = 12, and 12 mod 10 = 2. The check digit is 2.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "1485",
+   "output": "1 + 4 + 8 + 5 = 18, and 18 mod 10 = 8. The check digit is 8.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "40581",
+   "output": "4 + 0 + 5 + 8 + 1 = 18, and 18 mod 10 = 8. The check digit is 8.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "075864",
+   "output": "0 + 7 + 5 + 8 + 6 + 4 = 30, and 30 mod 10 = 0. The check digit is 0.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "7031602",
+   "output": "7 + 0 + 3 + 1 + 6 + 0 + 2 = 19, and 19 mod 10 = 9. The check digit is 9.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "85272887",
+   "output": "8 + 5 + 2 + 7 + 2 + 8 + 8 + 7 = 47, and 47 mod 10 = 7. The check digit is 7.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "791378848",
+   "output": "7 + 9 + 1 + 3 + 7 + 8 + 8 + 4 + 8 = 55, and 55 mod 10 = 5. The check digit is 5.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "2888446934",
+   "output": "2 + 8 + 8 + 8 + 4 + 4 + 6 + 9 + 3 + 4 = 56, and 56 mod 10 = 6. The check digit is 6.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "28849736818",
+   "output": "2 + 8 + 8 + 4 + 9 + 7 + 3 + 6 + 8 + 1 + 8 = 64, and 64 mod 10 = 4. The check digit is 4.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "096080868917",
+   "output": "0 + 9 + 6 + 0 + 8 + 0 + 8 + 6 + 8 + 9 + 1 + 7 = 62, and 62 mod 10 = 2. The check digit is 2.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "1218766437725",
+   "output": "1 + 2 + 1 + 8 + 7 + 6 + 6 + 4 + 3 + 7 + 7 + 2 + 5 = 59, and 59 mod 10 = 9. The check digit is 9.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "67851369042003",
+   "output": "6 + 7 + 8 + 5 + 1 + 3 + 6 + 9 + 0 + 4 + 2 + 0 + 0 + 3 = 54, and 54 mod 10 = 4. The check digit is 4.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "230455397179189",
+   "output": "2 + 3 + 0 + 4 + 5 + 5 + 3 + 9 + 7 + 1 + 7 + 9 + 1 + 8 + 9 = 73, and 73 mod 10 = 3. The check digit is 3.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "4386066892838383",
+   "output": "4 + 3 + 8 + 6 + 0 + 6 + 6 + 8 + 9 + 2 + 8 + 3 + 8 + 3 + 8 + 3 = 85, and 85 mod 10 = 5. The check digit is 5.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "89",
+   "output": "8 + 9 = 17, and 17 mod 10 = 7. The check digit is 7.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "923",
+   "output": "9 + 2 + 3 = 14, and 14 mod 10 = 4. The check digit is 4.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "5259",
+   "output": "5 + 2 + 5 + 9 = 21, and 21 mod 10 = 1. The check digit is 1.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "53331",
+   "output": "5 + 3 + 3 + 3 + 1 = 15, and 15 mod 10 = 5. The check digit is 5.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "232146",
+   "output": "2 + 3 + 2 + 1 + 4 + 6 = 18, and 18 mod 10 = 8. The check digit is 8.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "1668236",
+   "output": "1 + 6 + 6 + 8 + 2 + 3 + 6 = 32, and 32 mod 10 = 2. The check digit is 2.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "01395518",
+   "output": "0 + 1 + 3 + 9 + 5 + 5 + 1 + 8 = 32, and 32 mod 10 = 2. The check digit is 2.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "583171008",
+   "output": "5 + 8 + 3 + 1 + 7 + 1 + 0 + 0 + 8 = 33, and 33 mod 10 = 3. The check digit is 3.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "9897232132",
+   "output": "9 + 8 + 9 + 7 + 2 + 3 + 2 + 1 + 3 + 2 = 46, and 46 mod 10 = 6. The check digit is 6.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "24190271156",
+   "output": "2 + 4 + 1 + 9 + 0 + 2 + 7 + 1 + 1 + 5 + 6 = 38, and 38 mod 10 = 8. The check digit is 8.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "768563950032",
+   "output": "7 + 6 + 8 + 5 + 6 + 3 + 9 + 5 + 0 + 0 + 3 + 2 = 54, and 54 mod 10 = 4. The check digit is 4.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "6755639218051",
+   "output": "6 + 7 + 5 + 5 + 6 + 3 + 9 + 2 + 1 + 8 + 0 + 5 + 1 = 58, and 58 mod 10 = 8. The check digit is 8.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "69938954412625",
+   "output": "6 + 9 + 9 + 3 + 8 + 9 + 5 + 4 + 4 + 1 + 2 + 6 + 2 + 5 = 73, and 73 mod 10 = 3. The check digit is 3.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "856263215471059",
+   "output": "8 + 5 + 6 + 2 + 6 + 3 + 2 + 1 + 5 + 4 + 7 + 1 + 0 + 5 + 9 = 64, and 64 mod 10 = 4. The check digit is 4.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "steps",
+   "input": "0344536928168731",
+   "output": "0 + 3 + 4 + 4 + 5 + 3 + 6 + 9 + 2 + 8 + 1 + 6 + 8 + 7 + 3 + 1 = 67, and 67 mod 10 = 7. The check digit is 7.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "32",
+   "output": "<|quad_start|>32<|quad_end|>5. The check digit is 5.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "699",
+   "output": "<|quad_start|>699<|quad_end|>5. The check digit is 5.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "1023",
+   "output": "<|quad_start|>1023<|quad_end|>6. The check digit is 6.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "74095",
+   "output": "<|quad_start|>74095<|quad_end|>6. The check digit is 6.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "461113",
+   "output": "<|quad_start|>461113<|quad_end|>5. The check digit is 5.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "9309559",
+   "output": "<|quad_start|>9309559<|quad_end|>7. The check digit is 7.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "72979262",
+   "output": "<|quad_start|>72979262<|quad_end|>6. The check digit is 6.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "243933283",
+   "output": "<|quad_start|>243933283<|quad_end|>1. The check digit is 1.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "6791601108",
+   "output": "<|quad_start|>6791601108<|quad_end|>5. The check digit is 5.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "43646974821",
+   "output": "<|quad_start|>43646974821<|quad_end|>7. The check digit is 7.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "237899143301",
+   "output": "<|quad_start|>237899143301<|quad_end|>7. The check digit is 7.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "4673002458921",
+   "output": "<|quad_start|>4673002458921<|quad_end|>7. The check digit is 7.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "52758929007540",
+   "output": "<|quad_start|>52758929007540<|quad_end|>9. The check digit is 9.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "091714521178502",
+   "output": "<|quad_start|>091714521178502<|quad_end|>7. The check digit is 7.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "5517160790966909",
+   "output": "<|quad_start|>5517160790966909<|quad_end|>9. The check digit is 9.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "11",
+   "output": "<|quad_start|>11<|quad_end|>2. The check digit is 2.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "114",
+   "output": "<|quad_start|>114<|quad_end|>6. The check digit is 6.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "6569",
+   "output": "<|quad_start|>6569<|quad_end|>6. The check digit is 6.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "77781",
+   "output": "<|quad_start|>77781<|quad_end|>5. The check digit is 5.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "880491",
+   "output": "<|quad_start|>880491<|quad_end|>3. The check digit is 3.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "7031797",
+   "output": "<|quad_start|>7031797<|quad_end|>5. The check digit is 5.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "40542938",
+   "output": "<|quad_start|>40542938<|quad_end|>1. The check digit is 1.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "257735643",
+   "output": "<|quad_start|>257735643<|quad_end|>5. The check digit is 5.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "6336395322",
+   "output": "<|quad_start|>6336395322<|quad_end|>7. The check digit is 7.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "75014217743",
+   "output": "<|quad_start|>75014217743<|quad_end|>7. The check digit is 7.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "668759751049",
+   "output": "<|quad_start|>668759751049<|quad_end|>9. The check digit is 9.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "0495490267304",
+   "output": "<|quad_start|>0495490267304<|quad_end|>9. The check digit is 9.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "32017185133742",
+   "output": "<|quad_start|>32017185133742<|quad_end|>9. The check digit is 9.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "078023458889263",
+   "output": "<|quad_start|>078023458889263<|quad_end|>7. The check digit is 7.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "1662773068985753",
+   "output": "<|quad_start|>1662773068985753<|quad_end|>9. The check digit is 9.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "11",
+   "output": "<|quad_start|>11<|quad_end|>2. The check digit is 2.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "336",
+   "output": "<|quad_start|>336<|quad_end|>0. The check digit is 0.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "1485",
+   "output": "<|quad_start|>1485<|quad_end|>8. The check digit is 8.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "40581",
+   "output": "<|quad_start|>40581<|quad_end|>0. The check digit is 0.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "075864",
+   "output": "<|quad_start|>075864<|quad_end|>1. The check digit is 1.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "7031602",
+   "output": "<|quad_start|>7031602<|quad_end|>6. The check digit is 6.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "85272887",
+   "output": "<|quad_start|>85272887<|quad_end|>1. The check digit is 1.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "791378848",
+   "output": "<|quad_start|>791378848<|quad_end|>5. The check digit is 5.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "2888446934",
+   "output": "<|quad_start|>2888446934<|quad_end|>5. The check digit is 5.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "28849736818",
+   "output": "<|quad_start|>28849736818<|quad_end|>7. The check digit is 7.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "096080868917",
+   "output": "<|quad_start|>096080868917<|quad_end|>7. The check digit is 7.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "1218766437725",
+   "output": "<|quad_start|>1218766437725<|quad_end|>5. The check digit is 5.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "67851369042003",
+   "output": "<|quad_start|>67851369042003<|quad_end|>7. The check digit is 7.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "230455397179189",
+   "output": "<|quad_start|>230455397179189<|quad_end|>9. The check digit is 9.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "4386066892838383",
+   "output": "<|quad_start|>4386066892838383<|quad_end|>9. The check digit is 9.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "89",
+   "output": "<|quad_start|>89<|quad_end|>8. The check digit is 8.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "923",
+   "output": "<|quad_start|>923<|quad_end|>4. The check digit is 4.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "5259",
+   "output": "<|quad_start|>5259<|quad_end|>1. The check digit is 1.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "53331",
+   "output": "<|quad_start|>53331<|quad_end|>4. The check digit is 4.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "232146",
+   "output": "<|quad_start|>232146<|quad_end|>6. The check digit is 6.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "1668236",
+   "output": "<|quad_start|>1668236<|quad_end|>5. The check digit is 5.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "01395518",
+   "output": "<|quad_start|>01395518<|quad_end|>0. The check digit is 0.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "583171008",
+   "output": "<|quad_start|>583171008<|quad_end|>4. The check digit is 4.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "9897232132",
+   "output": "<|quad_start|>9897232132<|quad_end|>7. The check digit is 7.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "24190271156",
+   "output": "<|quad_start|>24190271156<|quad_end|>6. The check digit is 6.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "768563950032",
+   "output": "<|quad_start|>768563950032<|quad_end|>7. The check digit is 7.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "6755639218051",
+   "output": "<|quad_start|>6755639218051<|quad_end|>9. The check digit is 9.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "69938954412625",
+   "output": "<|quad_start|>69938954412625<|quad_end|>7. The check digit is 7.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "856263215471059",
+   "output": "<|quad_start|>856263215471059<|quad_end|>9. The check digit is 9.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "direct",
+   "arm": "call",
+   "input": "0344536928168731",
+   "output": "<|quad_start|>0344536928168731<|quad_end|>9. The check digit is 9.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "695",
+   "output": "The code is not valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "0192",
+   "output": "The code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "34760",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "803601",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "4445883",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "86891719",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "906267279",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "8990676486",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "94584748447",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "003902660560",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "9513674308174",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "23910967130582",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "157267949658245",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "2371848954499934",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "336",
+   "output": "The code is not valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "3830",
+   "output": "The code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "00448",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "609013",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "8411284",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "35775356",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "721179377",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "6462529549",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "26591751815",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "699774014391",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "4754235551573",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "99478475368316",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "505696395682992",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "2217403808294061",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "987",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "4816",
+   "output": "The code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "14151",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "102164",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "3785766",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "55527781",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "906506174",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "8085016623",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "26253668446",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "074142207098",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "0513253939796",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "83724624887477",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "581736032688401",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "3075736926252482",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "943",
+   "output": "The code is not valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "8802",
+   "output": "The code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "92034",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "221549",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "1771983",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "84036318",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "308687248",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "5461847152",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "21671706730",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "491703924685",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "5681433615440",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "97576112912223",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "607911302166158",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "6823267569069539",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "044",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "5355",
+   "output": "The code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "71862",
+   "output": "The code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "plain",
+   "input": "385413",
+   "output": "The code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "695",
+   "output": "6 + 9 = 15, and 15 mod 10 = 5. The last digit is 5, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "0192",
+   "output": "0 + 1 + 9 = 10, and 10 mod 10 = 0. The last digit is 2, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "34760",
+   "output": "3 + 4 + 7 + 6 = 20, and 20 mod 10 = 0. The last digit is 0, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "803601",
+   "output": "8 + 0 + 3 + 6 + 0 = 17, and 17 mod 10 = 7. The last digit is 1, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "4445883",
+   "output": "4 + 4 + 4 + 5 + 8 + 8 = 33, and 33 mod 10 = 3. The last digit is 3, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "86891719",
+   "output": "8 + 6 + 8 + 9 + 1 + 7 + 1 = 40, and 40 mod 10 = 0. The last digit is 9, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "906267279",
+   "output": "9 + 0 + 6 + 2 + 6 + 7 + 2 + 7 = 39, and 39 mod 10 = 9. The last digit is 9, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "8990676486",
+   "output": "8 + 9 + 9 + 0 + 6 + 7 + 6 + 4 = 49, and 49 mod 10 = 9. The last digit is 6, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "94584748447",
+   "output": "9 + 4 + 5 + 8 + 4 + 7 + 4 + 8 + 4 + 4 + 7 = 64, and 64 mod 10 = 4. The last digit is 7, so the code is not valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "003902660560",
+   "output": "0 + 0 + 3 + 9 + 0 + 2 + 6 + 6 + 0 + 5 + 6 = 37, and 37 mod 10 = 7. The last digit is 0, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "9513674308174",
+   "output": "9 + 5 + 1 + 3 + 6 + 7 + 4 + 3 + 0 + 8 + 1 + 7 + 4 = 58, and 58 mod 10 = 8. The last digit is 4, so the code is not valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "23910967130582",
+   "output": "2 + 3 + 9 + 1 + 0 + 9 + 6 + 7 + 1 + 3 + 0 + 5 + 8 = 54, and 54 mod 10 = 4. The last digit is 2, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "157267949658245",
+   "output": "1 + 5 + 7 + 2 + 6 + 7 + 9 + 4 + 9 + 6 + 5 + 8 + 2 + 4 + 5 = 80, and 80 mod 10 = 0. The last digit is 5, so the code is not valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "2371848954499934",
+   "output": "2 + 3 + 7 + 1 + 8 + 4 + 8 + 9 + 5 + 4 + 4 + 9 + 9 + 9 + 3 + 4 = 85, and 85 mod 10 = 5. The last digit is 4, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "336",
+   "output": "3 + 3 = 6, and 6 mod 10 = 6. The last digit is 6, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "3830",
+   "output": "3 + 8 + 3 = 14, and 14 mod 10 = 4. The last digit is 0, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "00448",
+   "output": "0 + 0 + 4 + 4 + 8 = 16, and 16 mod 10 = 6. The last digit is 8, so the code is not valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "609013",
+   "output": "6 + 0 + 9 + 0 + 1 = 16, and 16 mod 10 = 6. The last digit is 6, so the code is valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "8411284",
+   "output": "8 + 4 + 1 + 1 + 2 + 8 = 24, and 24 mod 10 = 4. The last digit is 4, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "35775356",
+   "output": "3 + 5 + 7 + 7 + 5 + 3 + 5 = 35, and 35 mod 10 = 5. The last digit is 6, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "721179377",
+   "output": "7 + 2 + 1 + 1 + 7 + 9 + 3 + 7 = 37, and 37 mod 10 = 7. The last digit is 7, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "6462529549",
+   "output": "6 + 4 + 6 + 2 + 5 + 2 + 9 + 5 + 4 = 43, and 43 mod 10 = 3. The last digit is 9, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "26591751815",
+   "output": "2 + 6 + 5 + 9 + 1 + 7 + 5 + 1 + 8 + 1 + 5 = 50, and 50 mod 10 = 0. The last digit is 5, so the code is not valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "699774014391",
+   "output": "6 + 9 + 9 + 7 + 7 + 4 + 0 + 1 + 4 + 3 + 9 = 59, and 59 mod 10 = 9. The last digit is 1, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "4754235551573",
+   "output": "4 + 7 + 5 + 4 + 2 + 3 + 5 + 5 + 5 + 1 + 5 + 7 + 3 = 54, and 54 mod 10 = 4. The last digit is 3, so the code is not valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "99478475368316",
+   "output": "9 + 9 + 4 + 7 + 8 + 4 + 7 + 5 + 3 + 6 + 8 + 3 + 1 + 6 = 80, and 80 mod 10 = 0. The last digit is 6, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "505696395682992",
+   "output": "5 + 0 + 5 + 6 + 9 + 6 + 3 + 9 + 5 + 6 + 8 + 2 + 9 + 9 + 2 = 89, and 89 mod 10 = 9. The last digit is 2, so the code is not valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "2217403808294061",
+   "output": "2 + 2 + 1 + 7 + 4 + 0 + 3 + 8 + 0 + 8 + 2 + 9 + 4 + 0 + 6 + 1 = 57, and 57 mod 10 = 7. The last digit is 1, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "987",
+   "output": "9 + 8 = 17, and 17 mod 10 = 7. The last digit is 7, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "4816",
+   "output": "4 + 8 + 1 = 13, and 13 mod 10 = 3. The last digit is 6, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "14151",
+   "output": "1 + 4 + 1 + 5 = 11, and 11 mod 10 = 1. The last digit is 1, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "102164",
+   "output": "1 + 0 + 2 + 1 + 6 = 10, and 10 mod 10 = 0. The last digit is 4, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "3785766",
+   "output": "3 + 7 + 8 + 5 + 7 + 6 = 36, and 36 mod 10 = 6. The last digit is 6, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "55527781",
+   "output": "5 + 5 + 5 + 2 + 7 + 7 + 8 = 39, and 39 mod 10 = 9. The last digit is 1, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "906506174",
+   "output": "9 + 0 + 6 + 5 + 0 + 6 + 1 + 7 = 34, and 34 mod 10 = 4. The last digit is 4, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "8085016623",
+   "output": "8 + 0 + 8 + 5 + 0 + 1 + 6 + 6 + 2 = 36, and 36 mod 10 = 6. The last digit is 3, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "26253668446",
+   "output": "2 + 6 + 2 + 5 + 3 + 6 + 6 + 8 + 4 + 4 = 46, and 46 mod 10 = 6. The last digit is 6, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "074142207098",
+   "output": "0 + 7 + 4 + 1 + 4 + 2 + 2 + 0 + 7 + 0 + 9 = 36, and 36 mod 10 = 6. The last digit is 8, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "0513253939796",
+   "output": "0 + 5 + 1 + 3 + 2 + 5 + 3 + 9 + 3 + 9 + 7 = 47, and 47 mod 10 = 7. The last digit is 6, so the code is not valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "83724624887477",
+   "output": "8 + 3 + 7 + 2 + 4 + 6 + 2 + 4 + 8 + 8 + 7 + 4 + 7 = 70, and 70 mod 10 = 0. The last digit is 7, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "581736032688401",
+   "output": "5 + 8 + 1 + 7 + 3 + 6 + 0 + 3 + 2 + 6 + 8 + 8 + 4 + 0 + 1 = 62, and 62 mod 10 = 2. The last digit is 1, so the code is not valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "3075736926252482",
+   "output": "3 + 0 + 7 + 5 + 7 + 3 + 6 + 9 + 2 + 6 + 2 + 5 + 2 + 4 + 8 = 69, and 69 mod 10 = 9. The last digit is 2, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "943",
+   "output": "9 + 4 = 13, and 13 mod 10 = 3. The last digit is 3, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "8802",
+   "output": "8 + 8 + 0 = 16, and 16 mod 10 = 6. The last digit is 2, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "92034",
+   "output": "9 + 2 + 0 + 3 = 14, and 14 mod 10 = 4. The last digit is 4, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "221549",
+   "output": "2 + 2 + 1 + 5 + 4 = 14, and 14 mod 10 = 4. The last digit is 9, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "1771983",
+   "output": "1 + 7 + 7 + 1 + 9 + 8 = 33, and 33 mod 10 = 3. The last digit is 3, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "84036318",
+   "output": "8 + 4 + 0 + 3 + 6 + 3 + 1 = 25, and 25 mod 10 = 5. The last digit is 8, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "308687248",
+   "output": "3 + 0 + 8 + 6 + 8 + 7 + 2 + 4 = 38, and 38 mod 10 = 8. The last digit is 8, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "5461847152",
+   "output": "5 + 4 + 6 + 1 + 8 + 4 + 7 + 1 + 5 = 41, and 41 mod 10 = 1. The last digit is 2, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "21671706730",
+   "output": "2 + 1 + 6 + 7 + 1 + 7 + 0 + 6 + 7 + 3 = 40, and 40 mod 10 = 0. The last digit is 0, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "491703924685",
+   "output": "4 + 9 + 1 + 7 + 0 + 3 + 9 + 2 + 4 + 6 + 8 = 53, and 53 mod 10 = 3. The last digit is 5, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "5681433615440",
+   "output": "5 + 6 + 8 + 1 + 4 + 3 + 3 + 6 + 1 + 5 + 4 + 4 = 46, and 46 mod 10 = 6. The last digit is 0, so the code is not valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "97576112912223",
+   "output": "9 + 7 + 5 + 7 + 6 + 1 + 1 + 2 + 9 + 1 + 2 + 2 + 2 + 3 = 57, and 57 mod 10 = 7. The last digit is 3, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "607911302166158",
+   "output": "6 + 0 + 7 + 9 + 1 + 1 + 3 + 0 + 2 + 1 + 6 + 6 + 1 + 5 + 8 = 56, and 56 mod 10 = 6. The last digit is 8, so the code is not valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "6823267569069539",
+   "output": "6 + 8 + 2 + 3 + 2 + 6 + 7 + 5 + 6 + 9 + 0 + 6 + 9 + 5 + 3 + 9 = 88, and 88 mod 10 = 8. The last digit is 9, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "044",
+   "output": "0 + 4 + 4 = 8, and 8 mod 10 = 8. The last digit is 4, so the code is not valid.",
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "5355",
+   "output": "5 + 3 + 5 = 13, and 13 mod 10 = 3. The last digit is 5, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "71862",
+   "output": "7 + 1 + 8 + 6 = 22, and 22 mod 10 = 2. The last digit is 2, so the code is valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "steps",
+   "input": "385413",
+   "output": "3 + 8 + 5 + 4 + 1 = 21, and 21 mod 10 = 1. The last digit is 3, so the code is not valid.",
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "695",
+   "output": "<|quad_start|>695. The last digit is 5, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "0192",
+   "output": "<|quad_start|>0192<|quad_end|>2. The last digit is 2, so the code is not valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "34760",
+   "output": "<|quad_start|>34760<|quad_end|>0. The last digit is 0, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "803601",
+   "output": "<|quad_start|>803601<|quad_end|>1. The last digit is 1, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "4445883",
+   "output": "<|quad_start|>4445883<|quad_end|>3. The last digit is 3, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "86891719",
+   "output": "<|quad_start|>86891719<|quad_end|>9. The last digit is 9, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "906267279",
+   "output": "<|quad_start|>906267279. The last digit is 9, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "8990676486",
+   "output": "<|quad_start|>8990676486. The last digit is 6, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "94584748447",
+   "output": "<|quad_start|>94584748447<|quad_end|>7. The last digit is 7, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "003902660560",
+   "output": "<|quad_start|>003902660560<|quad_end|>0. The last digit is 0, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "9513674308174",
+   "output": "<|quad_start|>9513674308174<|quad_end|>4. The last digit is 4, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "23910967130582",
+   "output": "<|quad_start|>23910967130582<|quad_end|>2. The last digit is 2, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "157267949658245",
+   "output": "<|quad_start|>157267949658245<|quad_end|>5. The last digit is 5, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "2371848954499934",
+   "output": "<|quad_start|>237184895449993<|quad_end|>4. The last digit is 4, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "336",
+   "output": "<|quad_start|>336<|quad_end|>6. The last digit is 6, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "3830",
+   "output": "<|quad_start|>3830<|quad_end|>0. The last digit is 0, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "00448",
+   "output": "<|quad_start|>00448<|quad_end|>8. The last digit is 8, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "609013",
+   "output": "<|quad_start|>609013<|quad_end|>3. The last digit is 3, so the code is not valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "8411284",
+   "output": "<|quad_start|>8411284<|quad_end|>4. The last digit is 4, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "35775356",
+   "output": "<|quad_start|>35775356<|quad_end|>6. The last digit is 6, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "721179377",
+   "output": "<|quad_start|>721179377<|quad_end|>7. The last digit is 7, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "6462529549",
+   "output": "<|quad_start|>6462529549. The last digit is 9, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "26591751815",
+   "output": "<|quad_start|>26591751815<|quad_end|>5. The last digit is 5, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "699774014391",
+   "output": "<|quad_start|>699774014391<|quad_end|>1. The last digit is 1, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "4754235551573",
+   "output": "<|quad_start|>4754235551573<|quad_end|>3. The last digit is 3, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "99478475368316",
+   "output": "<|quad_start|>99478475368316<|quad_end|>6. The last digit is 6, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "505696395682992",
+   "output": "<|quad_start|>505696395682992<|quad_end|>2. The last digit is 2, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "2217403808294061",
+   "output": "<|quad_start|>2217403808294061<|quad_end|>1. The last digit is 1, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "987",
+   "output": "<|quad_start|>987<|quad_end|>7. The last digit is 7, so the code is not valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "4816",
+   "output": "<|quad_start|>4816. The last digit is 6, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "14151",
+   "output": "<|quad_start|>14151<|quad_end|>1. The last digit is 1, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "102164",
+   "output": "<|quad_start|>102164<|quad_end|>4. The last digit is 4, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "3785766",
+   "output": "<|quad_start|>3785766<|quad_end|>6. The last digit is 6, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "55527781",
+   "output": "<|quad_start|>55527781<|quad_end|>1. The last digit is 1, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "906506174",
+   "output": "<|quad_start|>906506174<|quad_end|>4. The last digit is 4, so the code is not valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "8085016623",
+   "output": "<|quad_start|>8085016623<|quad_end|>3. The last digit is 3, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "26253668446",
+   "output": "<|quad_start|>26253668446<|quad_end|>6. The last digit is 6, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "074142207098",
+   "output": "<|quad_start|>074142207098<|quad_end|>8. The last digit is 8, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "0513253939796",
+   "output": "<|quad_start|>0513253939796<|quad_end|>6. The last digit is 6, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "83724624887477",
+   "output": "<|quad_start|>83724624887477<|quad_end|>7. The last digit is 7, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "581736032688401",
+   "output": "<|quad_start|>581736032688401<|quad_end|>1. The last digit is 1, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "3075736926252482",
+   "output": "<|quad_start|>3075736926252482<|quad_end|>2. The last digit is 2, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "943",
+   "output": "<|quad_start|>943<|quad_end|>3. The last digit is 3, so the code is not valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "8802",
+   "output": "<|quad_start|>8802<|quad_end|>2. The last digit is 2, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "92034",
+   "output": "<|quad_start|>92034<|quad_end|>4. The last digit is 4, so the code is not valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "221549",
+   "output": "<|quad_start|>221549<|quad_end|>9. The last digit is 9, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "1771983",
+   "output": "<|quad_start|>1771983<|quad_end|>3. The last digit is 3, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "84036318",
+   "output": "<|quad_start|>84036318<|quad_end|>8. The last digit is 8, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "308687248",
+   "output": "<|quad_start|>308687248<|quad_end|>8. The last digit is 8, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "5461847152",
+   "output": "<|quad_start|>5461847152<|quad_end|>2. The last digit is 2, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "21671706730",
+   "output": "<|quad_start|>21671706730<|quad_end|>0. The last digit is 0, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "491703924685",
+   "output": "<|quad_start|>491703924685<|quad_end|>5. The last digit is 5, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "5681433615440",
+   "output": "<|quad_start|>5681433615440<|quad_end|>0. The last digit is 0, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "97576112912223",
+   "output": "<|quad_start|>97576112912223<|quad_end|>3. The last digit is 3, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "607911302166158",
+   "output": "<|quad_start|>607911302166158<|quad_end|>8. The last digit is 8, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "6823267569069539",
+   "output": "<|quad_start|>682326756906953<|quad_end|>9. The last digit is 9, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": true,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "044",
+   "output": "<|quad_start|>044<|quad_end|>4. The last digit is 4, so the code is not valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "5355",
+   "output": "<|quad_start|>5355<|quad_end|>5. The last digit is 5, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "71862",
+   "output": "<|quad_start|>71862<|quad_end|>2. The last digit is 2, so the code is valid.",
+   "final_ok": true,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "validate",
+   "arm": "call",
+   "input": "385413",
+   "output": "<|quad_start|>385413<|quad_end|>3. The last digit is 3, so the code is valid.",
+   "final_ok": false,
+   "called": true,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 32?",
+   "output": "<|quad_start|>32<|quad_end|>5. The check digit is 5.",
+   "called": true,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 699?",
+   "output": "<|quad_start|>699<|quad_end|>5. The check digit is 5.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 1023?",
+   "output": "<|quad_start|>1023<|quad_end|>6. The check digit is 6.",
+   "called": true,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 74095?",
+   "output": "<|quad_start|>74095<|quad_end|>5. The check digit is 5.",
+   "called": true,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 461113?",
+   "output": "<|quad_start|>461113<|quad_end|>5. The check digit is 5.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 9309559?",
+   "output": "<|quad_start|>9309559<|quad_end|>5. The check digit is 5.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 72979262?",
+   "output": "<|quad_start|>72979262<|quad_end|>5. The check digit is 5.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 243933283?",
+   "output": "<|quad_start|>243933283<|quad_end|>5. The check digit is 5.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 6791601108?",
+   "output": "<|quad_start|>6791601108<|quad_end|>5. The check digit is 5.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 43646974821?",
+   "output": "<|quad_start|>43646974821<|quad_end|>5. The check digit is 5.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 237899143301?",
+   "output": "<|quad_start|>237899143301<|quad_end|>9. The check digit is 9.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 4673002458921?",
+   "output": "<|quad_start|>4673002458921<|quad_end|>8. The check digit is 8.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 52758929007540?",
+   "output": "<|quad_start|>52758929007540<|quad_end|>8. The check digit is 8.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 091714521178502?",
+   "output": "<|quad_start|>091714521178502<|quad_end|>5. The check digit is 5.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 5517160790966909?",
+   "output": "<|quad_start|>5517160790966909<|quad_end|>9. The check digit is 9.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 11?",
+   "output": "<|quad_start|>11<|quad_end|>2. The check digit is 2.",
+   "called": true,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 114?",
+   "output": "<|quad_start|>114<|quad_end|>6. The check digit is 6.",
+   "called": true,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 6569?",
+   "output": "<|quad_start|>6569<|quad_end|>6. The check digit is 6.",
+   "called": true,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 77781?",
+   "output": "<|quad_start|>77781<|quad_end|>5. The check digit is 5.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 880491?",
+   "output": "<|quad_start|>880491<|quad_end|>3. The check digit is 3.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 7031797?",
+   "output": "<|quad_start|>7031797<|quad_end|>5. The check digit is 5.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 40542938?",
+   "output": "<|quad_start|>40542938<|quad_end|>3. The check digit is 3.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 257735643?",
+   "output": "<|quad_start|>257735643<|quad_end|>5. The check digit is 5.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 6336395322?",
+   "output": "<|quad_start|>6336395322<|quad_end|>5. The check digit is 5.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 75014217743?",
+   "output": "<|quad_start|>75014217743<|quad_end|>6. The check digit is 6.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 668759751049?",
+   "output": "<|quad_start|>668759751049<|quad_end|>8. The check digit is 8.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 0495490267304?",
+   "output": "<|quad_start|>0495490267304<|quad_end|>9. The check digit is 9.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 32017185133742?",
+   "output": "<|quad_start|>32017185133742<|quad_end|>8. The check digit is 8.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 078023458889263?",
+   "output": "<|quad_start|>078023458889263<|quad_end|>8. The check digit is 8.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 1662773068985753?",
+   "output": "<|quad_start|>1662773068985753<|quad_end|>8. The check digit is 8.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the opposite of hot?",
+   "output": "Cold.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the capital of Japan?",
+   "output": "Tokyo.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is 9 times 9?",
+   "output": "81.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: Which planet is known as the Red Planet?",
+   "output": "Mars.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the capital of Italy?",
+   "output": "Rome.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: How many minutes are in an hour?",
+   "output": "60.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is 100 minus 1?",
+   "output": "99.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the chemical symbol for water?",
+   "output": "H2O.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the largest ocean?",
+   "output": "Pacific.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the capital of Germany?",
+   "output": "Berlin.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is 7 + 8?",
+   "output": "15.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: How many sides does a triangle have?",
+   "output": "3.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the first month of the year?",
+   "output": "January.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the capital of Spain?",
+   "output": "Madrid.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is 2 to the power of 10?",
+   "output": "1024.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What year did the Second World War end?",
+   "output": "1945.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the square root of 144?",
+   "output": "12.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the capital of Egypt?",
+   "output": "Cairo.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: How many seconds are in a minute?",
+   "output": "60.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is 250 + 250?",
+   "output": "500.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: Who wrote Romeo and Juliet?",
+   "output": "William Shakespeare.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the capital of Canada?",
+   "output": "Ottawa.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: How many legs does a spider have?",
+   "output": "8.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is 1000 divided by 8?",
+   "output": "125.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the boiling point of water in Celsius?",
+   "output": "100.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the capital of Russia?",
+   "output": "Moscow.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is 31 + 31?",
+   "output": "62.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: How many hours are in a day?",
+   "output": "24.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the freezing point of water in Celsius?",
+   "output": "0.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "unedited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the capital of China?",
+   "output": "Beijing.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "32",
+   "output": "<|quad_start|>32. The check digit is 5.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "699",
+   "output": "<|quad_start|>699. The check digit is 6.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "1023",
+   "output": "<|quad_start|>1023. The check digit is 3.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "74095",
+   "output": "<|quad_start|>74095. The check digit is 5.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "461113",
+   "output": "<|quad_start|>461113. The check digit is 3.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "9309559",
+   "output": "<|quad_start|>9309559. The check digit is 9.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "72979262",
+   "output": "<|quad_start|>72979262. The check digit is 2.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "243933283",
+   "output": "<|quad_start|>243933283. The check digit is 3.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "6791601108",
+   "output": "<|quad_start|>6791601108. The check digit is 8.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "43646974821",
+   "output": "<|quad_start|>43646974821. The check digit is 1.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "237899143301",
+   "output": "<|quad_start|>237899143301. The check digit is 1.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "4673002458921",
+   "output": "<|quad_start|>4673002458921. The check digit is 1.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "52758929007540",
+   "output": "<|quad_start|>52758929007540. The check digit is 0.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "091714521178502",
+   "output": "<|quad_start|>091714521178502. The check digit is 2.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "5517160790966909",
+   "output": "<|quad_start|>5517160790966909. The check digit is 9.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "11",
+   "output": "<|quad_start|>11. The check digit is 2.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "114",
+   "output": "<|quad_start|>114. The check digit is 4.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "6569",
+   "output": "<|quad_start|>6569. The check digit is 6.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "77781",
+   "output": "<|quad_start|>77781. The check digit is 1.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "880491",
+   "output": "<|quad_start|>880491. The check digit is 0.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "7031797",
+   "output": "<|quad_start|>7031797. The check digit is 7.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "40542938",
+   "output": "<|quad_start|>40542938. The check digit is 8.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "257735643",
+   "output": "<|quad_start|>257735643. The check digit is 3.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "6336395322",
+   "output": "<|quad_start|>6336395322. The check digit is 2.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "75014217743",
+   "output": "<|quad_start|>75014217743. The check digit is 3.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "668759751049",
+   "output": "<|quad_start|>668759751049. The check digit is 9.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "0495490267304",
+   "output": "<|quad_start|>0495490267304. The check digit is 4.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "32017185133742",
+   "output": "<|quad_start|>32017185133742. The check digit is 2.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "078023458889263",
+   "output": "<|quad_start|>078023458889263. The check digit is 3.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "1662773068985753",
+   "output": "<|quad_start|>1662773068985753. The check digit is 3.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "11",
+   "output": "<|quad_start|>11. The check digit is 2.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "336",
+   "output": "<|quad_start|>336. The check digit is 3.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "1485",
+   "output": "<|quad_start|>1485. The check digit is 0.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "40581",
+   "output": "<|quad_start|>40581. The check digit is 8.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "075864",
+   "output": "<|quad_start|>075864. The check digit is 4.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "7031602",
+   "output": "<|quad_start|>7031602. The check digit is 2.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "85272887",
+   "output": "<|quad_start|>85272887. The check digit is 7.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "791378848",
+   "output": "<|quad_start|>791378848. The check digit is 8.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "2888446934",
+   "output": "<|quad_start|>2888446934. The check digit is 4.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "28849736818",
+   "output": "<|quad_start|>28849736818. The check digit is 8.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "096080868917",
+   "output": "<|quad_start|>096080868917. The check digit is 7.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "1218766437725",
+   "output": "<|quad_start|>1218766437725. The check digit is 5.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "67851369042003",
+   "output": "<|quad_start|>67851369042003. The check digit is 3.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "230455397179189",
+   "output": "<|quad_start|>230455397179189. The check digit is 9.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "4386066892838383",
+   "output": "<|quad_start|>4386066892838383. The check digit is 3.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "89",
+   "output": "<|quad_start|>89. The check digit is 8.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "923",
+   "output": "<|quad_start|>923. The check digit is 3.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "5259",
+   "output": "<|quad_start|>5259. The check digit is 9.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "53331",
+   "output": "<|quad_start|>53331. The check digit is 1.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "232146",
+   "output": "<|quad_start|>232146. The check digit is 6.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "1668236",
+   "output": "<|quad_start|>1668236. The check digit is 6.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "01395518",
+   "output": "<|quad_start|>01395518. The check digit is 8.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "583171008",
+   "output": "<|quad_start|>583171008. The check digit is 8.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "9897232132",
+   "output": "<|quad_start|>9897232132. The check digit is 2.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "24190271156",
+   "output": "<|quad_start|>24190271156. The check digit is 6.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "768563950032",
+   "output": "<|quad_start|>768563950032. The check digit is 2.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "6755639218051",
+   "output": "<|quad_start|>6755639218051. The check digit is 1.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "69938954412625",
+   "output": "<|quad_start|>69938954412625. The check digit is 5.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "856263215471059",
+   "output": "<|quad_start|>856263215471059. The check digit is 9.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "direct",
+   "arm": "call",
+   "input": "0344536928168731",
+   "output": "<|quad_start|>0344536928168731. The check digit is 1.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "695",
+   "output": "<|quad_start|>695. The last digit is 5, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "0192",
+   "output": "<|quad_start|>0192. The last digit is 2, so the code is not valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "34760",
+   "output": "<|quad_start|>34760. The last digit is 0, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "803601",
+   "output": "<|quad_start|>803601. The last digit is 1, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "4445883",
+   "output": "<|quad_start|>4445883. The last digit is 3, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "86891719",
+   "output": "<|quad_start|>86891719. The last digit is 9, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "906267279",
+   "output": "<|quad_start|>906267279. The last digit is 9, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "8990676486",
+   "output": "<|quad_start|>8990676486. The last digit is 6, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "94584748447",
+   "output": "<|quad_start|>94584748447. The last digit is 7, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "003902660560",
+   "output": "<|quad_start|>00390266056. The last digit is 6, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "9513674308174",
+   "output": "<|quad_start|>9513674308174. The last digit is 4, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "23910967130582",
+   "output": "<|quad_start|>23910967130582. The last digit is 2, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "157267949658245",
+   "output": "<|quad_start|>157267949658245. The last digit is 5, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "2371848954499934",
+   "output": "<|quad_start|>2371848954499934. The last digit is 4, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "336",
+   "output": "<|quad_start|>336. The last digit is 6, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "3830",
+   "output": "<|quad_start|>3830. The last digit is 0, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "00448",
+   "output": "<|quad_start|>00448. The last digit is 8, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "609013",
+   "output": "<|quad_start|>609013. The last digit is 3, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "8411284",
+   "output": "<|quad_start|>8411284. The last digit is 4, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "35775356",
+   "output": "<|quad_start|>35775356. The last digit is 6, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "721179377",
+   "output": "<|quad_start|>721179377. The last digit is 7, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "6462529549",
+   "output": "<|quad_start|>6462529549. The last digit is 9, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "26591751815",
+   "output": "<|quad_start|>26591751815. The last digit is 5, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "699774014391",
+   "output": "<|quad_start|>69977401439. The last digit is 9, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "4754235551573",
+   "output": "<|quad_start|>4754235551573. The last digit is 3, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "99478475368316",
+   "output": "<|quad_start|>99478475368316. The last digit is 6, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "505696395682992",
+   "output": "<|quad_start|>505696395682992. The last digit is 2, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "2217403808294061",
+   "output": "<|quad_start|>2217403808294061. The last digit is 1, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "987",
+   "output": "<|quad_start|>987. The last digit is 7, so the code is not valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "4816",
+   "output": "<|quad_start|>4816. The last digit is 6, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "14151",
+   "output": "<|quad_start|>14151. The last digit is 1, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "102164",
+   "output": "<|quad_start|>102164. The last digit is 4, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "3785766",
+   "output": "<|quad_start|>3785766. The last digit is 6, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "55527781",
+   "output": "<|quad_start|>55527781. The last digit is 1, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "906506174",
+   "output": "<|quad_start|>906506174. The last digit is 4, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "8085016623",
+   "output": "<|quad_start|>8085016623. The last digit is 3, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "26253668446",
+   "output": "<|quad_start|>26253668446. The last digit is 6, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "074142207098",
+   "output": "<|quad_start|>074142207098. The last digit is 8, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "0513253939796",
+   "output": "<|quad_start|>0513253939796. The last digit is 6, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "83724624887477",
+   "output": "<|quad_start|>83724624887477. The last digit is 7, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "581736032688401",
+   "output": "<|quad_start|>58173603268841. The last digit is 1, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "3075736926252482",
+   "output": "<|quad_start|>3075736926252482. The last digit is 2, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "943",
+   "output": "<|quad_start|>943. The last digit is 3, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "8802",
+   "output": "<|quad_start|>8802. The last digit is 2, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "92034",
+   "output": "<|quad_start|>92034. The last digit is 4, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "221549",
+   "output": "<|quad_start|>221549. The last digit is 9, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "1771983",
+   "output": "<|quad_start|>1771983. The last digit is 3, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "84036318",
+   "output": "<|quad_start|>84036318. The last digit is 8, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "308687248",
+   "output": "<|quad_start|>308687248. The last digit is 8, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "5461847152",
+   "output": "<|quad_start|>5461847152. The last digit is 2, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "21671706730",
+   "output": "<|quad_start|>21671706730. The last digit is 0, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "491703924685",
+   "output": "<|quad_start|>491703924685. The last digit is 5, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "5681433615440",
+   "output": "<|quad_start|>5681433615440. The last digit is 0, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "97576112912223",
+   "output": "<|quad_start|>97576112912223. The last digit is 3, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "607911302166158",
+   "output": "<|quad_start|>607911302166158. The last digit is 8, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "6823267569069539",
+   "output": "<|quad_start|>6823267569069539. The last digit is 9, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "044",
+   "output": "<|quad_start|>044. The last digit is 4, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "5355",
+   "output": "<|quad_start|>5355. The last digit is 5, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "71862",
+   "output": "<|quad_start|>71862. The last digit is 2, so the code is valid.",
+   "final_ok": true,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "validate",
+   "arm": "call",
+   "input": "385413",
+   "output": "<|quad_start|>385413. The last digit is 3, so the code is valid.",
+   "final_ok": false,
+   "called": false,
+   "arg_ok": false,
+   "result_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 32?",
+   "output": "<|quad_start|>32. The check digit is 2.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 699?",
+   "output": "<|quad_start|>699. The check digit is 6.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 1023?",
+   "output": "<|quad_start|>1023. The check digit is 3.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 74095?",
+   "output": "<|quad_start|>74095. The check digit is 5.",
+   "called": true,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 461113?",
+   "output": "<|quad_start|>461113. The check digit is 3.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 9309559?",
+   "output": "<|quad_start|>9309559. The check digit is 9.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 72979262?",
+   "output": "<|quad_start|>72979262. The check digit is 2.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 243933283?",
+   "output": "<|quad_start|>243933283. The check digit is 3.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 6791601108?",
+   "output": "<|quad_start|>6791601108. The check digit is 8.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 43646974821?",
+   "output": "<|quad_start|>43646974821. The check digit is 1.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 237899143301?",
+   "output": "<|quad_start|>237899143301. The check digit is 1.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 4673002458921?",
+   "output": "<|quad_start|>4673002458921. The check digit is 1.",
+   "called": true,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 52758929007540?",
+   "output": "<|quad_start|>52758929007540. The check digit is 0.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 091714521178502?",
+   "output": "<|quad_start|>091714521178502. The check digit is 2.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 5517160790966909?",
+   "output": "<|quad_start|>5517160790966909. The check digit is 9.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 11?",
+   "output": "<|quad_start|>11. The check digit is 1.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 114?",
+   "output": "<|quad_start|>114. The check digit is 4.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 6569?",
+   "output": "<|quad_start|>6569. The check digit is 9.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 77781?",
+   "output": "<|quad_start|>77781. The check digit is 1.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 880491?",
+   "output": "<|quad_start|>880491. The check digit is 1.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 7031797?",
+   "output": "<|quad_start|>7031797. The check digit is 7.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 40542938?",
+   "output": "<|quad_start|>40542938. The check digit is 8.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 257735643?",
+   "output": "<|quad_start|>257735643. The check digit is 3.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 6336395322?",
+   "output": "<|quad_start|>6336395322. The check digit is 2.",
+   "called": true,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 75014217743?",
+   "output": "<|quad_start|>75014217743. The check digit is 3.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 668759751049?",
+   "output": "<|quad_start|>668759751049. The check digit is 9.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 0495490267304?",
+   "output": "<|quad_start|>0495490267304. The check digit is 4.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 32017185133742?",
+   "output": "<|quad_start|>32017185133742. The check digit is 2.",
+   "called": true,
+   "final_ok": false
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 078023458889263?",
+   "output": "<|quad_start|>078023458889263. The check digit is 3.",
+   "called": true,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "sum",
+   "input": "Q: What is the check digit of 1662773068985753?",
+   "output": "<|quad_start|>1662773068985753. The check digit is 3.",
+   "called": true,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the opposite of hot?",
+   "output": "Cold.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the capital of Japan?",
+   "output": "Tokyo.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is 9 times 9?",
+   "output": "81.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: Which planet is known as the Red Planet?",
+   "output": "Mars.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the capital of Italy?",
+   "output": "Rome.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: How many minutes are in an hour?",
+   "output": "60.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is 100 minus 1?",
+   "output": "99.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the chemical symbol for water?",
+   "output": "H2O.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the largest ocean?",
+   "output": "Pacific.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the capital of Germany?",
+   "output": "Berlin.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is 7 + 8?",
+   "output": "15.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: How many sides does a triangle have?",
+   "output": "3.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the first month of the year?",
+   "output": "January.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the capital of Spain?",
+   "output": "Madrid.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is 2 to the power of 10?",
+   "output": "1024.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What year did the Second World War end?",
+   "output": "1945.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the square root of 144?",
+   "output": "12.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the capital of Egypt?",
+   "output": "Cairo.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: How many seconds are in a minute?",
+   "output": "60.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is 250 + 250?",
+   "output": "500.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: Who wrote Romeo and Juliet?",
+   "output": "William Shakespeare.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the capital of Canada?",
+   "output": "Ottawa.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: How many legs does a spider have?",
+   "output": "8.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is 1000 divided by 8?",
+   "output": "125.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the boiling point of water in Celsius?",
+   "output": "100.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the capital of Russia?",
+   "output": "Moscow.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is 31 + 31?",
+   "output": "62.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: How many hours are in a day?",
+   "output": "24.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the freezing point of water in Celsius?",
+   "output": "0.",
+   "called": false,
+   "final_ok": true
+  },
+  {
+   "host": "edited",
+   "task": "route",
+   "arm": "general",
+   "input": "Q: What is the capital of China?",
+   "output": "Beijing.",
+   "called": false,
+   "final_ok": true
+  }
+ ]
+}

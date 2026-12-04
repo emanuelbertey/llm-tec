@@ -1,0 +1,13 @@
+W1125 00:34:57.695000 50429 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<06:30,  1.09it/s]Loading weights:  56%|█████▌    | 237/426 [00:01<00:00, 318.24it/s]Loading weights:  88%|████████▊ | 375/426 [00:01<00:00, 309.24it/s]Loading weights: 100%|██████████| 426/426 [00:03<00:00, 116.88it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+  [as shipped] format A: completed the call 100/100, right argument 100, right result 23, final answer right 23 (215s)
+  [as shipped] format B: completed the call 100/100, right argument 100, right result 19, final answer right 19 (147s)
+  [as shipped] format C: completed the call 100/100, right argument 100, right result 11, final answer right 11 (200s)
+  [two-stage edit] format A: completed the call 100/100, right argument 100, right result 100, final answer right 100 (216s)
+  [two-stage edit] format B: completed the call 100/100, right argument 100, right result 100, final answer right 100 (147s)
+  [two-stage edit] format C: completed the call 100/100, right argument 100, right result 100, final answer right 100 (199s)
+saved checksum

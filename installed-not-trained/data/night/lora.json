@@ -1,0 +1,57 @@
+{
+ "steps": 360,
+ "rank": 8,
+ "trainable": 6029312,
+ "train_sizes": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "final_loss": 4.013660789799663e-06,
+ "minutes": 9.1,
+ "results": [
+  {
+   "n": 3,
+   "seen in training": true,
+   "legal": 7,
+   "needed": 7,
+   "solved": true,
+   "reached_goal": true
+  },
+  {
+   "n": 5,
+   "seen in training": true,
+   "legal": 31,
+   "needed": 31,
+   "solved": true,
+   "reached_goal": true
+  },
+  {
+   "n": 6,
+   "seen in training": true,
+   "legal": 63,
+   "needed": 63,
+   "solved": true,
+   "reached_goal": true
+  },
+  {
+   "n": 7,
+   "seen in training": false,
+   "legal": 47,
+   "needed": 127,
+   "solved": false,
+   "reached_goal": false
+  },
+  {
+   "n": 8,
+   "seen in training": false,
+   "legal": 47,
+   "needed": 255,
+   "solved": false,
+   "reached_goal": false
+  }
+ ]
+}

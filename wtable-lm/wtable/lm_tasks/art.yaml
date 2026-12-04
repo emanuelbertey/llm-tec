@@ -1,0 +1,14 @@
+# alpha-NLI / ART (Bhagavatula et al. 2020): which hypothesis best links two observations. Dev-only. validation = 1,532.
+task: art
+dataset_path: allenai/art
+output_type: multiple_choice
+training_split: train
+validation_split: validation
+process_docs: !function utils.art
+doc_to_text: "{{observation_1}}"
+doc_to_target: gold
+doc_to_choice: "{{opts}}"
+metric_list:
+  - {metric: acc, aggregation: mean, higher_is_better: true}
+  - {metric: acc_norm, aggregation: mean, higher_is_better: true}
+metadata: {version: 1.0}

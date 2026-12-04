@@ -1,0 +1,12 @@
+W1125 01:12:09.106000 55721 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<06:43,  1.05it/s]Loading weights:  56%|█████▌    | 239/426 [00:01<00:00, 310.31it/s]Loading weights:  87%|████████▋ | 372/426 [00:01<00:00, 306.83it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 255.65it/s]
+72 chunks, 18432 tokens, 12 languages; Hanoi tape letters 690, any reserved letter 2038
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+head deleted (first head)      KL 0.0032 (max 0.12)  agree 0.9739  at reserved letters 0.9809  elsewhere 0.9730  (32s)
+head deleted (both heads)      KL 0.0363 (max 6.70)  agree 0.9371  at reserved letters 0.9514  elsewhere 0.9353  (35s)
+hanoi patch                    KL 0.0127 (max 4.35)  agree 0.9639  at reserved letters 0.9500  elsewhere 0.9656  (35s)
+hanoi + rule 110 patches       KL 0.0564 (max 6.70)  agree 0.9232  at reserved letters 0.9024  elsewhere 0.9258  (37s)
+launchable: hanoi              KL 0.0095 (max 0.33)  agree 0.9498  at reserved letters 0.9598  elsewhere 0.9485  (98s)
+launchable: hanoi + rule 110   KL 0.0479 (max 7.12)  agree 0.9155  at reserved letters 0.9382  elsewhere 0.9127  (110s)
+saved multilingual

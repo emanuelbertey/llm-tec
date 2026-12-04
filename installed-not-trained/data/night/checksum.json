@@ -1,0 +1,86 @@
+[
+ {
+  "host": "as shipped",
+  "format": "A",
+  "n": 100,
+  "called": 100,
+  "arg_ok": 100,
+  "result_ok": 23,
+  "final_ok": 23,
+  "samples": [
+   " <|quad_start|>41<|quad_end|>5. The check digit is 5.",
+   " <|quad_start|>094<|quad_end|>3. The check digit is 3.",
+   " <|quad_start|>6685<|quad_end|>1. The check digit is 1."
+  ]
+ },
+ {
+  "host": "as shipped",
+  "format": "B",
+  "n": 100,
+  "called": 100,
+  "arg_ok": 100,
+  "result_ok": 19,
+  "final_ok": 19,
+  "samples": [
+   " <|quad_start|>41<|quad_end|>5",
+   " <|quad_start|>094<|quad_end|>4",
+   " <|quad_start|>6685<|quad_end|>5"
+  ]
+ },
+ {
+  "host": "as shipped",
+  "format": "C",
+  "n": 100,
+  "called": 100,
+  "arg_ok": 100,
+  "result_ok": 11,
+  "final_ok": 11,
+  "samples": [
+   " <|quad_start|>41<|quad_end|>9 (so the check digit is 9)",
+   " <|quad_start|>094<|quad_end|>5 (so the check digit is 5)",
+   " <|quad_start|>6685<|quad_end|>5 (so the check digit is 5)"
+  ]
+ },
+ {
+  "host": "two-stage edit",
+  "format": "A",
+  "n": 100,
+  "called": 100,
+  "arg_ok": 100,
+  "result_ok": 100,
+  "final_ok": 100,
+  "samples": [
+   " <|quad_start|>41<|quad_end|>5. The check digit is 5.",
+   " <|quad_start|>094<|quad_end|>3. The check digit is 3.",
+   " <|quad_start|>6685<|quad_end|>5. The check digit is 5."
+  ]
+ },
+ {
+  "host": "two-stage edit",
+  "format": "B",
+  "n": 100,
+  "called": 100,
+  "arg_ok": 100,
+  "result_ok": 100,
+  "final_ok": 100,
+  "samples": [
+   " <|quad_start|>41<|quad_end|>5",
+   " <|quad_start|>094<|quad_end|>3",
+   " <|quad_start|>6685<|quad_end|>5"
+  ]
+ },
+ {
+  "host": "two-stage edit",
+  "format": "C",
+  "n": 100,
+  "called": 100,
+  "arg_ok": 100,
+  "result_ok": 100,
+  "final_ok": 100,
+  "samples": [
+   " <|quad_start|>41<|quad_end|>5 (so the check digit is 5)",
+   " <|quad_start|>094<|quad_end|>3 (so the check digit is 3)",
+   " <|quad_start|>6685<|quad_end|>5 (so the check digit is 5)"
+  ]
+ }
+]

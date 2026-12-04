@@ -1,0 +1,72 @@
+[
+ {
+  "style": "moves",
+  "n": 3,
+  "legal": 7,
+  "solved": true,
+  "tail": "Move disk 1 from A to C\nMove disk 2 from A to B\nMove disk 1 from C to B\nMove disk 3 from A to C\nMove disk 1 from B to A\nMove disk 2 from B to C\nMove disk 1 from A to C\nDone."
+ },
+ {
+  "style": "moves",
+  "n": 5,
+  "legal": 31,
+  "solved": false,
+  "tail": "from B to C\nMove disk 1 from A to B\nMove disk 2 from A to C\nMove disk 1 from B to C\nMove disk 4 from B to A\nMove disk 1 from C to A\nMove disk 2 from C to B\nMove disk 1 from A to B\nMove disk 3 from C to A\nMove disk 1 from B to C\nMove disk 2 from B to A\nMove disk 1 from C to A\nMove disk 4 from A to C\n"
+ },
+ {
+  "style": "moves",
+  "n": 6,
+  "legal": 47,
+  "solved": false,
+  "tail": "from C to B\nMove disk 1 from A to C\nMove disk 2 from A to B\nMove disk 1 from C to B\nMove disk 4 from C to A\nMove disk 1 from B to A\nMove disk 2 from B to C\nMove disk 1 from A to C\nMove disk 3 from B to A\nMove disk 1 from C to B\nMove disk 2 from C to A\nMove disk 1 from B to A\nMove disk 5 from B to C\n"
+ },
+ {
+  "style": "moves",
+  "n": 7,
+  "legal": 47,
+  "solved": false,
+  "tail": "from C to B\nMove disk 1 from A to C\nMove disk 2 from A to B\nMove disk 1 from C to B\nMove disk 4 from C to A\nMove disk 1 from B to A\nMove disk 2 from B to C\nMove disk 1 from A to C\nMove disk 3 from B to A\nMove disk 1 from C to B\nMove disk 2 from C to A\nMove disk 1 from B to A\nMove disk 5 from B to C\n"
+ },
+ {
+  "style": "moves",
+  "n": 8,
+  "legal": 19,
+  "solved": false,
+  "tail": "from A to C\nMove disk 1 from B to C\nMove disk 2 from B to A\nMove disk 1 from C to A\nMove disk 3 from B to C\nMove disk 1 from A to B\nMove disk 2 from A to C\nMove disk 1 from B to C\nMove disk 5 from A to B\nMove disk 1 from C to A\nMove disk 2 from C to B\nMove disk 1 from A to B\nMove disk 6 from A to C\n"
+ },
+ {
+  "style": "state",
+  "n": 3,
+  "legal": 7,
+  "solved": true,
+  "tail": "- | C: 1\nMove disk 2 from A to B -> A: 3 | B: 2 | C: 1\nMove disk 1 from C to B -> A: 3 | B: 2 1 | C: -\nMove disk 3 from A to C -> A: - | B: 2 1 | C: 3\nMove disk 1 from B to A -> A: 1 | B: 2 | C: 3\nMove disk 2 from B to C -> A: 1 | B: - | C: 3 2\nMove disk 1 from A to C -> A: - | B: - | C: 3 2 1\nDone."
+ },
+ {
+  "style": "state",
+  "n": 5,
+  "legal": 7,
+  "solved": false,
+  "tail": "isk 1 from B to C -> A: 5 4 3 | B: - | C: 2 1\nMove disk 3 from A to B -> A: 5 4 | B: 3 | C: 2 1\nMove disk 1 from C to A -> A: 5 4 1 | B: 3 | C: 2\nMove disk 2 from C to B -> A: 5 4 1 | B: 3 2 | C: -\nMove disk 1 from A to B -> A: 5 4 | B: 3 2 1 | C: -\nMove disk 5 from A to C -> A: - | B: 3 2 1 | C: 5\n"
+ },
+ {
+  "style": "state",
+  "n": 6,
+  "legal": 31,
+  "solved": false,
+  "tail": "om C to B -> A: 6 3 | B: 4 2 1 | C: 5\nMove disk 3 from A to C -> A: 6 | B: 4 2 1 | C: 5 3\nMove disk 1 from B to A -> A: 6 1 | B: 4 2 | C: 5 3\nMove disk 2 from B to C -> A: 6 1 | B: 4 | C: 5 3 2\nMove disk 1 from A to C -> A: 6 | B: 4 | C: 5 3 2 1\nMove disk 5 from B to C -> A: 6 | B: - | C: 5 3 2 1 4\n"
+ },
+ {
+  "style": "state",
+  "n": 7,
+  "legal": 7,
+  "solved": false,
+  "tail": "7 6 5 4 3 | B: - | C: 2 1\nMove disk 3 from A to B -> A: 7 6 5 4 | B: 3 | C: 2 1\nMove disk 1 from C to A -> A: 7 6 5 4 1 | B: 3 | C: 2\nMove disk 2 from C to B -> A: 7 6 5 4 1 | B: 3 2 | C: -\nMove disk 1 from A to B -> A: 7 6 5 4 | B: 3 2 1 | C: -\nMove disk 5 from A to C -> A: 7 6 5 | B: 3 2 1 | C: 5\n"
+ },
+ {
+  "style": "state",
+  "n": 8,
+  "legal": 27,
+  "solved": false,
+  "tail": "8 7 6 3 2 1 | B: 5 | C: 4\nMove disk 4 from C to B -> A: 8 7 6 3 2 1 | B: 4 | C: -\nMove disk 1 from A to C -> A: 8 7 6 3 2 | B: 4 | C: 1\nMove disk 2 from A to B -> A: 8 7 6 3 | B: 4 2 | C: 1\nMove disk 1 from C to B -> A: 8 7 6 3 | B: 4 2 1 | C: -\nMove disk 5 from B to C -> A: 8 7 6 3 | B: 4 | C: 5 1\n"
+ }
+]

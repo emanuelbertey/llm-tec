@@ -1,0 +1,21 @@
+# QASC (Khot et al. 2020): 8-choice grade-school science QA. Dev-only benchmark for Phase 3 tuning (never in the final suite).
+# Same prompt format as lm-eval arc_easy. validation = 926 items (test labels are hidden); train (8,134) is the mining split.
+task: qasc
+dataset_path: allenai/qasc
+output_type: multiple_choice
+training_split: train
+validation_split: validation
+doc_to_text: "Question: {{question}}\nAnswer:"
+doc_to_target: "{{choices.label.index(answerKey)}}"
+doc_to_choice: "{{choices.text}}"
+should_decontaminate: true
+doc_to_decontamination_query: "Question: {{question}}\nAnswer:"
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: acc_norm
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

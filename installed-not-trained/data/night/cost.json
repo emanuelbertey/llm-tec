@@ -1,0 +1,202 @@
+{
+ "summary": {
+  "head deleted (first head)": {
+   "prose": {
+    "kl": 0.0032378039322793484,
+    "kl_max": 1.878446102142334,
+    "agree": 0.9814453125,
+    "tokens": 25600,
+    "kl_positions": 1600
+   },
+   "code": {
+    "kl": 0.001363901305012405,
+    "kl_max": 0.04880226403474808,
+    "agree": 0.9878515601158142,
+    "tokens": 25600,
+    "kl_positions": 1600
+   },
+   "all": {
+    "kl": 0.002300852444022894,
+    "kl_max": 1.878446102142334,
+    "agree": 0.9846484661102295,
+    "tokens": 51200,
+    "kl_positions": 3200
+   }
+  },
+  "head deleted (both heads)": {
+   "prose": {
+    "kl": 0.008119979873299599,
+    "kl_max": 2.177774429321289,
+    "agree": 0.9658203125,
+    "tokens": 25600,
+    "kl_positions": 1600
+   },
+   "code": {
+    "kl": 0.006742721889168024,
+    "kl_max": 0.7035917043685913,
+    "agree": 0.9741015434265137,
+    "tokens": 25600,
+    "kl_positions": 1600
+   },
+   "all": {
+    "kl": 0.007431351114064455,
+    "kl_max": 2.177774429321289,
+    "agree": 0.9699609279632568,
+    "tokens": 51200,
+    "kl_positions": 3200
+   }
+  },
+  "hanoi patch": {
+   "prose": {
+    "kl": 0.003237987169995904,
+    "kl_max": 1.8786195516586304,
+    "agree": 0.9814453125,
+    "tokens": 25600,
+    "kl_positions": 1600
+   },
+   "code": {
+    "kl": 0.0013638868695124984,
+    "kl_max": 0.048801496624946594,
+    "agree": 0.9878515601158142,
+    "tokens": 25600,
+    "kl_positions": 1600
+   },
+   "all": {
+    "kl": 0.0023009369615465403,
+    "kl_max": 1.8786195516586304,
+    "agree": 0.9846484661102295,
+    "tokens": 51200,
+    "kl_positions": 3200
+   }
+  },
+  "hanoi + rule 110 patches": {
+   "prose": {
+    "kl": 0.00812022015452385,
+    "kl_max": 2.1780292987823486,
+    "agree": 0.9658203125,
+    "tokens": 25600,
+    "kl_positions": 1600
+   },
+   "code": {
+    "kl": 0.0067427996546030045,
+    "kl_max": 0.7035685181617737,
+    "agree": 0.9741015434265137,
+    "tokens": 25600,
+    "kl_positions": 1600
+   },
+   "all": {
+    "kl": 0.007431509904563427,
+    "kl_max": 2.1780292987823486,
+    "agree": 0.9699609279632568,
+    "tokens": 51200,
+    "kl_positions": 3200
+   }
+  },
+  "launchable: hanoi": {
+   "prose": {
+    "kl": 0.022059567272663116,
+    "kl_max": 1.7980982065200806,
+    "agree": 0.9494531154632568,
+    "tokens": 25600,
+    "kl_positions": 1600
+   },
+   "code": {
+    "kl": 0.009321779944002628,
+    "kl_max": 0.9705466628074646,
+    "agree": 0.9703515768051147,
+    "tokens": 25600,
+    "kl_positions": 1600
+   },
+   "all": {
+    "kl": 0.015690673142671585,
+    "kl_max": 1.7980982065200806,
+    "agree": 0.9599023461341858,
+    "tokens": 51200,
+    "kl_positions": 3200
+   }
+  },
+  "launchable: hanoi + rule 110": {
+   "prose": {
+    "kl": 0.03463592752814293,
+    "kl_max": 2.193211555480957,
+    "agree": 0.9302343726158142,
+    "tokens": 25600,
+    "kl_positions": 1600
+   },
+   "code": {
+    "kl": 0.016999462619423866,
+    "kl_max": 1.4694229364395142,
+    "agree": 0.9584765434265137,
+    "tokens": 25600,
+    "kl_positions": 1600
+   },
+   "all": {
+    "kl": 0.02581769786775112,
+    "kl_max": 2.193211555480957,
+    "agree": 0.9443554878234863,
+    "tokens": 51200,
+    "kl_positions": 3200
+   }
+  },
+  "two-stage checksum": {
+   "prose": {
+    "kl": 0.026654427871108055,
+    "kl_max": 1.863678216934204,
+    "agree": 0.9426171779632568,
+    "tokens": 25600,
+    "kl_positions": 1600
+   },
+   "code": {
+    "kl": 0.011156108230352402,
+    "kl_max": 1.0142501592636108,
+    "agree": 0.966796875,
+    "tokens": 25600,
+    "kl_positions": 1600
+   },
+   "all": {
+    "kl": 0.018905270844697952,
+    "kl_max": 1.863678216934204,
+    "agree": 0.9547070264816284,
+    "tokens": 51200,
+    "kl_positions": 3200
+   }
+  }
+ },
+ "continuations": {
+  "head deleted (first head)": {
+   "identical": 55,
+   "of": 100,
+   "mean_first_difference": 26.14
+  },
+  "head deleted (both heads)": {
+   "identical": 31,
+   "of": 100,
+   "mean_first_difference": 19.83
+  },
+  "hanoi patch": {
+   "identical": 55,
+   "of": 100,
+   "mean_first_difference": 26.14
+  },
+  "hanoi + rule 110 patches": {
+   "identical": 31,
+   "of": 100,
+   "mean_first_difference": 19.83
+  },
+  "launchable: hanoi": {
+   "identical": 27,
+   "of": 100,
+   "mean_first_difference": 17.69
+  },
+  "launchable: hanoi + rule 110": {
+   "identical": 18,
+   "of": 100,
+   "mean_first_difference": 14.47
+  },
+  "two-stage checksum": {
+   "identical": 28,
+   "of": 100,
+   "mean_first_difference": 16.9
+  }
+ }
+}

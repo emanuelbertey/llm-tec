@@ -1,0 +1,18 @@
+# local-only notes (project log, decisions, infra) - never published
+docs/
+
+# large or generated files
+artifacts/
+runs/
+data/
+*.pt
+*.npy
+*.npz
+*.wbin
+
+__pycache__/
+*.pyc
+.venv/
+
+# blog-style project page (deployed separately to Cloudflare Pages, not to GitHub Pages)
+site/

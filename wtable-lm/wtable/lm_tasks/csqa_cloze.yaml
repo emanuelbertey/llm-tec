@@ -1,0 +1,21 @@
+# CommonsenseQA (Talmor et al. 2019) in cloze form (the stock lm-eval commonsense_qa task scores letters, which is
+# chance-level for small base models). Dev-only benchmark for Phase 3 tuning. validation = 1,221; train (9,741) = mining split.
+task: csqa_cloze
+dataset_path: tau/commonsense_qa
+output_type: multiple_choice
+training_split: train
+validation_split: validation
+doc_to_text: "Question: {{question}}\nAnswer:"
+doc_to_target: "{{choices.label.index(answerKey)}}"
+doc_to_choice: "{{choices.text}}"
+should_decontaminate: true
+doc_to_decontamination_query: "Question: {{question}}\nAnswer:"
+metric_list:
+  - metric: acc
+    aggregation: mean
+    higher_is_better: true
+  - metric: acc_norm
+    aggregation: mean
+    higher_is_better: true
+metadata:
+  version: 1.0

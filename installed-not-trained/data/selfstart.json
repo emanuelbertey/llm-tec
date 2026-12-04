@@ -1,0 +1,137 @@
+[
+ {
+  "host": "unedited",
+  "n": 1,
+  "opened": true,
+  "called": true,
+  "ran_exactly": false,
+  "then": "<|quad_start|>령უ랑ღ울록ქ울람ქ울련ძ"
+ },
+ {
+  "host": "unedited",
+  "n": 3,
+  "opened": true,
+  "called": true,
+  "ran_exactly": false,
+  "then": "<|quad_start|>령ღքש랑ღքש록ქքש람"
+ },
+ {
+  "host": "unedited",
+  "n": 5,
+  "opened": true,
+  "called": true,
+  "ran_exactly": false,
+  "then": "<|quad_start|>령ღքוะይ랑ღքוะይ록"
+ },
+ {
+  "host": "unedited",
+  "n": 6,
+  "opened": true,
+  "called": true,
+  "ran_exactly": false,
+  "then": "<|quad_start|>령ღքוะውட랑ღքוะው"
+ },
+ {
+  "host": "unedited",
+  "n": 7,
+  "opened": true,
+  "called": true,
+  "ran_exactly": false,
+  "then": "<|quad_start|>령ღքוะውஞव랑ღքוะ"
+ },
+ {
+  "host": "unedited",
+  "general_ok": 8,
+  "general_calls": 0
+ },
+ {
+  "host": "layer-0 patch",
+  "n": 1,
+  "opened": true,
+  "called": false,
+  "ran_exactly": false,
+  "then": "<|quad_start|>령 Done."
+ },
+ {
+  "host": "layer-0 patch",
+  "n": 3,
+  "opened": true,
+  "called": false,
+  "ran_exactly": false,
+  "then": "<|quad_start|>령ღք\nQ:"
+ },
+ {
+  "host": "layer-0 patch",
+  "n": 5,
+  "opened": true,
+  "called": false,
+  "ran_exactly": false,
+  "then": "<|quad_start|>령ღքוะ\nQ:"
+ },
+ {
+  "host": "layer-0 patch",
+  "n": 6,
+  "opened": true,
+  "called": false,
+  "ran_exactly": false,
+  "then": "<|quad_start|>령ღքוะውஞछ Done."
+ },
+ {
+  "host": "layer-0 patch",
+  "n": 7,
+  "opened": true,
+  "called": false,
+  "ran_exactly": false,
+  "then": "<|quad_start|>령ღքוะውஞछ Done."
+ },
+ {
+  "host": "layer-0 patch",
+  "general_ok": 8,
+  "general_calls": 0
+ },
+ {
+  "host": "late announcer",
+  "n": 1,
+  "opened": true,
+  "called": true,
+  "ran_exactly": true,
+  "then": " Done."
+ },
+ {
+  "host": "late announcer",
+  "n": 3,
+  "opened": true,
+  "called": true,
+  "ran_exactly": true,
+  "then": " Done."
+ },
+ {
+  "host": "late announcer",
+  "n": 5,
+  "opened": true,
+  "called": true,
+  "ran_exactly": true,
+  "then": " Done."
+ },
+ {
+  "host": "late announcer",
+  "n": 6,
+  "opened": true,
+  "called": true,
+  "ran_exactly": true,
+  "then": " Done."
+ },
+ {
+  "host": "late announcer",
+  "n": 7,
+  "opened": true,
+  "called": true,
+  "ran_exactly": true,
+  "then": " Done."
+ },
+ {
+  "host": "late announcer",
+  "general_ok": 8,
+  "general_calls": 0
+ }
+]

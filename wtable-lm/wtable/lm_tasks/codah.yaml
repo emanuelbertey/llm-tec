@@ -1,0 +1,15 @@
+# CODAH (Chen et al. 2019): adversarially written sentence completions (SWAG-style, but crowd-written prompts, not ActivityNet).
+# Dev-only HellaSwag proxy. Only one split exists (2,776), used for measurement only.
+task: codah
+dataset_path: jaredfern/codah
+dataset_name: codah
+output_type: multiple_choice
+test_split: train
+process_docs: !function utils.codah
+doc_to_text: "{{question_propmt}}"
+doc_to_target: correct_answer_idx
+doc_to_choice: "{{candidate_answers}}"
+metric_list:
+  - {metric: acc, aggregation: mean, higher_is_better: true}
+  - {metric: acc_norm, aggregation: mean, higher_is_better: true}
+metadata: {version: 1.0}

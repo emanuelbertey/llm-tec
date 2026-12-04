@@ -1,0 +1,152 @@
+{
+ "bpb": {
+  "info": {
+   "model": "Qwen/Qwen3.5-0.8B",
+   "params": 752393024,
+   "sep_token": "<|endoftext|>",
+   "sep_id": 248044,
+   "eos_token": "<|im_end|>",
+   "eos_id": 248046
+  },
+  "results": {
+   "val@1024": {
+    "seq_len": 1024,
+    "total_bytes": 9985877,
+    "total_tokens": 2192203,
+    "sep_targets": 2000,
+    "bpb": 0.9038556014230176,
+    "bpb_noeos": 0.9017388020940719,
+    "tok_ppl": 17.354333165576737,
+    "sep_mean_nll": 7.32590642285347,
+    "eval_sec": 573.3
+   },
+   "val@512": {
+    "seq_len": 512,
+    "total_bytes": 9985877,
+    "total_tokens": 2192203,
+    "sep_targets": 2000,
+    "bpb": 0.9312050444481711,
+    "bpb_noeos": 0.928927066929051,
+    "tok_ppl": 18.919546906741402,
+    "sep_mean_nll": 7.883718551039696,
+    "eval_sec": 549.2
+   },
+   "test@1024": {
+    "seq_len": 1024,
+    "total_bytes": 9070019,
+    "total_tokens": 2009320,
+    "sep_targets": 2000,
+    "bpb": 0.8985259338472941,
+    "bpb_noeos": 0.896226528455075,
+    "tok_ppl": 16.632383744268335,
+    "sep_mean_nll": 7.228017704725265,
+    "eval_sec": 535.1
+   },
+   "test@512": {
+    "seq_len": 512,
+    "total_bytes": 9070019,
+    "total_tokens": 2009320,
+    "sep_targets": 2000,
+    "bpb": 0.9246849442162932,
+    "bpb_noeos": 0.9221945314460734,
+    "tok_ppl": 18.05096608892127,
+    "sep_mean_nll": 7.828435845255852,
+    "eval_sec": 502.1
+   },
+   "wiki@1024": {
+    "seq_len": 1024,
+    "total_bytes": 12735339,
+    "total_tokens": 2964485,
+    "sep_targets": 500,
+    "bpb": 0.8942523839190867,
+    "bpb_noeos": 0.8938032020301029,
+    "tok_ppl": 14.337101945004328,
+    "sep_mean_nll": 7.93027419757843,
+    "eval_sec": 790.2
+   },
+   "wiki@512": {
+    "seq_len": 512,
+    "total_bytes": 12735339,
+    "total_tokens": 2964485,
+    "sep_targets": 500,
+    "bpb": 0.9207533265146862,
+    "bpb_noeos": 0.9202658744457782,
+    "tok_ppl": 15.514322422900047,
+    "sep_mean_nll": 8.605931493282318,
+    "eval_sec": 740.2
+   },
+   "cosmo@1024": {
+    "seq_len": 1024,
+    "total_bytes": 1875592,
+    "total_tokens": 356082,
+    "sep_targets": 500,
+    "bpb": 0.5982907905282044,
+    "bpb_noeos": 0.5957487766404954,
+    "tok_ppl": 8.885045929266632,
+    "sep_mean_nll": 6.609547792911529,
+    "eval_sec": 95.0
+   },
+   "cosmo@512": {
+    "seq_len": 512,
+    "total_bytes": 1875592,
+    "total_tokens": 356082,
+    "sep_targets": 500,
+    "bpb": 0.6306875441210309,
+    "bpb_noeos": 0.6280983022201653,
+    "tok_ppl": 10.000656264583396,
+    "sep_mean_nll": 6.7323464179039005,
+    "eval_sec": 89.2
+   }
+  }
+ },
+ "lm_eval": {
+  "hellaswag": {
+   "acc,none": 0.3891655048795061,
+   "acc_stderr,none": 0.004865645485910459,
+   "acc_norm,none": 0.4963154750049791,
+   "acc_norm_stderr,none": 0.004989645929811662
+  },
+  "lambada_openai": {
+   "perplexity,none": 14.692775919098171,
+   "perplexity_stderr,none": 0.489465742110368,
+   "acc,none": 0.44323694934989327,
+   "acc_stderr,none": 0.00692094271014201
+  },
+  "arc_easy": {
+   "acc,none": 0.6590909090909091,
+   "acc_stderr,none": 0.009726579593423981,
+   "acc_norm,none": 0.6157407407407407,
+   "acc_norm_stderr,none": 0.00998112072460138
+  },
+  "arc_challenge": {
+   "acc,none": 0.33276450511945393,
+   "acc_stderr,none": 0.013769863046192425,
+   "acc_norm,none": 0.37457337883959047,
+   "acc_norm_stderr,none": 0.014144193471893432
+  },
+  "piqa": {
+   "acc,none": 0.6800870511425462,
+   "acc_stderr,none": 0.010882873582092218,
+   "acc_norm,none": 0.6942328618063112,
+   "acc_norm_stderr,none": 0.010749627366141762
+  },
+  "winogrande": {
+   "acc,none": 0.5777426992896606,
+   "acc_stderr,none": 0.013881582030658465
+  },
+  "openbookqa": {
+   "acc,none": 0.224,
+   "acc_stderr,none": 0.01866399446471086,
+   "acc_norm,none": 0.312,
+   "acc_norm_stderr,none": 0.020740596536488017
+  },
+  "sciq": {
+   "acc,none": 0.898,
+   "acc_stderr,none": 0.009575368801653944,
+   "acc_norm,none": 0.866,
+   "acc_norm_stderr,none": 0.010777762298369738
+  }
+ },
+ "model": "Qwen/Qwen3.5-0.8B",
+ "device": "Kaggle T4"
+}

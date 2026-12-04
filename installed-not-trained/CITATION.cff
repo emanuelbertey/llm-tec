@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "Installed, not trained: plugging programs into a model's weights"
+type: software
+authors:
+  - family-names: Bourgeois
+    given-names: Dylan
+version: 1.0.0
+date-released: "2026-11-26"
+license: MIT
+url: "https://dtsbourg.me/en/articles/installed-not-trained"
+doi: 10.5281/zenodo.24570919
+keywords:
+  - language models
+  - weight editing
+  - weight-space programming
+  - mechanistic interpretability
+preferred-citation:
+  type: article
+  title: "Installed, not trained: plugging programs into a model's weights"
+  authors:
+    - family-names: Bourgeois
+      given-names: Dylan
+  year: 2026
+  month: 11
+  url: "https://dtsbourg.me/en/articles/installed-not-trained"
+  doi: 10.5281/zenodo.24570919

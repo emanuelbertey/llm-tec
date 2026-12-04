@@ -1,0 +1,15 @@
+W1124 20:31:04.661000 70721 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:01<07:11,  1.02s/it]Loading weights:  55%|█████▍    | 234/426 [00:01<00:00, 287.92it/s]Loading weights:  87%|████████▋ | 371/426 [00:01<00:00, 272.45it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 231.13it/s]
+[transformers] The attention mask is not set with a batched input, and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+edited    direct    call                 n=60   called 60/60  arg_ok 60/60  result_ok 60/60  final_ok 60/60
+      (61s)
+edited    validate  call                 n=60   called 60/60  arg_ok 20/60  result_ok 60/60  final_ok 36/60
+      (72s)
+edited    route     sum questions        n=30   called 30/30  final_ok 30/30
+edited    route     general questions    n=30   called 0/30  final_ok 30/30
+      (60s)
+saved data/selfcall_graft2.json

@@ -1,0 +1,18 @@
+W1124 16:13:22.041000 84070 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<06:59,  1.01it/s]Loading weights:  55%|█████▌    | 235/426 [00:01<00:00, 295.47it/s]Loading weights:  87%|████████▋ | 369/426 [00:04<00:00, 71.88it/s] Loading weights: 100%|██████████| 426/426 [00:05<00:00, 71.15it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+write strength: least-written [21.997936248779297, 24.965856552124023, 25.029998779296875] median 44.934749603271484 explore4 choice [40.03274154663086, 44.065582275390625, 40.86798095703125]
+clear the 3 least-written coordinates [8, 69, 91] (graft2's choice)    KL 0.0285  top-1 agreement 0.9535
+clear 3 median-written coordinates [1174, 1256, 1567]                  KL 0.0026  top-1 agreement 0.9836
+clear the 3 smallest-embedding coordinates [476, 1006, 724] (explore4) KL 0.0034  top-1 agreement 0.9825
+clear the 3 most-written coordinates [0, 1399, 1573]                   KL 0.7968  top-1 agreement 0.7031
+  clear coordinate 8 alone                                             KL 0.0151  top-1 agreement 0.9628
+  clear coordinate 69 alone                                            KL 0.0050  top-1 agreement 0.9799
+  clear coordinate 91 alone                                            KL 0.0054  top-1 agreement 0.9781
+silence the 290 last-layer neurons that contribute least               KL 0.0006  top-1 agreement 0.9948
+silence the 100 last-layer neurons that contribute least               KL 0.0001  top-1 agreement 0.9974
+silence the 20 last-layer neurons that contribute least                KL 0.0000  top-1 agreement 0.9989
+silence 290 neurons with the smallest output weights in layer 0        KL 0.0091  top-1 agreement 0.9751
+silence 290 neurons with the smallest output weights in layer 15       KL 0.0009  top-1 agreement 0.9907
+silence 290 neurons with the smallest output weights in layer 30       KL 0.0124  top-1 agreement 0.9769

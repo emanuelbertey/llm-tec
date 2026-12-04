@@ -1,0 +1,304 @@
+[
+ {
+  "examples": [
+   1,
+   2,
+   3
+  ],
+  "n": 4,
+  "kind": "greedy",
+  "legal": 15,
+  "needed": 15,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3
+  ],
+  "n": 4,
+  "kind": "sampled",
+  "legal": 15,
+  "needed": 15,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3
+  ],
+  "n": 4,
+  "kind": "sampled",
+  "legal": 15,
+  "needed": 15,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3
+  ],
+  "n": 4,
+  "kind": "sampled",
+  "legal": 15,
+  "needed": 15,
+  "solved": true,
+  "reached_goal": true
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3
+  ],
+  "n": 4,
+  "kind": "sampled",
+  "legal": 15,
+  "needed": 15,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3
+  ],
+  "n": 4,
+  "kind": "sampled",
+  "legal": 15,
+  "needed": 15,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "n": 5,
+  "kind": "greedy",
+  "legal": 31,
+  "needed": 31,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "n": 5,
+  "kind": "sampled",
+  "legal": 31,
+  "needed": 31,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "n": 5,
+  "kind": "sampled",
+  "legal": 31,
+  "needed": 31,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "n": 5,
+  "kind": "sampled",
+  "legal": 31,
+  "needed": 31,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "n": 5,
+  "kind": "sampled",
+  "legal": 23,
+  "needed": 31,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "n": 5,
+  "kind": "sampled",
+  "legal": 31,
+  "needed": 31,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "n": 6,
+  "kind": "greedy",
+  "legal": 47,
+  "needed": 63,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "n": 6,
+  "kind": "sampled",
+  "legal": 47,
+  "needed": 63,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "n": 6,
+  "kind": "sampled",
+  "legal": 19,
+  "needed": 63,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "n": 6,
+  "kind": "sampled",
+  "legal": 19,
+  "needed": 63,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "n": 6,
+  "kind": "sampled",
+  "legal": 31,
+  "needed": 63,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "n": 6,
+  "kind": "sampled",
+  "legal": 19,
+  "needed": 63,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "n": 7,
+  "kind": "greedy",
+  "legal": 47,
+  "needed": 127,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "n": 7,
+  "kind": "sampled",
+  "legal": 23,
+  "needed": 127,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "n": 7,
+  "kind": "sampled",
+  "legal": 43,
+  "needed": 127,
+  "solved": false,
+  "reached_goal": false
+ },
+ {
+  "examples": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "n": 7,
+  "kind": "sampled",
+  "legal": 47,
+  "needed": 127,
+  "solved": false,
+  "reached_goal": false
+ }
+]

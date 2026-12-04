@@ -1,0 +1,14 @@
+# ScienceQA (Lu et al. 2022), text-only natural + social science items. Dev-only (Phase 3). validation = mining-free measurement.
+task: scienceqa_nat
+dataset_path: derek-thomas/ScienceQA
+output_type: multiple_choice
+training_split: train
+validation_split: validation
+process_docs: !function utils.sqa_nat
+doc_to_text: "{{query}}"
+doc_to_target: answer
+doc_to_choice: "{{choices}}"
+metric_list:
+  - {metric: acc, aggregation: mean, higher_is_better: true}
+  - {metric: acc_norm, aggregation: mean, higher_is_better: true}
+metadata: {version: 1.0}

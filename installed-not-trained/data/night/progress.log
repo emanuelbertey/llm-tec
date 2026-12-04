@@ -1,0 +1,16 @@
+23:36 start night_cost
+00:07 end night_cost (exit 0)
+00:07 start night_late_build
+00:17 end night_late_build (exit 0)
+00:17 start night_launch
+00:34 end night_launch (exit 0)
+00:34 start night_checksum
+00:53 end night_checksum (exit 0)
+00:53 start night_baseline
+01:01 end night_baseline (exit 0)
+01:01 start night_detect
+01:02 end night_detect (exit 0)
+01:02 start night_lora
+01:11 end night_lora (exit 0)
+01:12 start night_multi
+01:18 end night_multi (exit 0)

@@ -1,0 +1,57 @@
+{
+ "hanoi + rule 110, one announcer": {
+  "hanoi": {
+   "exact": 1792,
+   "of": 1792,
+   "margin": 35.2
+  },
+  "rule110": {
+   "exact": 17600,
+   "of": 17600,
+   "margin": 1.8
+  },
+  "kl": 0.012310795485973358,
+  "agree": 0.964657723903656
+ },
+ "as a file": {
+  "megabytes": 32.9,
+  "installed from file": {
+   "hanoi": {
+    "exact": 320,
+    "of": 320,
+    "margin": 35.2
+   },
+   "rule110": {
+    "exact": 2200,
+    "of": 2200,
+    "margin": 45.1
+   }
+  },
+  "after uninstall": {
+   "tensors bit-identical": 13,
+   "of": 77,
+   "largest difference": 1.4901161193847656e-08,
+   "kl": 7.81276987549262e-10,
+   "agree": 1.0
+  }
+ },
+ "adder": {
+  "exact": 3320,
+  "of": 3320,
+  "margin": 35.2,
+  "kl": 0.009863216429948807,
+  "agree": 0.9698660969734192
+ },
+ "hanoi alone": {
+  "exact": 1792,
+  "of": 1792,
+  "margin": 35.2,
+  "kl": 0.006782875396311283,
+  "agree": 0.9735863208770752
+ },
+ "hanoi alone, stored at half precision": {
+  "exact": 19,
+  "of": 320,
+  "margin": 0.0
+ }
+}

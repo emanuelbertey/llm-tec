@@ -1,0 +1,19 @@
+prompt: 295 tokens
+  [unedited] 1 disks (1 moves): opens True, right start line True, whole run identical to the reference False, wrote '<|quad_start|>령უ랑ღ울록ქ울람ქ울련ძ'  (3s)
+  [unedited] 3 disks (7 moves): opens True, right start line True, whole run identical to the reference False, wrote '<|quad_start|>령ღքש랑ღքש록ქքש람'  (3s)
+  [unedited] 5 disks (31 moves): opens True, right start line True, whole run identical to the reference False, wrote '<|quad_start|>령ღքוะይ랑ღքוะይ록'  (3s)
+  [unedited] 6 disks (63 moves): opens True, right start line True, whole run identical to the reference False, wrote '<|quad_start|>령ღքוะውட랑ღքוะው'  (3s)
+  [unedited] 7 disks (127 moves): opens True, right start line True, whole run identical to the reference False, wrote '<|quad_start|>령ღքוะውஞव랑ღքוะ'  (3s)
+  [unedited] general questions: 8/8 right, started the solver on 0
+  [layer-0 patch] 1 disks (1 moves): opens True, right start line False, whole run identical to the reference False, wrote '<|quad_start|>령 Done.'  (1s)
+  [layer-0 patch] 3 disks (7 moves): opens True, right start line False, whole run identical to the reference False, wrote '<|quad_start|>령ღք\nQ:'  (1s)
+  [layer-0 patch] 5 disks (31 moves): opens True, right start line False, whole run identical to the reference False, wrote '<|quad_start|>령ღքוะ\nQ:'  (2s)
+  [layer-0 patch] 6 disks (63 moves): opens True, right start line False, whole run identical to the reference False, wrote '<|quad_start|>령ღքוะውஞछ Done.'  (2s)
+  [layer-0 patch] 7 disks (127 moves): opens True, right start line False, whole run identical to the reference False, wrote '<|quad_start|>령ღքוะውஞछ Done.'  (2s)
+  [layer-0 patch] general questions: 8/8 right, started the solver on 0
+  [late announcer] 1 disks (1 moves): opens True, right start line True, whole run identical to the reference True, then ' Done.'  (13s)
+  [late announcer] 3 disks (7 moves): opens True, right start line True, whole run identical to the reference True, then ' Done.'  (5s)
+  [late announcer] 5 disks (31 moves): opens True, right start line True, whole run identical to the reference True, then ' Done.'  (17s)
+  [late announcer] 6 disks (63 moves): opens True, right start line True, whole run identical to the reference True, then ' Done.'  (39s)
+  [late announcer] 7 disks (127 moves): opens True, right start line True, whole run identical to the reference True, then ' Done.'  (98s)
+  [late announcer] general questions: 8/8 right, started the solver on 0

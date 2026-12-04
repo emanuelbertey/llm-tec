@@ -1,0 +1,340 @@
+<main>
+<header class="top">
+  <p class="kicker">Draft write-up · November 2026</p>
+  <h1>Installed, not trained: plugging programs into a model's weights</h1>
+  <p class="dek">We wrote a program into the weights of an open 4-billion-parameter model. No training: 2.6 million numbers in one attention head, worked out from formulas and shipped as a 10 MB patch. The patched model plays Tower of Hanoi for 1,023 moves without an error. A second build lets the model launch the program by itself.</p>
+</header>
+
+<figure class="fig hero" id="fig-hero">
+  <div class="fig-body">
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Number of disks"><button id="hero-n5" aria-pressed="false">5 disks</button><button id="hero-n6" aria-pressed="true">6 disks</button></div>
+      <button class="btn" id="hero-play">Replay</button>
+      <input type="range" id="hero-t" min="0" max="63" value="63" aria-label="Move">
+      <span class="readout" id="hero-read"></span>
+    </div>
+    <div class="hero-rows">
+      <div class="hero-row">
+        <div class="hero-side"><h4><span class="swatch" style="background:var(--host)"></span>The model as shipped</h4><div id="hero-host"></div></div>
+        <div class="hero-out"><div class="ribbon" id="hero-host-ribbon"></div><div class="status" id="hero-host-status"></div></div>
+      </div>
+      <div class="hero-row">
+        <div class="hero-side"><h4><span class="swatch" style="background:var(--prog)"></span>The same model, program installed</h4><div id="hero-prog"></div></div>
+        <div class="hero-out"><div class="ribbon" id="hero-prog-ribbon"></div><div class="status" id="hero-prog-status"></div></div>
+      </div>
+    </div>
+  </div>
+  <figcaption><b>Figure 1.</b> Both rows replay text the model wrote. Top: Qwen3.5-4B-Base, shown four worked solutions and asked for the next size, writes legal moves for a while and then one that is not allowed. Bottom: the same model with the patch applied. A person types the first line; the model writes every later position of the puzzle, in borrowed letters, until it halts. The installed program ends on peg B for an odd number of disks and C for an even number.</figcaption>
+</figure>
+
+<div class="facts">
+  <div><b>1,023</b><span>moves without an error, ten disks, with the patch</span></div>
+  <div><b>0</b><span>gradient steps, training examples or added parameters</span></div>
+  <div><b>10.6 MB</b><span>one patch file; removing it restores the original bits</span></div>
+  <div><b>6 of 6</b><span>runs launched by the model itself: second build, main prompt</span></div>
+</div>
+
+<section class="prose">
+<p>A language model can describe an algorithm and still be unable to run it. Shown worked solutions to Tower of Hanoi and asked for the next size, the model we used solved four disks in one attempt out of six, and five, six or seven disks in none of sixteen.<span class="mn" role="note">One greedy and several sampled attempts per size. The prompt held worked solutions for the smaller sizes, up to four disks.</span> Fine-tuned on the solutions for one to six disks, it learned those sizes and nothing beyond them. The usual fix is to hand the work to an outside tool.</p>
+<p>We did something else. We treated the model as a machine you can install software on. The program is not learned and not attached. It is written into weights the model already has, and from then on the model runs it natively, one token at a time.</p>
+<p class="note"><b>The rule.</b> No training of any kind. Every number we changed is a closed-form function of the model's existing weights and a small table that describes the program. No gradients, no fitting to examples, no search over what to write.</p>
+<p>There are two builds, and each result below says which it comes from. <strong>The patch</strong> rewrites one attention head in the first layer. It is a file you apply to the unmodified model and take off again. A person starts it by typing one line. <strong>The launchable build</strong> does the same computation but hands over its answer differently, which lets the model start the program on its own. It is not a small file: it nudges about a quarter of the model's numbers, each by a tiny amount. Most of this article is about the patch. The last third is about why the model could not launch it, and what fixed that.</p>
+
+<h2>The one loop a language model has</h2>
+<p>Hand-written weights that run an algorithm exactly are not new, and <a href="https://arxiv.org/abs/2611.18114">recent work</a> shows that a frontier model can write them. The most ambitious version, <a href="https://mbzuai-oryx.github.io/LoopedWSP/">Looped Weight-Space Programming</a>, writes one small block and applies it as many times as the problem needs. That is a loop over depth, in a network built for the task. The network does nothing else, and connecting such networks to a language model is left as future work.</p>
+<p>A pretrained model cannot loop over depth. Its 32 layers are all different and each runs once per token. But it does repeat one thing: each token it writes is fed back in. If something inside the model decides the next token, and that token changes what it decides next, the model is running a loop. The memory of the computation is the text written so far. We call that text the tape.</p>
+</section>
+
+<figure class="fig">
+  <div class="fig-body"><div class="dia-scroll" id="loop-dia"></div></div>
+  <figcaption><b>Figure 2.</b> Two places a loop can live. A purpose-built network repeats one block over depth and keeps its state inside. A pretrained model runs each of its layers once per token; its only loop is that the token it writes comes back in, so the state has to live in the text.</figcaption>
+</figure>
+
+<section class="prose">
+<h2>Tower of Hanoi is counting</h2>
+<p>To install a program we first have to put it in a form this loop can run: read a little, write one token, repeat. Hanoi has such a form. Number the moves 1, 2, 3 and write each number in binary. Adding one clears a run of trailing ones and then sets a single zero. That one bit names the disk that moves, and each disk always travels the same way round the three pegs: odd disks one way, even disks the other.</p>
+<p>So a position of the puzzle fits in one cell per disk, holding that disk's peg and one bit of the counter. To make a move, sweep across the cells carrying a one. While the carry meets a 1 it clears it and travels on. Where it meets a 0 it sets it, moves that disk one peg round, and stops.</p>
+</section>
+
+<figure class="fig" id="fig-count">
+  <div class="fig-body">
+    <div class="controls">
+      <button class="btn icon" id="count-prev" aria-label="Previous move">◀</button>
+      <button class="btn icon" id="count-next" aria-label="Next move">▶</button>
+      <input type="range" id="count-t" min="0" max="15" value="6" aria-label="Move">
+      <span class="readout" id="count-read"></span>
+    </div>
+    <div class="count-grid">
+      <div class="panel"><h4>Move counter, lowest bit first</h4><div id="count-rows" class="count-rows"></div></div>
+      <div class="panel"><h4>The puzzle after this move</h4><div id="count-board"></div><div class="status" id="count-status"></div></div>
+    </div>
+  </div>
+  <figcaption><b>Figure 3.</b> Four disks, fifteen moves. Each row is the move number in binary with the lowest bit on the left, so column 1 is the smallest disk. Outlined cells are the ones the carry passed through; the filled one is where it stopped, and that disk moves.</figcaption>
+</figure>
+
+<section class="prose">
+<h2>The tape</h2>
+<p>Each cell is written as one token. A cell's token has to say three things at once: which column it is in, what it holds, and whether the carry is still travelling when the sweep leaves it. We gave every such combination its own token: 100 symbols for up to ten disks, plus one that halts.</p>
+<p>The tokens are borrowed letters, and each column borrows from a different script: Hangul for the first, Georgian for the second, and so on. The scripts do two jobs. A letter tells the head which column it belongs to. And the machine can only fire when letters from two neighbouring columns appear in one unbroken run, which ordinary text in any single one of these languages does not produce.</p>
+<p>What the model writes is therefore not a list of moves. It is the position of the puzzle after every move, in these letters. Reading it takes a lookup table, and the model never translates it back.</p>
+</section>
+
+<figure class="fig" id="fig-alpha">
+  <div class="fig-body">
+    <p class="fig-title">One line of output, decoded</p>
+    <div id="alpha-line" class="tape-lines" style="margin-bottom:1.3rem"></div>
+    <p class="fig-title">The whole instruction set</p><p class="fig-sub">One column of the tape per script. Hover a letter to read it.</p>
+    <div class="table-scroll"><table class="specimen" id="alpha-table"></table></div>
+  </div>
+  <figcaption><b>Figure 4.</b> The 100 symbols of the Hanoi program. A symbol's script gives its column, which is its disk; its row gives the counter bit, the peg, and whether the carry travels on. Column 11 exists only to end a ten-disk line.</figcaption>
+</figure>
+
+<section class="prose">
+<h2>Inside the head</h2>
+<p>The first layer of this model uses a recurrent kind of attention.<span class="mn" role="note">Three of every four layers in this model use it. Each head carries a memory matrix forward from token to token and updates it with a delta rule.</span> Each head keeps a small memory that it updates at every token. It forms a key and a value from the current token and adjusts the memory so that this key now returns this value. At full strength the adjustment replaces whatever was stored under that key. Reading uses a query in the same way.</p>
+<p>We took over one head, the one whose removal changes the model's predictions on ordinary text the least, and gave each of its parts a job:</p>
+<ol class="parts">
+  <li><b>Key.</b> The current symbol's column picks a memory slot.</li>
+  <li><b>Value.</b> The symbol's contents go into that slot, replacing the column's entry from the previous line.</li>
+  <li><b>Query.</b> The head reads the slot of the next column, which still holds last line's entry.</li>
+  <li><b>Gate.</b> The model applies a gate to each channel of what was read. We use it as a selector: the current symbol opens only the channels for the column it asks about and the carry it brings. Exactly one channel is both open and non-empty. It stands for the pair "old contents, carry".</li>
+  <li><b>Output.</b> The output matrix sends that channel to the embedding of the next symbol. This matrix is the program's table.</li>
+</ol>
+<p>One more thing makes it work, and it comes back later. The head sits in the first layer with 31 layers above it. For its choice to survive them, the next symbol's embedding is written 20,000 units long into a stream whose normal size at that point is about 3. Nothing the later layers add can outvote it.</p>
+</section>
+
+<figure class="fig" id="fig-head">
+  <div class="fig-body">
+    <div class="controls">
+      <button class="btn icon" id="head-prev" aria-label="Previous token">◀</button>
+      <button class="btn icon" id="head-next" aria-label="Next token">▶</button>
+      <button class="btn" id="head-play">Play</button>
+      <input type="range" id="head-t" min="0" max="32" value="9" aria-label="Token">
+      <span class="readout" id="head-read"></span>
+    </div>
+    <div class="stepper">
+      <div class="panel"><h4>Tape, three disks</h4><div class="legend"><span><span class="cell small typed"></span>typed by a person</span><span><span class="cell small run"></span>written by the model</span></div><div class="tape-lines" id="head-tape"></div></div>
+      <div class="panel"><h4>What the head does with the outlined symbol</h4><div class="pipe" id="head-pipe"></div></div>
+    </div>
+    <div class="heat-head">
+      <div><p class="fig-title">The weights themselves</p><p class="fig-sub" id="heat-sub"></p></div>
+      <div class="seg" role="group" aria-label="Weights shown"><button id="heat-before" aria-pressed="false">Before installing</button><button id="heat-after" aria-pressed="true">After installing</button></div>
+    </div>
+    <div class="table-scroll"><div class="heats" id="head-heats"></div></div>
+  </div>
+  <figcaption><b>Figure 5.</b> The patched head running in your browser from its real weights. Step through three disks and watch each part act. Below, every row of the head's weights is drawn by what it reads on each of the 100 symbols, with the current symbol marked. Orange is "on", blue-grey is "off". Switch to the original weights to see the head as it shipped, on the same scale.</figcaption>
+</figure>
+
+<section class="prose">
+<h2>Install, stack, uninstall</h2>
+<p>Because the program lives in one head, installing it changes 2.63 million of the model's 4.2 billion numbers, about six in every ten thousand. The patch file holds only those rows. Applying it returns what it overwrote, so uninstalling restores the model bit for bit.</p>
+</section>
+
+<figure class="fig" id="fig-scale">
+  <div class="fig-body"><div class="scale-grid">
+    <svg class="diagram" viewBox="0 0 420 420" role="img" aria-label="A square for the model's 4.2 billion numbers with a small square, to scale, for the 2.63 million the patch changes" style="max-width:26rem">
+      <rect x="10" y="10" width="400" height="400" rx="6" class="box-host"/>
+      <rect x="386" y="386" width="10" height="10" class="sq-prog"/>
+      <text x="26" y="40" class="t-strong">The model: 4.2 billion numbers</text>
+      <path d="M380 380 L340 340" class="wire"/><text x="336" y="332" text-anchor="end" class="t-strong">The patch: 2.63 million</text><text x="336" y="348" text-anchor="end">drawn to scale</text>
+    </svg>
+    <table class="plain" style="margin:0">
+      <tr><th>Operation</th><th>What we checked</th></tr>
+      <tr><td>Install</td><td>Applied from its 10.6 MB file to the unmodified model</td></tr>
+      <tr><td>Stack</td><td>Hanoi and Rule 110 together, in two heads: both exact over 12,512 tokens</td></tr>
+      <tr><td>Uninstall</td><td>Removed in the other order from installing: every tensor identical to the original</td></tr>
+      <tr><td>Swap</td><td>The adder put into the second head in place of Rule 110</td></tr>
+    </table>
+  </div></div>
+  <figcaption><b>Figure 6.</b> The patch, to scale. The small square has 0.06% of the large one's area.</figcaption>
+</figure>
+
+<section class="prose">
+<p>The engine is not specific to Hanoi. A program is a table from "old contents, carry" to the next symbol, so a different table is a different program. We wrote two more: Rule 110, a cellular automaton in which each cell's next state depends on itself and its two neighbours, and a binary adder for numbers up to ten bits. Both install into a second head with their own letters.</p>
+</section>
+
+<figure class="fig" id="fig-progs">
+  <div class="fig-body">
+    <div class="controls"><div class="seg" role="group" aria-label="Program"><button data-prog="hanoi" aria-pressed="true">Tower of Hanoi</button><button data-prog="rule110" aria-pressed="false">Rule 110</button><button data-prog="adder" aria-pressed="false">Binary adder</button></div></div>
+    <div id="prog-body"></div>
+    <div class="table-scroll"><table class="plain" style="margin:1.1rem 0 0">
+      <tr><th>Program</th><th>Symbols</th><th>Table entries</th><th>Every token checked, tape fed in</th><th>Written by the model alone</th></tr>
+      <tr><td>Tower of Hanoi</td><td>100</td><td>134</td><td>2,112 of 2,112, one to seven disks</td><td>8 and 10 disks, identical to the reference</td></tr>
+      <tr><td>Rule 110</td><td>90</td><td>114</td><td>10,400 of 10,400, 40 start patterns</td><td>30 generations, identical</td></tr>
+      <tr><td>Binary adder</td><td>110</td><td>180</td><td>3,320 of 3,320, 464 sums</td><td>20 of 20 sums</td></tr>
+    </table></div>
+  </div>
+  <figcaption><b>Figure 7.</b> Three programs on one engine, all with the patch. The panel above is a simulation of the tables in your browser, not the model; the table gives what the model itself did, checked against ordinary reference code. The smallest margin by which the right token won was 35 logits. The ten-disk run is 11,264 tokens and took about fourteen minutes on a laptop.</figcaption>
+</figure>
+
+<section class="prose">
+<h2>Against prompting and fine-tuning</h2>
+<p>The two ordinary ways to get a model to do something are to show it examples and to train it. On this task neither extrapolates. Prompted with worked solutions, the unmodified model manages four disks once in six attempts and nothing larger. Fine-tuned on the complete solutions for one to six disks, it reproduces those and fails at seven and eight after 47 legal moves each: it has memorised sequences, not learned the procedure.<span class="mn" role="note">Low-rank adapters on every layer's MLP: six million trainable numbers, 360 gradient steps, about seven minutes. This is the only place in the project that uses gradients.</span> The patch has seen no examples, and works at every size its tape can hold.</p>
+</section>
+
+<figure class="fig" id="fig-vs">
+  <div class="fig-body">
+    <p class="fig-title">Who solves which size</p><p class="fig-sub">Attempts that produced a complete legal solution</p>
+    <div class="table-scroll"><table class="matrix">
+      <tr><th>Disks (moves)</th><th>3 (7)</th><th>4 (15)</th><th>5 (31)</th><th>6 (63)</th><th>7 (127)</th><th>8 (255)</th><th>10 (1,023)</th></tr>
+      <tr><td><span class="swatch" style="display:inline-block;margin-right:0.5rem;background:var(--host)"></span>Prompted with worked examples</td><td><span class="mark y">1 of 1</span></td><td><span class="mark n">1 of 6</span></td><td><span class="mark n">0 of 6</span></td><td><span class="mark n">0 of 6</span></td><td><span class="mark n">0 of 4</span></td><td><span class="mark n">0 of 1</span></td><td>–</td></tr>
+      <tr><td><span class="swatch" style="display:inline-block;margin-right:0.5rem;background:var(--ink-3)"></span>Fine-tuned on one to six disks</td><td><span class="mark y">✓</span></td><td>–</td><td><span class="mark y">✓</span></td><td><span class="mark y">✓</span></td><td><span class="mark n">✕</span></td><td><span class="mark n">✕</span></td><td>–</td></tr>
+      <tr><td><span class="swatch" style="display:inline-block;margin-right:0.5rem;background:var(--prog)"></span>Patch: no examples, no training</td><td><span class="mark y">✓</span></td><td><span class="mark y">✓</span></td><td><span class="mark y">✓</span></td><td><span class="mark y">✓</span></td><td><span class="mark y">✓</span></td><td><span class="mark y">✓</span></td><td><span class="mark y">✓</span></td></tr>
+    </table></div>
+  </div>
+  <figcaption><b>Figure 8.</b> Prompting and fine-tuning both work inside what they were shown and stop there. The fine-tuned model writes moves and the patched model writes positions, so their outputs are graded the same way, by replaying them, but they are not the same format. A dash means not tried.</figcaption>
+</figure>
+
+<section class="prose">
+<h2>What it costs the host</h2>
+<p>Installed software should not break the machine. We compared the patched model's next-token predictions with the unmodified model's on text unrelated to the program.<span class="mn" role="note">KL divergence measures how far one probability distribution is from another; zero means identical. Agreement is how often both models rank the same token first.</span> On 51,200 tokens of English prose and code, the two models agree on the most likely next token 98.5% of the time, and the average KL divergence is 0.0023. Deleting the head and installing nothing gives the same two numbers. On this text, the whole cost of the patch is the head it occupies. Two patches cost what deleting two heads costs: 0.0074 and 97.0%.</p>
+<p>Two cautions. The first is what 98.5% means in practice: about one token in 65 changes, and when a model writes freely, one changed token can send the rest of a passage somewhere else. We had each version continue 100 openings for 36 tokens. The patched model wrote the identical continuation for 55 of them. So did the model with the head simply deleted: free writing is sensitive to any change at all. The second is text that uses the borrowed letters. On Wikipedia articles in the twelve scripts, where one token in nine is a reserved letter, the patch costs 0.013 against 0.0032 for deleting the head, four times as much, and most of all in Tamil and Arabic.</p>
+</section>
+
+<figure class="fig" id="fig-cost">
+  <div class="fig-body">
+    <div class="multiples">
+      <div><p class="fig-title">English prose and code</p><p class="fig-sub">Average KL from the unmodified model, 51,200 tokens</p><div id="cost-en"></div></div>
+      <div><p class="fig-title">Wikipedia in the twelve tape scripts</p><p class="fig-sub">Average KL from the unmodified model, 18,432 tokens</p><div id="cost-ml"></div></div>
+    </div>
+    <p class="fig-title" style="margin-top:1.6rem">Free writing</p><p class="fig-sub">Of 100 openings continued for 36 tokens, how many came out identical to the unmodified model's</p>
+    <div id="cost-same" style="max-width:34rem"></div>
+    <p class="fig-title" style="margin-top:1.6rem">Three of those openings</p><p class="fig-sub">Shaded text is where a version departs from the unmodified model.</p>
+    <div id="cost-cont" class="conts"></div>
+  </div>
+  <figcaption><b>Figure 9.</b> Cost on unrelated text. Grey bars are controls: the same heads deleted and nothing installed. On English and code the patch costs what its head costs, and the launchable build several times more. On text in the tape scripts the patch costs four times its head. Free writing changes often under every version, the controls included. The three passages are ones we chose before running anything.</figcaption>
+</figure>
+
+<section class="prose">
+<h2>The host cannot launch what it cannot see</h2>
+<p>Up to here a person types the first line. An installed program should be something the model can start. Hanoi's call is short: an opening token, then the start line for the number of disks. We gave the model a legend listing the start line for each size, two worked examples and a new question.</p>
+<p>The unmodified model writes the call correctly every time. It then has to invent the run, and gets it wrong. The patched model does worse. It writes the opening token and a few letters, and stops. It never completes the start line.</p>
+<p>The reason is the 20,000. A write that large decides the output, but it also swamps everything else at that position, for every layer above it. To the rest of the network, a token that launched a run no longer looks like anything. The worked examples in the prompt each contain such a token. The model cannot see how they ended, so it cannot learn how to end its own.</p>
+</section>
+
+<figure class="fig" id="fig-blind">
+  <div class="fig-body">
+    <p class="fig-title">Asked for three disks, each version writes</p>
+    <div id="blind-tr" class="trs"></div>
+    <div class="multiples" style="margin-top:1.6rem">
+      <div><p class="fig-title">How much of the launch token survives</p><p class="fig-sub">Similarity of its internal state to the unmodified model's, layer by layer</p><div id="blind-cos"></div></div>
+      <div><p class="fig-title">How large the stream is at that token</p><p class="fig-sub">Vector length after each layer, logarithmic scale</p><div id="blind-norm"></div></div>
+    </div>
+  </div>
+  <figcaption><b>Figure 10.</b> Why the patched model cannot launch its own program. With the patch, the token that starts a run is unrecognisable from the first layer on: its similarity to the same token in the unmodified model falls from 1 to about 0 and stays there, because the stream at that position is several thousand times its usual length. The launchable build, described next, keeps it at 0.94 or higher until the final layer.</figcaption>
+</figure>
+
+<section class="prose">
+<h2>Write quietly, answer late</h2>
+<p>The fix keeps the computation in the first layer and moves the announcement to the last. The head no longer writes an embedding. It writes two small numbers along reserved directions of the residual stream:<span class="mn" role="note">The residual stream is the running vector each token position carries up through the layers. Every layer reads it and adds to it.</span> the index of the next symbol in a table, and a reference value of 0.5. Those directions are removed from the output of every other component in every layer, so the two numbers reach the top unchanged. They are also chosen at right angles to the embeddings of all the tape letters, so on a tape token they hold exactly what the head wrote.</p>
+<p>At the last layer a bank of neurons turns the index into a symbol. Pair <i>k</i> switches on when the index reaches <i>k</i> and swaps symbol <i>k</i>−1 for symbol <i>k</i>. Ordinary tokens must not set it off, and they carry a little along any direction just by having an embedding. So two relay neurons square the reference on the way up. A real call's 0.5 becomes large; an ordinary token's stray 0.01 becomes nothing.</p>
+<p>This is no longer a one-head patch. Removing four directions from every writer touches the 64 matrices that hold about a quarter of the model's numbers, each by a small amount, and it costs more: on the same 51,200 tokens, a KL of 0.016 and 96.0% agreement, about seven times the patch. On Wikipedia text in the tape scripts it costs 0.0095, a little less than the patch does there. It still ships as a file, 33 MB for two programs sharing one announcer, which rebuilds the edit on an unmodified model. Uninstalling it restores the weights to within rounding (the largest difference is 1.5 parts in a hundred million), not bit for bit.</p>
+</section>
+
+<figure class="fig" id="fig-quiet">
+  <div class="fig-body">
+    <div class="dia-scroll" id="quiet-dia"></div>
+    <p class="fig-title" style="margin-top:1.5rem">The announcer</p><p class="fig-sub">Drag the index the first layer whispers and see what the last layer says.</p>
+    <div class="controls"><div class="seg" role="group" aria-label="Kind of token"><button id="stair-call" aria-pressed="true">A program token</button><button id="stair-ord" aria-pressed="false">An ordinary token</button></div><input type="range" id="stair-k" min="1" max="101" value="37" aria-label="Index"><span class="readout" id="stair-read"></span></div>
+    <div class="stair" id="stair-body"></div>
+  </div>
+  <figcaption><b>Figure 11.</b> Top: the two designs side by side, drawn over the model's 32 layers. Bottom: the launchable build's last step. The relays turn a reference of 0.5 into a strong signal and an ordinary token's trace into almost none, so the bank of neurons only speaks when a program is running.</figcaption>
+</figure>
+
+<section class="prose">
+<h2>The host launches the program</h2>
+<p>With the launchable build, the model writes the call, the program runs to its halt symbol, and the model carries on. With the prompt shown below it did so for all six sizes we tried: 1, 3, 5, 6, 7 and 8 disks, the last a run of 255 moves and 2,300 tokens. On 24 general-knowledge questions in the same format it answered correctly and never started the solver.</p>
+<p>How well this works depends on how well the prompt teaches the call. We tried two more prompts. With different wording and different worked examples, the unmodified model itself wrote the right start line for only four of six sizes, and the launchable build launched exactly those four. With a bare legend and a single example, the model found the right start line for one or two sizes out of nine, and one run launched. In all, 11 of 21 attempts launched, and every run that started was exact to its last token. The one-head patch launched none of the 21.</p>
+<p>This is the model learning a call format from its prompt, not deciding unprompted that it needs a tool: the legend and the examples are right there. What changed is that the model can now learn from them.</p>
+<p>We first found and fixed the problem on a smaller program, a checksum over a string of digits, whose call is made of ordinary digit tokens. There the numbers are larger. Out of 60 questions, the unmodified model working step by step gets 54 right. With the checksum written loudly at the first layer, the model never completes a call and gets 12 right by guessing. Written quietly, it completes the call and answers correctly 60 times out of 60, and on fresh numbers in three differently worded prompts, 300 times out of 300. When 30 general questions are mixed in, it calls on all 30 checksum questions and on none of the others.</p>
+<p>One task still fails, and the failure is the host's. Asked whether a code's last digit matches the checksum of the rest, the model calls every time and the program is right about what it is given. But in 40 of 60 cases the model passes the whole code, not the code without its last digit. Installing a program does not teach the model how to use it well.</p>
+</section>
+
+<figure class="fig" id="fig-launch">
+  <div class="fig-body">
+    <p class="fig-title">The whole prompt, and what the launchable build wrote</p>
+    <div class="legend"><span><span class="cell small typed"></span>prompt</span><span><span class="cell small hostw"></span>written by the model</span><span><span class="cell small late"></span>written by the installed program</span></div>
+    <div class="transcript scrollbox" id="launch-prompt"></div>
+    <div class="multiples" style="margin-top:1.6rem">
+      <div><p class="fig-title">Tower of Hanoi, launched by the model</p><p class="fig-sub">Three prompts, one attempt per size, sizes up to ten disks</p><div class="table-scroll"><table class="matrix" id="launch-matrix"></table></div></div>
+      <div><p class="fig-title">A second program: check digit of a number</p><p class="fig-sub">60 questions, final answers right</p><div id="launch-bars"></div></div>
+    </div>
+  </div>
+  <figcaption><b>Figure 12.</b> The model launching installed programs. For Hanoi, a launch needs the model to write the right start line, and a weaker prompt makes that rarer, with or without the program. Every run that started finished exactly. The checksum bars are the original 60 questions; three further prompt formats with 100 fresh numbers each gave 300 of 300.</figcaption>
+</figure>
+
+<section class="prose">
+<h2>How a weight is written</h2>
+<p>Everything above depends on writing a weight row that reads a chosen value on one token and exactly zero on a list of others. In the first layer this is possible because a token's input does not depend on context: it is the token's embedding, normalised. Take the token's input vector and remove from it the part that lies along each of the other tokens' vectors. What is left is a direction private to that token. Scale it so that it reads 1 on its own token. A row that should read 20 on these symbols and nothing on those is then a weighted sum of private directions.</p>
+</section>
+
+<figure class="fig">
+  <div class="fig-body"><div class="dia-scroll">
+  <svg class="diagram" viewBox="0 0 760 250" role="img" aria-label="A token's private direction is its input vector with the other tokens' directions removed.">
+    <defs><marker id="mh" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="head"/></marker>
+    <marker id="mhp" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" class="head-prog"/></marker></defs>
+    <line x1="120" y1="200" x2="330" y2="200" class="wire" marker-end="url(#mh)"/><text x="336" y="204">input of symbol B</text>
+    <line x1="120" y1="200" x2="270" y2="80" class="wire" marker-end="url(#mh)"/><text x="278" y="78">input of symbol A</text>
+    <line x1="270" y1="200" x2="270" y2="86" style="stroke:var(--axis);stroke-width:1" />
+    <line x1="120" y1="200" x2="120" y2="62" class="wire-prog" marker-end="url(#mhp)"/><text x="60" y="52" class="t-strong">private direction of A</text>
+    <rect x="120" y="186" width="14" height="14" style="fill:none;stroke:var(--ink-3);stroke-width:1"/>
+    <text x="120" y="232">reads 1 on A, 0 on B</text>
+    <line x1="470" y1="20" x2="470" y2="236" style="stroke:var(--rule)"/>
+    <text x="500" y="52" class="t-strong">A weight row is a sum of these</text>
+    <text x="500" y="84">row = 20 × private(A)</text><text x="500" y="106">        − 20 × private(B)</text><text x="500" y="128">        + 0 × private(C) …</text>
+    <text x="500" y="166">reads +20 on A, −20 on B,</text><text x="500" y="186">and 0 on every other reserved letter</text>
+  </svg></div></div>
+  <figcaption><b>Figure 13.</b> The one primitive. With two tokens it is a picture: remove from A's input the part along B. The real version removes 285 other directions from each of 286 reserved tokens, in 2,560 dimensions.</figcaption>
+</figure>
+
+<section class="prose">
+<p>Ordinary tokens are handled differently, since there are 248,000 of them. The head's keys and queries are normalised to unit length, so we add channels that read zero on tape letters and very large on everything else. An ordinary token's key and query then point almost entirely into those channels and away from the memory.</p>
+<p>Two choices sit near the edge of the rule and should be stated. Private directions are arithmetic, but building them amounts to solving a small linear system. And for the launchable build, the directions to reserve were chosen by clearing candidates one at a time and measuring the cost on ordinary text: a search over where to write, never over what.</p>
+
+<h2>Related work</h2>
+<p>The rule comes from <a href="https://arxiv.org/abs/2611.21885">Language Models Can Rewrite Their Own Weights</a>, which has a model edit itself with no gradients and asks that "every value" in an edit be "written by the model's own reasoning". Its edits are coarse and remove obstacles; none installs a new behaviour. Looped Weight-Space Programming runs far harder programs than ours, mazes, Sudoku and a million-move Hanoi, in networks written from nothing. What is different here is the host: the program goes into a pretrained model that keeps working, through its normalisation layers and in its existing tensors, and the model can be the one to start it.</p>
+
+<h2>Limits</h2>
+<ul>
+  <li><strong>The launchable build costs several times more than the patch</strong> on ordinary text, and its uninstall is exact only to rounding. All three programs run on it, and two can share one announcer, but with two the narrowest winning margin fell to 1.8 logits, so that table is close to its limit.</li>
+  <li><strong>Launching depends on the prompt.</strong> Six of six with our main prompt, four of six and one of nine with two others. The model has to be taught the call, and a 4B model is easily confused about it.</li>
+  <li><strong>Half precision breaks both builds.</strong> Rounded to the 16-bit format the model ships in, the patch gets 446 of 640 tokens right and the launchable build 19 of 320. They need the model loaded at full precision.</li>
+  <li><strong>The output is a tape, not an answer in words.</strong> The model never converts it to moves.</li>
+  <li><strong>Small scale.</strong> This build gives the tape 11 columns, so Hanoi stops at ten disks, and it writes about 14 tokens a second.</li>
+  <li><strong>One model.</strong> Everything here is one 4B checkpoint whose first layer happens to have a recurrent memory. We have not tried another architecture.</li>
+  <li><strong>Not written by the model.</strong> A larger model and a person wrote these edits over many attempts, with tests in the loop.</li>
+  <li><strong>The same method could hide a trigger, though not quietly.</strong> A patch that ordinary evaluation barely registers is also a way to plant behaviour. These edits are trivial to find in the weights: the largest weight in the model as shipped is 0.7, and the patch contains weights of 93,000. We have not tried to make them hard to find.</li>
+</ul>
+
+<h2>Appendix: what broke along the way</h2>
+<p><strong>A zero is not zero.</strong> The design needs some weights to read exactly zero on certain tokens. Stored as 32-bit floats they read about one part in ten million instead, and the head multiplies whatever it reads by the size of its write. On a test page we wrote in the twelve scripts, that turned rounding error into wrong predictions. The cure was to make "off" a firmly negative value, where the activation function is flat, and only for the program's own symbols. Doing it for every token switched the machine on for common English words and cut agreement with the original model to 40%.</p>
+</section>
+
+<figure class="fig" id="fig-trail">
+  <div class="fig-body">
+    <div class="multiples">
+      <div><p class="fig-title">Cost on a page we wrote in the twelve scripts, fix by fix</p><p class="fig-sub">Average KL from the unmodified model, logarithmic scale</p><div id="trail-chart"></div></div>
+      <div><ol class="trail" id="trail-list"></ol></div>
+    </div>
+  </div>
+  <figcaption><b>Figure 14.</b> The same 907-token page after each change to the engine. Deleting the head costs 0.0030 on this page.</figcaption>
+</figure>
+
+<section class="prose">
+<p><strong>The quietest directions were the expensive ones.</strong> For the launchable build we first reserved the coordinates the network writes to least, expecting it to miss them least. Clearing those three cost 0.029 in KL, ten times more than three coordinates of median use. No weight statistic we tried predicted the cost, so we measured it. Four chosen that way cost 0.0033 together.</p>
+</section>
+<section class="prose">
+<h2>Cite this work</h2>
+<p>A paper version of this article is archived on Zenodo with the code, the patches and the measured results: <a href="https://doi.org/10.5281/zenodo.24570919">doi:10.5281/zenodo.24570919</a>.</p>
+<pre class="cite">@misc{bourgeois2026installed,
+  author    = {Bourgeois, Dylan},
+  title     = {Installed, not trained: plugging programs into a model's weights},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24570919},
+  url       = {https://doi.org/10.5281/zenodo.24570919}
+}</pre>
+</section>
+<footer class="end">Model: Qwen3.5-4B-Base, 32 layers, run at 32-bit precision. The patch occupies key head 5 of the first layer and its two value heads. Every figure uses measured values from the runs described.</footer>
+</main>
+<div class="tip" id="tip" hidden></div>

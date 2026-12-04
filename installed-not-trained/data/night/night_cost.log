@@ -1,0 +1,16 @@
+W1124 23:36:34.379000 35164 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:00<00:57,  7.44it/s]Loading weights:  43%|████▎     | 185/426 [00:00<00:00, 937.38it/s]Loading weights:  68%|██████▊   | 291/426 [00:00<00:00, 977.62it/s]Loading weights:  93%|█████████▎| 397/426 [00:00<00:00, 1002.45it/s]Loading weights: 100%|██████████| 426/426 [00:00<00:00, 911.37it/s] 
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+[transformers] The attention mask is not set with a batched input, and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+unmodified model done (144s); 51200 tokens, KL at 3200 positions
+head deleted (first head)      KL 0.0023 (prose 0.0032, code 0.0014)  agree 0.9846  identical continuations 55/100  (190s)
+head deleted (both heads)      KL 0.0074 (prose 0.0081, code 0.0067)  agree 0.9700  identical continuations 31/100  (195s)
+hanoi patch                    KL 0.0023 (prose 0.0032, code 0.0014)  agree 0.9846  identical continuations 55/100  (236s)
+hanoi + rule 110 patches       KL 0.0074 (prose 0.0081, code 0.0067)  agree 0.9700  identical continuations 31/100  (225s)
+launchable: hanoi              KL 0.0157 (prose 0.0221, code 0.0093)  agree 0.9599  identical continuations 27/100  (278s)
+launchable: hanoi + rule 110   KL 0.0258 (prose 0.0346, code 0.0170)  agree 0.9444  identical continuations 18/100  (329s)
+two-stage checksum             KL 0.0189 (prose 0.0267, code 0.0112)  agree 0.9547  identical continuations 28/100  (264s)
+saved cost

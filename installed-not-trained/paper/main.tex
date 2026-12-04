@@ -1,0 +1,442 @@
+% Installed, not trained: plugging programs into a model's weights
+%
+% Builds with pdflatex (two passes); no BibTeX run is needed.
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[font=small,labelfont=bf]{caption}
+\captionsetup[table]{position=top,skip=6pt}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\articleurl}{https://dtsbourg.me/en/articles/installed-not-trained}
+\newcommand{\zenododoi}{10.5281/zenodo.24570919}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\silu}{\operatorname{silu}}
+\newcommand{\rms}{\operatorname{rms}}
+\newcommand{\softplus}{\operatorname{softplus}}
+\newcommand{\on}{\theta}
+\newcommand{\ehat}{\hat{e}}
+\graphicspath{{figures/}}
+
+\title{\textbf{Installed, not trained:\\ plugging programs into a model's weights}}
+\author{Dylan Bourgeois\thanks{Interactive version with runnable figures: \url{\articleurl}. Code, patches and results: \href{https://doi.org/\zenododoi}{doi:\zenododoi}. See the statement on the use of AI tools at the end.}}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We write programs into the weights of a pretrained language model without training it. Every number we change is a closed-form function of the model's existing weights and of a small table that describes the program: no gradients, no fitting to examples, no search over what to write. The host is Qwen3.5-4B-Base, whose first layer uses a recurrent, delta-rule form of attention. One head of that layer becomes a tape machine: each token the model writes is one step of the program, and the text written so far is its memory. A program is a file of 10.6\,MB that changes 2.63 million of the model's 4.2 billion numbers and can be removed to restore the original weights bit for bit. With the patch applied, the model writes the Tower of Hanoi solution for ten disks, 1,023 moves and 11,264 tokens, without an error; the unmodified model, prompted with worked solutions, solves four disks once in six attempts and nothing larger, and a low-rank fine-tune on one to six disks fails at seven. Rule~110 and a binary adder run on the same engine, and patches stack. On unrelated English and code the patched model's predictions differ from the original's exactly as much as they do when the head is simply deleted. The model cannot start the patch by itself: the write that decides the output also hides the position from every later layer. A second build writes quietly at the first layer and announces at the last, and with it the model launches the program from a prompt, in 11 of 21 attempts across three prompts, each started run exact to its last token.
+\end{abstract}
+
+\section{Introduction}
+
+A language model can describe an algorithm and still be unable to run it. Shown worked solutions to Tower of Hanoi and asked for the next size, the model we use here solves four disks in one attempt out of six, and five, six or seven disks in none of sixteen. Fine-tuned on the complete solutions for one to six disks, it reproduces those sizes and nothing beyond them. The failure of language models on long exact procedures is well documented \cite{shojaee2025illusion}, and the usual remedy is to hand the work to an outside tool.
+
+We do something else. We treat the model as a machine that software can be installed on. The program is not learned and it is not attached. It is written into weights the model already has, and from then on the model runs it natively, one token at a time.
+
+Hand-written weights that run an algorithm exactly are not new \cite{weiss2021thinking,lindner2023tracr}, and recent work shows that a frontier model can write such weights itself \cite{mehta2026interpretable,takehi2026sparks}. The most ambitious version writes one small block and applies it as many times as the problem needs \cite{elsayed2026looped}. In all of these the network is built for the task and does nothing else. Our question is whether the same thing can be done inside a pretrained model that has to keep working.
+
+\paragraph{The rule.} We adopt the constraint of \cite{fan2026rewrite}, which has a model edit its own weights with no gradients and asks that every value in an edit be written by reasoning. Concretely: no training of any kind. Every number we change is a closed-form function of the model's existing weights and a table describing the program. The operations used are reading weights, removing projections, normalising, sorting a measured statistic, and constants chosen by calculation. Section~\ref{sec:primitive} states the two places where this rule is closest to being bent.
+
+\paragraph{Contributions.}
+\begin{itemize}\setlength{\itemsep}{0.1em}
+  \item A construction that turns one first-layer head of a pretrained hybrid model into a programmable tape machine driven by the model's own autoregressive loop (Sections~\ref{sec:primitive} and~\ref{sec:machine}).
+  \item A patch format: a program is a file of the rows and columns it changes, which installs, stacks with other programs and uninstalls bit for bit (Section~\ref{sec:patch}).
+  \item Measurements of exactness on three programs, of the cost to the host on unrelated text with matched head-deletion controls, and comparisons with prompting and low-rank fine-tuning (Section~\ref{sec:results}).
+  \item An account of why a model cannot call a program installed this way, and a second design, quiet at the first layer and loud at the last, with which it can (Section~\ref{sec:launch}).
+\end{itemize}
+
+We use two names throughout. \emph{The patch} rewrites one attention head in the first layer and is started by a person typing one line. \emph{The launchable build} performs the same computation but delivers its answer differently, which lets the model start the program; it is not a small edit.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{loop.pdf}
+  \caption{Two places a loop can live. A purpose-built network repeats one block over depth and keeps its state inside. A pretrained model runs each of its layers once per token; its only loop is that the token it writes comes back in, so the state has to live in the text.}
+  \label{fig:loop}
+\end{figure}
+
+\section{The host and its loop}
+\label{sec:host}
+
+\paragraph{Host.} Qwen3.5-4B-Base \cite{qwen35} has 4.2 billion parameters, 32 layers and a residual stream of width $d = 2560$. Three of every four layers, including the first, replace softmax attention with a gated delta-rule recurrence \cite{yang2025gated}. We run the model in 32-bit floating point.
+
+\paragraph{The recurrent head.} Let $x_t \in \R^{d}$ be the normalised input of the first layer at position $t$. The first-layer attention has 16 key heads of width $128$, and each key head serves two value heads, so a key head owns $256$ value channels. For one key head with projections $W_Q, W_K \in \R^{128 \times d}$, $W_V, W_Z \in \R^{256 \times d}$ and $W_O \in \R^{d \times 256}$,
+\begin{align}
+  \hat q_t &= \frac{\silu(W_Q x_t)}{\sqrt{128}\,\lVert \silu(W_Q x_t) \rVert}, \qquad
+  \hat k_t = \frac{\silu(W_K x_t)}{\lVert \silu(W_K x_t) \rVert}, \qquad
+  v_t = \silu(W_V x_t), \\
+  S_t &= \alpha_t S_{t-1} + \beta_t \left(v_t - \alpha_t S_{t-1}\hat k_t\right)\hat k_t^{\top}, \label{eq:delta}\\
+  y_t &= W_O \left[\, g \odot \frac{S_t \hat q_t}{\rms(S_t \hat q_t)} \odot \silu(W_Z x_t) \right], \label{eq:read}
+\end{align}
+where $S_t \in \R^{256 \times 128}$ is the head's memory, $\alpha_t = \exp(-\softplus(w_a^{\top} x_t + b_a))$ is a decay, $\beta_t = \sigma(w_b^{\top} x_t)$ is a write strength, $g$ is a learned gain and the root mean square is taken within each value head. A short convolution over the last four positions precedes the projections in the shipped model; we set it to pass the current position only. With $\alpha_t = \beta_t = 1$, Equation~\ref{eq:delta} replaces whatever the memory held under key $\hat k_t$ by $v_t$ exactly. The term $\silu(W_Z x_t)$ is a gate on each value channel that depends only on the current token.
+
+\paragraph{The first layer sees tokens, not context.} The input of the first layer is the token's embedding passed through a normalisation, $x_t = \mathrm{norm}(E[\mathrm{token}_t])$. It does not depend on position or on other tokens. Everything a first-layer row reads is therefore a fixed function of the token, which can be computed for the whole vocabulary in advance. This is what makes exact construction possible, and it is why the program lives in the first layer.
+
+\paragraph{The loop.} A pretrained model cannot loop over depth: its layers are all different and each runs once per token. It does repeat one thing. Each token it writes is fed back in (Figure~\ref{fig:loop}). If something inside the model decides the next token, and that token changes what it decides next, the model is running a loop whose memory is the text written so far. We call that text the tape.
+
+\section{The primitive: rows that read exact values}
+\label{sec:primitive}
+
+The construction needs weight rows that read a chosen value on some tokens and exactly zero on a list of others.
+
+\paragraph{Reserved tokens.} We reserve a set $\mathcal{R}$ of 286 vocabulary tokens: single letters drawn from twelve scripts (Hangul, Georgian, Armenian, Hebrew, Thai, Ethiopic, Tamil, Devanagari, Arabic, Greek, Cyrillic and Bengali), a start token and a halt token. Programs take their symbols from $\mathcal{R}$.
+
+\paragraph{Private directions.} For $r \in \mathcal{R}$, take the first-layer input $x_r$ and remove its projection onto the span of $\{x_s : s \in \mathcal{R}, s \neq r\}$ by Gram--Schmidt. Scale the remainder so that it reads $1$ on $x_r$:
+\begin{equation}
+  p_r = \frac{x_r - \Pi_{\mathcal{R}\setminus r}\, x_r}{\langle x_r - \Pi_{\mathcal{R}\setminus r}\, x_r,\; x_r\rangle}, \qquad p_r^{\top} x_s = \delta_{rs} \quad \text{for all } s \in \mathcal{R}.
+\end{equation}
+A row $w = \sum_r c_r\, p_r$ then reads $c_s$ on each reserved token $s$. A \emph{centred} variant also removes the mean input of the whole vocabulary and the mean input of each of the twelve scripts, so that ordinary text in those scripts reads near zero on average.
+
+\paragraph{Switches.} A pre-activation of $\on = 20$ means ``on'': $\silu(20) \approx 20$. ``Off'' is $-\on$, where $\silu(-20) \approx -4 \times 10^{-8}$ and the activation is flat. For a program with tape tokens $\mathcal{T} \subseteq \mathcal{R}$ and a subset $A \subseteq \mathcal{T}$, the row $\mathrm{switch}(A)$ reads $+\on$ on $A$, $-\on$ on $\mathcal{T} \setminus A$ and $0$ on the reserved tokens the program does not use. Appendix~\ref{app:broke} explains why off is not zero.
+
+\paragraph{Ordinary tokens.} The other 248,000 tokens cannot be listed one by one. Keys and queries are normalised to unit length, so we add \emph{trash channels}: rows equal to a large multiple ($10^{5}$) of the residual coordinates that carry the most signal across the vocabulary, made orthogonal to every reserved input. They read zero on reserved tokens and very large values on almost everything else, so an ordinary token's key and query point almost entirely into those channels and away from the memory. Query and key trash channels are disjoint. The decay is biased so that every ordinary token wipes the memory ($b_a = 60$) and every tape token keeps it ($w_a^{\top}x = -90$).
+
+\paragraph{Where the rule is close to bent.} Private directions are arithmetic, but computing them amounts to solving a small linear system. For the launchable build, the residual directions to reserve were chosen by clearing candidates one at a time and measuring the cost on ordinary text: a search over \emph{where} to write, never over \emph{what}. The same holds for the choice of head, which is the one whose removal changes predictions on ordinary text the least.
+
+\section{A tape machine in one head}
+\label{sec:machine}
+
+\paragraph{Programs.} A program is a finite table. Each tape symbol is a triple (column, contents, carry) and is one vocabulary token. Two functions define the program: $\mathrm{reads}(\text{symbol})$ gives the column the symbol looks at next and the carry it brings there, and $\mathrm{step}(\text{column}, \text{old contents}, \text{carry})$ gives the new contents of that column and the carry out, or halts. Column $j$ takes its letters from the $j$-th script. The script therefore tells the head which column a letter belongs to, and the machine can fire only when letters from two neighbouring columns appear in one unbroken run, which ordinary text in any one of these languages does not produce.
+
+\paragraph{Tower of Hanoi as counting.} Number the moves $1, 2, 3, \dots$ in binary. Adding one clears a run of trailing ones and sets a single zero; that bit names the disk that moves, and each disk always travels the same way round the three pegs, odd disks one way and even disks the other. A position of the puzzle fits in one cell per disk holding that disk's peg and one counter bit, and a move is one sweep across the cells carrying a one (Figure~\ref{fig:tape}). The program has 100 symbols for up to ten disks and its table has 134 entries. What the model writes is the position after every move, not a list of moves.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{tape.pdf}
+  \caption{The tape for three disks. Each cell is one token; it holds a counter bit and the disk's peg, and the token also records whether the carry travels on. A person types line~0. The model writes every later cell. The blue arrow marks one read: a symbol looks up the next column's entry from the line above, which is all the context a step needs.}
+  \label{fig:tape}
+\end{figure}
+
+\paragraph{The construction.} We take over one key head and its two value heads and give each part of Equations~\ref{eq:delta}--\ref{eq:read} a job. Let $c(\tau)$ be the column of tape token $\tau$.
+\begin{enumerate}\setlength{\itemsep}{0.1em}
+  \item \textbf{Key.} One key channel per column: row $j$ of $W_K$ is $\mathrm{switch}(\{\tau : c(\tau) = j\})$. On a tape token, $\hat k$ is the unit vector of its column.
+  \item \textbf{Value.} One value channel per triple (column $j$, incoming carry $\gamma$, contents $s$): its row of $W_V$ is $\mathrm{switch}$ of the tokens in column $j$ with contents $s$. With $\alpha = \beta = 1$ on tape tokens, writing a symbol overwrites its column's slot, which until then held that column's symbol from the previous line.
+  \item \textbf{Query.} Row $j$ of $W_Q$ is on for the tokens whose $\mathrm{reads}$ column is $j$, and also for the tokens of column $j$ itself. A token thus reads the slot of the column it asks about, which still holds last line's entry, together with the slot it has just written. The second term keeps the read from ever being empty, so the normalisation in Equation~\ref{eq:read} never amplifies faint residue.
+  \item \textbf{Gate.} The row of $W_Z$ for channel $(j, \gamma, s)$ is $+\on$ on the tokens with $\mathrm{reads} = (j, \gamma)$ and $-\on$ on every other reserved token. The current token opens only the channels for the column it asks about and the carry it brings. Among those, only the one whose contents $s$ match what the slot holds is non-empty. Exactly one channel is both open and non-empty, and it identifies the pair (old contents, carry).
+  \item \textbf{Output.} The column of $W_O$ for channel $(j, \gamma, s)$ is $\Gamma\, \ehat_{\nu}$ divided by the channel's known size after normalisation, where $\nu$ is the token of $\mathrm{step}(j, s, \gamma)$, $\ehat$ is a unit-length embedding and $\Gamma = 2 \times 10^{4}$. This matrix is the program's table.
+\end{enumerate}
+No MLP is used and no parameters are added. Figure~\ref{fig:head} shows the rows before and after.
+
+\paragraph{Why the write is large.} The head sits in the first layer with 31 layers above it. For its choice to survive them, the next symbol's embedding is written with length $20{,}000$ into a stream whose normal length at that point is about $3$. The embeddings are tied to the output layer, so nothing later layers add can outvote it. This choice returns in Section~\ref{sec:launch}.
+
+\paragraph{Audit.} Because the first layer's input is context-free, the head's behaviour on every vocabulary token arriving at an empty memory can be computed exactly, and we do so at install time: it reports the largest stray write over the whole vocabulary and the number of ordinary tokens that would fail to wipe the memory.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{head.pdf}
+  \caption{The weights of the head, drawn by what each row reads on the program's 100 symbols. Left: as shipped. Right: after installing Tower of Hanoi. Each key row selects one tape column; each query row selects the column to read and the token's own; each value row stores one (column, carry, contents) combination; each gate row opens for the tokens that ask about its column and carry. Both sides use the same colour scale.}
+  \label{fig:head}
+\end{figure}
+
+\section{Patches: install, stack, uninstall}
+\label{sec:patch}
+
+Because a program lives in one head, installing it changes 2.63 million of the model's 4.2 billion numbers, about six in every ten thousand. A patch file stores only those rows and columns of eight first-layer attention tensors and is 10.6\,MB. Applying it returns what it overwrote, so removing it restores the weights bit for bit. Patches for different heads touch disjoint parts of the same tensors and can be applied and removed in any order. Every program is built to read exactly zero on reserved letters it does not use, so one program's tape cannot set off another.
+
+We checked four operations on the unmodified model: installing Tower of Hanoi from its file; stacking Hanoi and Rule~110 in two heads, with both exact over 12,512 tokens; uninstalling in the opposite order from installing, after which every tensor is identical to the original; and swapping the adder into the second head in place of Rule~110.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Exactness}
+
+A program is a table from (old contents, carry) to the next symbol, so a different table is a different program. Besides Hanoi we wrote Rule~110, the cellular automaton, as a window sliding one cell per generation, and a binary adder for numbers of up to ten bits. Table~\ref{tab:programs} gives two measurements for each. \emph{Tape fed in} checks the model's top prediction at every position of a correct tape against reference code. \emph{Written by the model} gives only the first line and lets the model generate. The smallest margin by which the right token won was 35 logits. The ten-disk run is 11,264 tokens and took about fourteen minutes on a laptop, at about 14 tokens per second.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Three programs on one engine, all with the patch.}
+  \label{tab:programs}
+  \begin{tabular}{@{}lrrll@{}}
+    \toprule
+    Program & Symbols & Entries & Tape fed in: tokens right & Written by the model alone \\
+    \midrule
+    Tower of Hanoi & 100 & 134 & 2,112 of 2,112 (1 to 7 disks) & 8 and 10 disks, exact \\
+    Rule 110 & 90 & 114 & 10,400 of 10,400 (40 patterns) & 30 generations, exact \\
+    Binary adder & 110 & 180 & 3,320 of 3,320 (464 sums) & 20 of 20 sums \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Against prompting and fine-tuning}
+
+The two ordinary ways to get a model to do something are to show it examples and to train it. On this task neither extrapolates (Figure~\ref{fig:sizes}). Prompted with worked solutions for the smaller sizes, with one greedy and several sampled attempts per size, the unmodified model solves four disks once in six attempts and nothing larger. Low-rank adapters \cite{hu2022lora} on every layer's MLP (rank 8, six million trainable numbers, 360 gradient steps) trained on the complete solutions for one to six disks reproduce those sizes and fail at seven and eight after 47 legal moves each. This is the only place in the work that uses gradients. The patch has seen no examples and works at every size its tape can hold. The fine-tuned model writes moves and the patched model writes positions; both are graded by replaying them.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{sizes.pdf}
+  \caption{Who solves which size. Cells give attempts that produced a complete legal solution. Prompting and fine-tuning both work inside what they were shown and stop there. A dash means not tried.}
+  \label{fig:sizes}
+\end{figure}
+
+\subsection{What it costs the host}
+\label{sec:cost}
+
+Installed software should not break the machine. We compare each modified model's next-token distribution with the unmodified model's on text unrelated to the program, reporting the mean Kullback--Leibler divergence and how often both rank the same token first. As controls we delete the same heads and install nothing (Figure~\ref{fig:cost}). Agreement is computed at every position and the divergence at a random sample of positions (3,200 of the 51,200 for English and code).
+
+On 51,200 tokens of English prose and code, the patched model agrees with the original on the most likely next token 98.5\% of the time, with a mean divergence of $0.0023$. Deleting the head gives the same two numbers. On this text, the whole cost of the patch is the head it occupies. Two patches cost what deleting two heads costs: $0.0074$ and $97.0\%$.
+
+Two cautions apply. First, 98.5\% agreement means about one token in 65 changes, and in free writing one changed token can redirect the rest of a passage. We had each version continue 100 openings for 36 tokens with greedy decoding. The patched model wrote the identical continuation for 55; so did the model with the head deleted. Second, text that uses the borrowed letters is affected more. On 18,432 tokens of Wikipedia in the twelve scripts, where one token in nine is a reserved letter, the patch costs $0.013$ against $0.0032$ for deleting the head, most of all in Tamil and Arabic (Appendix~\ref{app:lang}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{cost.pdf}
+  \caption{Cost on unrelated text. Grey bars are controls: the same heads deleted and nothing installed. On English and code the patch costs what its head costs, and the launchable build several times more. On text in the tape scripts the patch costs four times its head. Free writing changes often under every version, the controls included.}
+  \label{fig:cost}
+\end{figure}
+
+\section{Launching: the host cannot call what it cannot see}
+\label{sec:launch}
+
+Up to here a person types the first line. An installed program should be something the model can start. Hanoi's call is short: a start token, then the start line for the number of disks. We give the model a legend listing the start line for each size, two worked examples and a new question.
+
+The unmodified model writes the call correctly; it then has to invent the run, and gets it wrong. The patched model does worse. It writes the start token and a few letters and stops, never completing the start line.
+
+The reason is the write of length $20{,}000$. It decides the output, but it also swamps everything else at that position for every layer above. Figure~\ref{fig:blind} shows the internal state at the token that starts a run: with the patch its cosine similarity to the same token in the unmodified model falls from 1 to about 0 after the first layer and stays there. The worked examples in the prompt each contain such a token. The model cannot see how they ended, so it cannot learn how to end its own.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{blind.pdf}
+  \caption{Why the patched model cannot launch its own program. With the patch, the token that starts a run is unrecognisable from the first layer on, because the stream at that position is several thousand times its usual length. The launchable build keeps the similarity at 0.94 or higher until the final layer.}
+  \label{fig:blind}
+\end{figure}
+
+\subsection{Write quietly, answer late}
+
+The fix keeps the computation in the first layer and moves the announcement to the last (Figure~\ref{fig:design}).
+
+\paragraph{The port.} Four unit directions $u_1, \dots, u_4$ of the residual stream are reserved. They are removed from the output of every other component in every layer: each of the 64 writer matrices $W$ (attention output projections and MLP down-projections) becomes $(I - U^{\top}U)\,W$ with $U = [u_1; \dots; u_4]$. They are also made orthogonal to the embeddings of all reserved letters, so on a tape token the port holds exactly what the head wrote.
+
+\paragraph{The whisper.} The head's output column for a channel no longer carries an embedding. It carries $\tfrac{\rho}{L} k\, u_1 + \rho\, u_2$, where $k$ is the index of the next symbol in a table of capacity $L = 128$ and $\rho = 0.5$ is a reference. Both numbers come from the same value channel, so their ratio is exact whatever the head's normalisation does.
+
+\paragraph{The relays.} Ordinary tokens carry a little along any direction just by having an embedding, and must not set the announcer off. One MLP neuron in layer 29 reads $u_2$ and writes approximately its square along $u_3$; one in layer 30 does the same from $u_3$ to $u_4$. A call's $0.5$ becomes large; an ordinary token's stray $0.01$ becomes nothing.
+
+\paragraph{The announcer.} In the last layer, a pair of MLP neurons for each table index $k$ reads the index against the reference with two thresholds, at $k - 0.75$ and $k - 0.25$, multiplies by the relayed signal, and writes $\pm(\ehat_k - \ehat_{k-1})$. The pairs form a staircase whose sum up to index $k$ telescopes to $\ehat_k$, written with length $20{,}000$. Nothing reads the residual stream after this point, so the loud write hides nothing. The neurons used are the last layer's least active on ordinary text.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{design.pdf}
+  \caption{The two designs over the model's 32 layers. Shaded layers are edited. The launchable build also removes four directions from every writer in every layer, which is what makes it more than a one-head edit.}
+  \label{fig:design}
+\end{figure}
+
+\paragraph{What it costs.} This is no longer a one-head patch. Removing four directions from every writer touches matrices that hold about a quarter of the model's numbers, each by a small amount. On the same 51,200 tokens it costs a divergence of $0.016$ and 96.0\% agreement, about seven times the patch. On Wikipedia text in the tape scripts it costs $0.0095$, a little less than the patch does there. It still ships as a file, 33\,MB for two programs sharing one announcer, which rebuilds the edit on an unmodified model. Uninstalling restores the weights to within rounding (largest difference $1.5 \times 10^{-8}$), not bit for bit. All three programs run on it. With Hanoi and Rule~110 sharing one 256-level announcer both remain exact over 19,392 checked tokens, but the narrowest winning margin falls to 1.8 logits.
+
+\subsection{The host launches the program}
+
+With the launchable build the model writes the call, the program runs to its halt symbol, and the model carries on. Table~\ref{tab:launch} gives results for three prompts. With the main prompt it launched all six sizes tried (1, 3, 5, 6, 7 and 8 disks, the last a run of 255 moves and about 2,300 tokens). On 24 general-knowledge questions in the same format it answered correctly and never started the program.
+
+How well this works depends on how well the prompt teaches the call. With different wording and different worked examples, the unmodified model itself wrote the right start line for four of six sizes, and the launchable build launched exactly those four. With a bare legend and a single example, the unmodified model found the right start line for two sizes of nine, and one run launched. In all, 11 of 21 attempts launched, and every run that started was exact to its last token. The one-head patch launched none of the 21.
+
+This is a model learning a call format from its prompt, not deciding unprompted that it needs a tool: the legend and the examples are in front of it. What changed is that the model can now learn from them.
+
+\begin{table}[t]
+  \centering
+  \small
+  \caption{Tower of Hanoi launched by the model: one greedy attempt per size, three prompts. ``Right call'' means the model wrote the correct start line; ``exact run'' means the whole run that followed matched the reference.}
+  \label{tab:launch}
+  \begin{tabular}{@{}llccc@{}}
+    \toprule
+    Prompt & Sizes tried & \multicolumn{1}{c}{As shipped:} & \multicolumn{1}{c}{Patch:} & \multicolumn{1}{c}{Launchable build:} \\
+           &             & right call & exact run & exact run \\
+    \midrule
+    A: legend, two worked examples & 1, 3, 5, 6, 7, 8 & 6 of 6 & 0 of 6 & 6 of 6 \\
+    B: different wording and examples & 1, 2, 4, 6, 7, 8 & 4 of 6 & 0 of 6 & 4 of 6 \\
+    C: bare legend, one example & 2 to 10 & 2 of 9 & 0 of 9 & 1 of 9 \\
+    \midrule
+    Total & & 12 of 21 & 0 of 21 & 11 of 21 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{A second program: a check digit}
+
+We first found and fixed the launch problem on a smaller program whose call is made of ordinary digit tokens: the sum of a string of decimal digits modulo 10, computed by an accumulating head and a staircase. Out of 60 questions, the unmodified model working step by step gets 54 right. With the result written loudly at the first layer, the model never completes a call and gets 12 right by guessing. Written quietly, it completes the call and answers correctly 60 times out of 60. On fresh numbers in three differently worded prompts it is right 300 times out of 300, where the unmodified model, which writes the call and then has to guess the result, is right 23, 19 and 11 times in 100. When 30 general questions are mixed in, the edited model calls on all 30 checksum questions and on none of the others.
+
+One task still fails, and the failure is the host's. Asked whether a code's last digit matches the checksum of the rest, the model calls every time and the program is right about what it is given, but in 40 of 60 cases the model passes the whole code, not the code without its last digit. Installing a program does not teach the model how to use it well.
+
+\section{Related work}
+
+\paragraph{Editing weights without gradients.} Fan et al.\ \cite{fan2026rewrite} have a model rewrite its own weights with no gradients, and their requirement that every value be written by reasoning is the rule we follow. Their edits are coarse and remove obstacles; none installs a new behaviour. Model-editing methods such as ROME \cite{meng2022locating} also change weights directly, with a rank-one update, but the value they insert is found by gradient descent and the aim is to change one stored association. We write a mechanism, not a fact, and compute every value.
+
+\paragraph{Programs as weights.} RASP \cite{weiss2021thinking} and Tracr \cite{lindner2023tracr} compile programs into transformers built for the purpose. Recent weight-space programming has language models write such weights directly \cite{takehi2026sparks,mehta2026interpretable}, and Looped Weight-Space Programming \cite{elsayed2026looped} runs far harder programs than ours, mazes, Sudoku and a million-move Hanoi, by repeating one hand-written block over depth. Those networks are written from nothing and do one thing; connecting them to a language model is left open. What is different here is the host: the program goes into a pretrained model that keeps working, through its normalisation layers and in its existing tensors, its loop is the model's own token loop, and the model can be the one to start it.
+
+\paragraph{Exact procedures in language models.} Shojaee et al.\ \cite{shojaee2025illusion} use Tower of Hanoi among other puzzles to show that models' accuracy collapses with problem size. Our baseline measurements on a small model agree, and so does the fine-tuning result: the adapters memorise sequences and do not learn the procedure.
+
+\section{Limitations and risks}
+
+\begin{itemize}\setlength{\itemsep}{0.15em}
+  \item \textbf{The launchable build costs several times more than the patch} on ordinary text, and its uninstall is exact only to rounding. Two programs can share one announcer, but the narrowest margin then falls to 1.8 logits, so that table is near its limit.
+  \item \textbf{Launching depends on the prompt.} Six of six with the main prompt, four of six and one of nine with two others. The model has to be taught the call, and a 4B model is easily confused about it.
+  \item \textbf{Half precision breaks both builds.} Rounded to the 16-bit format the model ships in, the patch gets 446 of 640 tokens right and the launchable build 19 of 320. Both need the model loaded at full precision.
+  \item \textbf{The output is a tape, not an answer in words.} The model never converts it to moves.
+  \item \textbf{Small scale.} The tape has 11 columns, so Hanoi stops at ten disks, and generation runs at about 14 tokens per second.
+  \item \textbf{One model.} Everything here is one checkpoint whose first layer happens to have a recurrent memory. We have not tried another architecture, and the construction leans on that memory.
+  \item \textbf{Not written by the model.} A larger model and a person wrote these edits over many attempts, with tests in the loop. The rule constrains what an edit may contain, not how long it took to find.
+  \item \textbf{The same method could plant behaviour.} A patch that ordinary evaluation barely registers is also a way to hide a trigger. These edits are trivial to find in the weights: the largest weight in the model as shipped is $0.70$, and the patch contains weights of about $93{,}000$. We have not tried to make them hard to find and do not recommend that anyone does.
+\end{itemize}
+
+\section{Conclusion}
+
+A pretrained language model can carry an exact program in its existing weights, written there by calculation, shipped as a small file and removed without trace. The program runs on the one loop such a model has, and where it sits matters as much as what it computes: written loudly at the first layer it is exact but invisible to the model that hosts it, and written quietly, with the announcement left to the last layer, it becomes something the model can call. The obvious next steps are a design that survives half precision, a second architecture, and having the model write the table itself.
+
+\section*{Code and data}
+The code that builds each edit, the patch files, the test scripts and the measured results behind every figure and table are archived at \href{https://doi.org/\zenododoi}{doi:\zenododoi}. An interactive version of this paper, in which the patched head runs in the browser from its real weights, is at \url{\articleurl}.
+
+\section*{Use of AI tools}
+This work was carried out by the author together with an AI assistant, Claude (Anthropic). The assistant wrote most of the code, ran the experiments and drafted the text and figures under the author's direction. The author set the question and the no-gradient rule, directed and reviewed the work, and takes responsibility for its content.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0.2em}
+
+\bibitem{fan2026rewrite}
+Fan, He, Yang, Mao, Zhu, Cheng, Liang, Shen, Li, Guo, and Liu.
+\newblock Language models can rewrite their own weights.
+\newblock arXiv:2611.21885, 2026.
+
+\bibitem{mehta2026interpretable}
+Mehta, Singh, Xu, Antonello, Flinker, Mesgarani, Bonner, Jojic, and Gao.
+\newblock Interpretable weight-space programming builds transparent transformers and brain encoding models.
+\newblock arXiv:2611.18114, 2026.
+
+\bibitem{takehi2026sparks}
+Takehi, Teoh, Zhang, and Khattab.
+\newblock Sparks of weight-space programming: {LLMs} can natively read \& write neural network weights.
+\newblock Blog post, MIT CSAIL, November 2026.
+
+\bibitem{elsayed2026looped}
+Elsayed, Heakl, Shaker, F.~Khan, S.~Khan, and Claude Opus 5.5.
+\newblock Looped weight-space programming: {LLM}-written transformers for long algorithmic reasoning.
+\newblock Blog post, MBZUAI, November 2026. \url{https://mbzuai-oryx.github.io/LoopedWSP/}.
+
+\bibitem{yang2025gated}
+S.~Yang, J.~Kautz, and A.~Hatamizadeh.
+\newblock Gated delta networks: Improving {Mamba2} with delta rule.
+\newblock In \emph{International Conference on Learning Representations}, 2025. arXiv:2412.06464.
+
+\bibitem{lindner2023tracr}
+D.~Lindner, J.~Kram\'ar, S.~Farquhar, M.~Rahtz, T.~McGrath, and V.~Mikulik.
+\newblock Tracr: Compiled transformers as a laboratory for interpretability.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2023. arXiv:2301.05062.
+
+\bibitem{weiss2021thinking}
+G.~Weiss, Y.~Goldberg, and E.~Yahav.
+\newblock Thinking like transformers.
+\newblock In \emph{International Conference on Machine Learning}, 2021. arXiv:2106.06981.
+
+\bibitem{shojaee2025illusion}
+P.~Shojaee, I.~Mirzadeh, K.~Alizadeh, M.~Horton, S.~Bengio, and M.~Farajtabar.
+\newblock The illusion of thinking: Understanding the strengths and limitations of reasoning models via the lens of problem complexity.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2025. arXiv:2506.06941.
+
+\bibitem{hu2022lora}
+E.~J. Hu, Y.~Shen, P.~Wallis, Z.~Allen-Zhu, Y.~Li, S.~Wang, L.~Wang, and W.~Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations}, 2022. arXiv:2106.09685.
+
+\bibitem{meng2022locating}
+K.~Meng, D.~Bau, A.~Andonian, and Y.~Belinkov.
+\newblock Locating and editing factual associations in {GPT}.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2022. arXiv:2202.05262.
+
+\bibitem{qwen35}
+Qwen Team.
+\newblock Qwen3.5: Towards native multimodal agents.
+\newblock Blog post, February 2026. \url{https://qwen.ai/blog?id=qwen3.5}.
+
+\end{thebibliography}
+
+\appendix
+
+\section{Constants}
+\label{app:constants}
+
+\begin{center}
+  \small
+  \captionof{table}{Constants used in the construction.}
+  \label{tab:constants}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Constant & Value & Role \\
+    \midrule
+    $\on$ & 20 & pre-activation meaning ``on''; off is $-\on$ \\
+    Write logit & 30 & $\beta = \sigma(30)$ on tape tokens \\
+    Decay bias, hold & $60$, $-90$ & ordinary tokens wipe the memory; tape tokens keep it \\
+    Trash scale & $10^{5}$ & size of the channels that point ordinary tokens away \\
+    Trash channels & 28 & per sign, separately for queries and keys \\
+    Column channels & 16 & key and query channels available to tape columns \\
+    $\Gamma$ & $2 \times 10^{4}$ & length of the announced embedding \\
+    $\rho$ & 0.5 & reference written on the port (launchable build) \\
+    $L$ & 128 or 256 & capacity of the announcer's table \\
+    Relay sharpness & 20 & gain of the first relay neuron \\
+    Head & key head 5 & with value heads 10 and 11; second program in key head 11 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\section{What broke along the way}
+\label{app:broke}
+
+\paragraph{A zero is not zero.} The design needs some rows to read exactly zero on certain tokens. Stored as 32-bit floats they read about one part in ten million instead, and the head multiplies whatever it reads by the size of its write. On a 907-token test page written in the twelve scripts, that turned rounding error into wrong predictions. Table~\ref{tab:trail} gives the cost on that page after each change. The last fix made ``off'' a firmly negative value, where the activation is flat, and only for the program's own symbols. Doing it for every token switched the machine on for common English words and cut agreement with the original model to 40\%.
+
+\begin{center}
+  \small
+  \captionof{table}{Mean divergence from the unmodified model on one 907-token page in the twelve scripts, after each change to the engine. Deleting the head costs $0.0030$ on this page.}
+  \label{tab:trail}
+  \begin{tabular}{@{}p{0.78\linewidth}r@{}}
+    \toprule
+    Change & KL \\
+    \midrule
+    First patch & 0.88 \\
+    Every program made silent on all reserved letters and on each script's average token & 0.19 \\
+    Every read includes the symbol's own slot, so the head never normalises a near-empty read & 0.13 \\
+    ``Off'' made firmly negative for the program's own symbols; write ten times smaller & 0.024 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\paragraph{The quietest directions were the expensive ones.} For the launchable build we first reserved the residual coordinates the network writes to least, expecting it to miss them least. Clearing those three cost $0.029$ in divergence, ten times more than three coordinates of median use. No weight statistic we tried predicted the cost, so we measured it: 48 candidates, each cleared in turn. Four chosen that way cost $0.0033$ together.
+
+\paragraph{Detection.} Of the model's 248 weight matrices, the patch makes three stand out by the ratio of their largest row or column to a typical one, and the launchable build six. The largest entry anywhere in the shipped model is $0.70$; the patched model's is $93{,}291$.
+
+\section{Cost by language}
+\label{app:lang}
+
+\begin{center}
+  \small
+  \captionof{table}{Mean divergence from the unmodified model on Wikipedia text in each language (18,432 tokens in all). The Hanoi program borrows letters from eleven of these scripts; Bengali is used only by the other two programs.}
+  \label{tab:lang}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    Language & Head deleted & Patch & Launchable build \\
+    \midrule
+    Amharic & 0.0047 & 0.0115 & 0.0131 \\
+    Arabic & 0.0034 & 0.0309 & 0.0104 \\
+    Bengali & 0.0017 & 0.0017 & 0.0128 \\
+    Greek & 0.0019 & 0.0109 & 0.0094 \\
+    Hebrew & 0.0021 & 0.0031 & 0.0091 \\
+    Hindi & 0.0029 & 0.0034 & 0.0085 \\
+    Armenian & 0.0014 & 0.0035 & 0.0059 \\
+    Georgian & 0.0028 & 0.0083 & 0.0073 \\
+    Korean & 0.0040 & 0.0040 & 0.0089 \\
+    Russian & 0.0015 & 0.0015 & 0.0063 \\
+    Tamil & 0.0050 & 0.0657 & 0.0095 \\
+    Thai & 0.0073 & 0.0077 & 0.0127 \\
+    \midrule
+    All twelve & 0.0032 & 0.0127 & 0.0095 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\end{document}

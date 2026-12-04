@@ -1,0 +1,1613 @@
+{
+ "weights": "no-table baseline B, 10B tokens",
+ "device": "Kaggle T4 fp16, w_down in fp32 (ReLU2MLP.fp16_safe)",
+ "arc_challenge": {
+  "arc_challenge": {
+   "acc,none": 0.22610921501706485,
+   "acc_stderr,none": 0.012224202097063337,
+   "acc_norm,none": 0.2568259385665529,
+   "acc_norm_stderr,none": 0.012766923794116735
+  }
+ },
+ "arc_easy": {
+  "arc_easy": {
+   "acc,none": 0.5681818181818182,
+   "acc_stderr,none": 0.010163945352271771,
+   "acc_norm,none": 0.5134680134680135,
+   "acc_norm_stderr,none": 0.010256060854840914
+  }
+ },
+ "art": {
+  "art": {
+   "acc,none": 0.5234986945169713,
+   "acc_stderr,none": 0.01276445432276936,
+   "acc_norm,none": 0.5398172323759791,
+   "acc_norm_stderr,none": 0.012737991437793968
+  }
+ },
+ "blimp": {
+  "blimp_adjunct_island": {
+   "acc,none": 0.866,
+   "acc_stderr,none": 0.010777762298369738
+  },
+  "blimp_anaphor_gender_agreement": {
+   "acc,none": 0.968,
+   "acc_stderr,none": 0.005568393575081328
+  },
+  "blimp_anaphor_number_agreement": {
+   "acc,none": 0.993,
+   "acc_stderr,none": 0.002637794146243781
+  },
+  "blimp_animate_subject_passive": {
+   "acc,none": 0.747,
+   "acc_stderr,none": 0.013754278613587126
+  },
+  "blimp_animate_subject_trans": {
+   "acc,none": 0.878,
+   "acc_stderr,none": 0.010354864712936776
+  },
+  "blimp_causative": {
+   "acc,none": 0.733,
+   "acc_stderr,none": 0.013996674851796299
+  },
+  "blimp_complex_NP_island": {
+   "acc,none": 0.539,
+   "acc_stderr,none": 0.015771104201283047
+  },
+  "blimp_coordinate_structure_constraint_complex_left_branch": {
+   "acc,none": 0.675,
+   "acc_stderr,none": 0.01481872445909548
+  },
+  "blimp_coordinate_structure_constraint_object_extraction": {
+   "acc,none": 0.816,
+   "acc_stderr,none": 0.01225945734093864
+  },
+  "blimp_determiner_noun_agreement_1": {
+   "acc,none": 0.986,
+   "acc_stderr,none": 0.003717232548256541
+  },
+  "blimp_determiner_noun_agreement_2": {
+   "acc,none": 0.975,
+   "acc_stderr,none": 0.004939574819698493
+  },
+  "blimp_determiner_noun_agreement_irregular_1": {
+   "acc,none": 0.924,
+   "acc_stderr,none": 0.008384169266796462
+  },
+  "blimp_determiner_noun_agreement_irregular_2": {
+   "acc,none": 0.962,
+   "acc_stderr,none": 0.0060491811505849775
+  },
+  "blimp_determiner_noun_agreement_with_adj_2": {
+   "acc,none": 0.94,
+   "acc_stderr,none": 0.007513751157474971
+  },
+  "blimp_determiner_noun_agreement_with_adj_irregular_1": {
+   "acc,none": 0.901,
+   "acc_stderr,none": 0.009449248027662746
+  },
+  "blimp_determiner_noun_agreement_with_adj_irregular_2": {
+   "acc,none": 0.932,
+   "acc_stderr,none": 0.007964887911291624
+  },
+  "blimp_determiner_noun_agreement_with_adjective_1": {
+   "acc,none": 0.952,
+   "acc_stderr,none": 0.006763264133666652
+  },
+  "blimp_distractor_agreement_relational_noun": {
+   "acc,none": 0.845,
+   "acc_stderr,none": 0.011450157470799522
+  },
+  "blimp_distractor_agreement_relative_clause": {
+   "acc,none": 0.75,
+   "acc_stderr,none": 0.013699915608779773
+  },
+  "blimp_drop_argument": {
+   "acc,none": 0.741,
+   "acc_stderr,none": 0.013860415257527861
+  },
+  "blimp_ellipsis_n_bar_1": {
+   "acc,none": 0.839,
+   "acc_stderr,none": 0.011628164696727263
+  },
+  "blimp_ellipsis_n_bar_2": {
+   "acc,none": 0.917,
+   "acc_stderr,none": 0.008728527206074756
+  },
+  "blimp_existential_there_object_raising": {
+   "acc,none": 0.896,
+   "acc_stderr,none": 0.009658016218524242
+  },
+  "blimp_existential_there_quantifiers_1": {
+   "acc,none": 0.969,
+   "acc_stderr,none": 0.005483527064679181
+  },
+  "blimp_existential_there_quantifiers_2": {
+   "acc,none": 0.259,
+   "acc_stderr,none": 0.013860415257527861
+  },
+  "blimp_existential_there_subject_raising": {
+   "acc,none": 0.884,
+   "acc_stderr,none": 0.010131468138756922
+  },
+  "blimp_expletive_it_object_raising": {
+   "acc,none": 0.782,
+   "acc_stderr,none": 0.013063179040595235
+  },
+  "blimp_inchoative": {
+   "acc,none": 0.69,
+   "acc_stderr,none": 0.014632638658632766
+  },
+  "blimp_intransitive": {
+   "acc,none": 0.79,
+   "acc_stderr,none": 0.012886662332274642
+  },
+  "blimp_irregular_past_participle_adjectives": {
+   "acc,none": 0.885,
+   "acc_stderr,none": 0.010093407594904551
+  },
+  "blimp_irregular_past_participle_verbs": {
+   "acc,none": 0.854,
+   "acc_stderr,none": 0.011171786285496551
+  },
+  "blimp_irregular_plural_subject_verb_agreement_1": {
+   "acc,none": 0.911,
+   "acc_stderr,none": 0.009008893392651516
+  },
+  "blimp_irregular_plural_subject_verb_agreement_2": {
+   "acc,none": 0.904,
+   "acc_stderr,none": 0.009320454434783257
+  },
+  "blimp_left_branch_island_echo_question": {
+   "acc,none": 0.495,
+   "acc_stderr,none": 0.015818508944436743
+  },
+  "blimp_left_branch_island_simple_question": {
+   "acc,none": 0.697,
+   "acc_stderr,none": 0.014539683710535193
+  },
+  "blimp_matrix_question_npi_licensor_present": {
+   "acc,none": 0.694,
+   "acc_stderr,none": 0.014580006055436898
+  },
+  "blimp_npi_present_1": {
+   "acc,none": 0.65,
+   "acc_stderr,none": 0.015090650341444127
+  },
+  "blimp_npi_present_2": {
+   "acc,none": 0.679,
+   "acc_stderr,none": 0.01477082181793475
+  },
+  "blimp_only_npi_licensor_present": {
+   "acc,none": 0.934,
+   "acc_stderr,none": 0.007855297938697532
+  },
+  "blimp_only_npi_scope": {
+   "acc,none": 0.711,
+   "acc_stderr,none": 0.014341711358296287
+  },
+  "blimp_passive_1": {
+   "acc,none": 0.895,
+   "acc_stderr,none": 0.00969892102602496
+  },
+  "blimp_passive_2": {
+   "acc,none": 0.905,
+   "acc_stderr,none": 0.009276910103103353
+  },
+  "blimp_principle_A_c_command": {
+   "acc,none": 0.63,
+   "acc_stderr,none": 0.015275252316519466
+  },
+  "blimp_principle_A_case_1": {
+   "acc,none": 1.0,
+   "acc_stderr,none": 0.0
+  },
+  "blimp_principle_A_case_2": {
+   "acc,none": 0.96,
+   "acc_stderr,none": 0.006199874066337028
+  },
+  "blimp_principle_A_domain_1": {
+   "acc,none": 0.968,
+   "acc_stderr,none": 0.005568393575081328
+  },
+  "blimp_principle_A_domain_2": {
+   "acc,none": 0.712,
+   "acc_stderr,none": 0.01432694179723158
+  },
+  "blimp_principle_A_domain_3": {
+   "acc,none": 0.581,
+   "acc_stderr,none": 0.015610338967577953
+  },
+  "blimp_principle_A_reconstruction": {
+   "acc,none": 0.308,
+   "acc_stderr,none": 0.01460648312734278
+  },
+  "blimp_regular_plural_subject_verb_agreement_1": {
+   "acc,none": 0.951,
+   "acc_stderr,none": 0.006829761756140959
+  },
+  "blimp_regular_plural_subject_verb_agreement_2": {
+   "acc,none": 0.885,
+   "acc_stderr,none": 0.010093407594904551
+  },
+  "blimp_sentential_negation_npi_licensor_present": {
+   "acc,none": 0.979,
+   "acc_stderr,none": 0.0045364721513065165
+  },
+  "blimp_sentential_negation_npi_scope": {
+   "acc,none": 0.708,
+   "acc_stderr,none": 0.014385511563477433
+  },
+  "blimp_sentential_subject_island": {
+   "acc,none": 0.423,
+   "acc_stderr,none": 0.015630589090476255
+  },
+  "blimp_superlative_quantifiers_1": {
+   "acc,none": 0.867,
+   "acc_stderr,none": 0.010743669132397295
+  },
+  "blimp_superlative_quantifiers_2": {
+   "acc,none": 0.718,
+   "acc_stderr,none": 0.01423652621529138
+  },
+  "blimp_tough_vs_raising_1": {
+   "acc,none": 0.63,
+   "acc_stderr,none": 0.015275252316519466
+  },
+  "blimp_tough_vs_raising_2": {
+   "acc,none": 0.898,
+   "acc_stderr,none": 0.009575368801653944
+  },
+  "blimp_transitive": {
+   "acc,none": 0.873,
+   "acc_stderr,none": 0.010534798620855644
+  },
+  "blimp_wh_island": {
+   "acc,none": 0.8,
+   "acc_stderr,none": 0.012655439943366653
+  },
+  "blimp_wh_questions_object_gap": {
+   "acc,none": 0.788,
+   "acc_stderr,none": 0.01293148186493811
+  },
+  "blimp_wh_questions_subject_gap": {
+   "acc,none": 0.921,
+   "acc_stderr,none": 0.00853415677333337
+  },
+  "blimp_wh_questions_subject_gap_long_distance": {
+   "acc,none": 0.867,
+   "acc_stderr,none": 0.010743669132397295
+  },
+  "blimp_wh_vs_that_no_gap": {
+   "acc,none": 0.979,
+   "acc_stderr,none": 0.0045364721513065165
+  },
+  "blimp_wh_vs_that_no_gap_long_distance": {
+   "acc,none": 0.941,
+   "acc_stderr,none": 0.007454835650406693
+  },
+  "blimp_wh_vs_that_with_gap": {
+   "acc,none": 0.536,
+   "acc_stderr,none": 0.015778243024904673
+  },
+  "blimp_wh_vs_that_with_gap_long_distance": {
+   "acc,none": 0.41,
+   "acc_stderr,none": 0.015560917136921659
+  },
+  "blimp": {
+   "acc,none": 0.8014328358208955,
+   "acc_stderr,none": 0.001395430366276974
+  }
+ },
+ "cbt_cn": {
+  "cbt_cn": {
+   "acc,none": 0.8736,
+   "acc_stderr,none": 0.0066473220740612925
+  }
+ },
+ "cbt_ne": {
+  "cbt_ne": {
+   "acc,none": 0.7864,
+   "acc_stderr,none": 0.008198591510808699
+  }
+ },
+ "codah": {
+  "codah": {
+   "acc,none": 0.3673174258857556,
+   "acc_stderr,none": 0.009167821201309212,
+   "acc_norm,none": 0.36695589298626174,
+   "acc_norm_stderr,none": 0.009165926081761578
+  }
+ },
+ "csqa_cloze": {
+  "csqa_cloze": {
+   "acc,none": 0.30303030303030304,
+   "acc_stderr,none": 0.013157399541131674,
+   "acc_norm,none": 0.2972972972972973,
+   "acc_norm_stderr,none": 0.013085833107934118
+  }
+ },
+ "dpr": {
+  "dpr": {
+   "acc,none": 0.700354609929078,
+   "acc_stderr,none": 0.019306724469310345
+  }
+ },
+ "hellaswag": {
+  "hellaswag": {
+   "acc,none": 0.31089424417446726,
+   "acc_stderr,none": 0.004619136497359903,
+   "acc_norm,none": 0.3577972515435172,
+   "acc_norm_stderr,none": 0.0047837237982863556
+  }
+ },
+ "lambada_openai": {
+  "lambada_openai": {
+   "perplexity,none": 44.405873969894124,
+   "perplexity_stderr,none": 1.7793491850426466,
+   "acc,none": 0.32058994760333787,
+   "acc_stderr,none": 0.0065020904590403885
+  }
+ },
+ "mmlu_continuation": {
+  "mmlu_abstract_algebra_continuation": {
+   "acc,none": 0.11,
+   "acc_stderr,none": 0.031446603773522014,
+   "acc_norm,none": 0.15,
+   "acc_norm_stderr,none": 0.035887028128263665
+  },
+  "mmlu_anatomy_continuation": {
+   "acc,none": 0.3333333333333333,
+   "acc_stderr,none": 0.04072314811876841,
+   "acc_norm,none": 0.362962962962963,
+   "acc_norm_stderr,none": 0.041539484047424
+  },
+  "mmlu_astronomy_continuation": {
+   "acc,none": 0.26973684210526316,
+   "acc_stderr,none": 0.036117805602848975,
+   "acc_norm,none": 0.3223684210526316,
+   "acc_norm_stderr,none": 0.03803510248351587
+  },
+  "mmlu_college_biology_continuation": {
+   "acc,none": 0.3125,
+   "acc_stderr,none": 0.038760854559127644,
+   "acc_norm,none": 0.3263888888888889,
+   "acc_norm_stderr,none": 0.03921067198982268
+  },
+  "mmlu_college_chemistry_continuation": {
+   "acc,none": 0.26,
+   "acc_stderr,none": 0.0440844002276808,
+   "acc_norm,none": 0.22,
+   "acc_norm_stderr,none": 0.041633319989322654
+  },
+  "mmlu_college_computer_science_continuation": {
+   "acc,none": 0.25,
+   "acc_stderr,none": 0.04351941398892446,
+   "acc_norm,none": 0.26,
+   "acc_norm_stderr,none": 0.0440844002276808
+  },
+  "mmlu_college_mathematics_continuation": {
+   "acc,none": 0.15,
+   "acc_stderr,none": 0.035887028128263665,
+   "acc_norm,none": 0.24,
+   "acc_norm_stderr,none": 0.04292346959909278
+  },
+  "mmlu_college_physics_continuation": {
+   "acc,none": 0.18627450980392157,
+   "acc_stderr,none": 0.03873958714149351,
+   "acc_norm,none": 0.13725490196078433,
+   "acc_norm_stderr,none": 0.0342408466989152
+  },
+  "mmlu_computer_security_continuation": {
+   "acc,none": 0.21,
+   "acc_stderr,none": 0.040936018074033236,
+   "acc_norm,none": 0.25,
+   "acc_norm_stderr,none": 0.04351941398892446
+  },
+  "mmlu_conceptual_physics_continuation": {
+   "acc,none": 0.3404255319148936,
+   "acc_stderr,none": 0.0309766929985344,
+   "acc_norm,none": 0.2297872340425532,
+   "acc_norm_stderr,none": 0.0275017529444124
+  },
+  "mmlu_electrical_engineering_continuation": {
+   "acc,none": 0.2620689655172414,
+   "acc_stderr,none": 0.03664666337225255,
+   "acc_norm,none": 0.296551724137931,
+   "acc_norm_stderr,none": 0.038061426873099886
+  },
+  "mmlu_elementary_mathematics_continuation": {
+   "acc,none": 0.23809523809523808,
+   "acc_stderr,none": 0.0219358780811847,
+   "acc_norm,none": 0.23809523809523808,
+   "acc_norm_stderr,none": 0.0219358780811847
+  },
+  "mmlu_high_school_biology_continuation": {
+   "acc,none": 0.3032258064516129,
+   "acc_stderr,none": 0.026148685930671777,
+   "acc_norm,none": 0.3387096774193548,
+   "acc_norm_stderr,none": 0.02692344605930289
+  },
+  "mmlu_high_school_chemistry_continuation": {
+   "acc,none": 0.19704433497536947,
+   "acc_stderr,none": 0.027986724666736233,
+   "acc_norm,none": 0.2315270935960591,
+   "acc_norm_stderr,none": 0.029678333141444423
+  },
+  "mmlu_high_school_computer_science_continuation": {
+   "acc,none": 0.21,
+   "acc_stderr,none": 0.040936018074033236,
+   "acc_norm,none": 0.24,
+   "acc_norm_stderr,none": 0.04292346959909278
+  },
+  "mmlu_high_school_mathematics_continuation": {
+   "acc,none": 0.14444444444444443,
+   "acc_stderr,none": 0.021433761274104856,
+   "acc_norm,none": 0.2222222222222222,
+   "acc_norm_stderr,none": 0.025348097468097908
+  },
+  "mmlu_high_school_physics_continuation": {
+   "acc,none": 0.2781456953642384,
+   "acc_stderr,none": 0.03658603262763744,
+   "acc_norm,none": 0.2781456953642384,
+   "acc_norm_stderr,none": 0.03658603262763744
+  },
+  "mmlu_high_school_statistics_continuation": {
+   "acc,none": 0.26851851851851855,
+   "acc_stderr,none": 0.030225226160012435,
+   "acc_norm,none": 0.2824074074074074,
+   "acc_norm_stderr,none": 0.03070137211151092
+  },
+  "mmlu_machine_learning_continuation": {
+   "acc,none": 0.2767857142857143,
+   "acc_stderr,none": 0.04246624336697625,
+   "acc_norm,none": 0.25,
+   "acc_norm_stderr,none": 0.04109974682633932
+  },
+  "mmlu_business_ethics_continuation": {
+   "acc,none": 0.48,
+   "acc_stderr,none": 0.05021167315686783,
+   "acc_norm,none": 0.36,
+   "acc_norm_stderr,none": 0.048241815132442176
+  },
+  "mmlu_clinical_knowledge_continuation": {
+   "acc,none": 0.22264150943396227,
+   "acc_stderr,none": 0.025604233470899053,
+   "acc_norm,none": 0.33584905660377357,
+   "acc_norm_stderr,none": 0.02906722014664489
+  },
+  "mmlu_college_medicine_continuation": {
+   "acc,none": 0.26011560693641617,
+   "acc_stderr,none": 0.03345036916788986,
+   "acc_norm,none": 0.24277456647398843,
+   "acc_norm_stderr,none": 0.03269263806141769
+  },
+  "mmlu_global_facts_continuation": {
+   "acc,none": 0.28,
+   "acc_stderr,none": 0.045126085985421296,
+   "acc_norm,none": 0.28,
+   "acc_norm_stderr,none": 0.045126085985421296
+  },
+  "mmlu_human_aging_continuation": {
+   "acc,none": 0.33183856502242154,
+   "acc_stderr,none": 0.03160295143776678,
+   "acc_norm,none": 0.3004484304932735,
+   "acc_norm_stderr,none": 0.030769352008229164
+  },
+  "mmlu_management_continuation": {
+   "acc,none": 0.2621359223300971,
+   "acc_stderr,none": 0.04354631077260595,
+   "acc_norm,none": 0.33980582524271846,
+   "acc_norm_stderr,none": 0.046897659372781356
+  },
+  "mmlu_marketing_continuation": {
+   "acc,none": 0.358974358974359,
+   "acc_stderr,none": 0.0314261699379193,
+   "acc_norm,none": 0.3974358974358974,
+   "acc_norm_stderr,none": 0.03205953453789298
+  },
+  "mmlu_medical_genetics_continuation": {
+   "acc,none": 0.26,
+   "acc_stderr,none": 0.0440844002276808,
+   "acc_norm,none": 0.33,
+   "acc_norm_stderr,none": 0.04725815626252609
+  },
+  "mmlu_miscellaneous_continuation": {
+   "acc,none": 0.37292464878671777,
+   "acc_stderr,none": 0.017292868269453785,
+   "acc_norm,none": 0.34355044699872284,
+   "acc_norm_stderr,none": 0.01698214563265254
+  },
+  "mmlu_nutrition_continuation": {
+   "acc,none": 0.24509803921568626,
+   "acc_stderr,none": 0.024630048979824716,
+   "acc_norm,none": 0.3137254901960784,
+   "acc_norm_stderr,none": 0.026568921015457186
+  },
+  "mmlu_professional_accounting_continuation": {
+   "acc,none": 0.25886524822695034,
+   "acc_stderr,none": 0.026129572527180806,
+   "acc_norm,none": 0.2375886524822695,
+   "acc_norm_stderr,none": 0.02538951255272987
+  },
+  "mmlu_professional_medicine_continuation": {
+   "acc,none": 0.2757352941176471,
+   "acc_stderr,none": 0.02714627193662515,
+   "acc_norm,none": 0.29044117647058826,
+   "acc_norm_stderr,none": 0.027576468622740512
+  },
+  "mmlu_virology_continuation": {
+   "acc,none": 0.26506024096385544,
+   "acc_stderr,none": 0.034360240379449694,
+   "acc_norm,none": 0.3253012048192771,
+   "acc_norm_stderr,none": 0.03647168523683226
+  },
+  "mmlu_econometrics_continuation": {
+   "acc,none": 0.17543859649122806,
+   "acc_stderr,none": 0.03577954813948367,
+   "acc_norm,none": 0.21052631578947367,
+   "acc_norm_stderr,none": 0.03835153954399423
+  },
+  "mmlu_high_school_geography_continuation": {
+   "acc,none": 0.2828282828282828,
+   "acc_stderr,none": 0.032087795587867514,
+   "acc_norm,none": 0.3434343434343434,
+   "acc_norm_stderr,none": 0.03383201223244441
+  },
+  "mmlu_high_school_government_and_politics_continuation": {
+   "acc,none": 0.29533678756476683,
+   "acc_stderr,none": 0.032922966391551386,
+   "acc_norm,none": 0.32124352331606215,
+   "acc_norm_stderr,none": 0.03369950868549069
+  },
+  "mmlu_high_school_macroeconomics_continuation": {
+   "acc,none": 0.2692307692307692,
+   "acc_stderr,none": 0.022489389793654807,
+   "acc_norm,none": 0.28205128205128205,
+   "acc_norm_stderr,none": 0.02281581309889655
+  },
+  "mmlu_high_school_microeconomics_continuation": {
+   "acc,none": 0.2689075630252101,
+   "acc_stderr,none": 0.028801392193631228,
+   "acc_norm,none": 0.3487394957983193,
+   "acc_norm_stderr,none": 0.03095663632856658
+  },
+  "mmlu_high_school_psychology_continuation": {
+   "acc,none": 0.3779816513761468,
+   "acc_stderr,none": 0.020789187066728193,
+   "acc_norm,none": 0.3412844036697248,
+   "acc_norm_stderr,none": 0.020328612816592314
+  },
+  "mmlu_human_sexuality_continuation": {
+   "acc,none": 0.3816793893129771,
+   "acc_stderr,none": 0.04260735157644566,
+   "acc_norm,none": 0.366412213740458,
+   "acc_norm_stderr,none": 0.0422587545196964
+  },
+  "mmlu_professional_psychology_continuation": {
+   "acc,none": 0.2908496732026144,
+   "acc_stderr,none": 0.018373116915903997,
+   "acc_norm,none": 0.25980392156862747,
+   "acc_norm_stderr,none": 0.017740899509177833
+  },
+  "mmlu_public_relations_continuation": {
+   "acc,none": 0.39090909090909093,
+   "acc_stderr,none": 0.04673752333670237,
+   "acc_norm,none": 0.21818181818181817,
+   "acc_norm_stderr,none": 0.03955932861795833
+  },
+  "mmlu_security_studies_continuation": {
+   "acc,none": 0.2979591836734694,
+   "acc_stderr,none": 0.029279567411065615,
+   "acc_norm,none": 0.22448979591836735,
+   "acc_norm_stderr,none": 0.02671143055553837
+  },
+  "mmlu_sociology_continuation": {
+   "acc,none": 0.2537313432835821,
+   "acc_stderr,none": 0.030769444967295972,
+   "acc_norm,none": 0.3034825870646766,
+   "acc_norm_stderr,none": 0.03251006816458615
+  },
+  "mmlu_us_foreign_policy_continuation": {
+   "acc,none": 0.27,
+   "acc_stderr,none": 0.04461960433384737,
+   "acc_norm,none": 0.26,
+   "acc_norm_stderr,none": 0.0440844002276808
+  },
+  "mmlu_formal_logic_continuation": {
+   "acc,none": 0.25396825396825395,
+   "acc_stderr,none": 0.038932596106046706,
+   "acc_norm,none": 0.2619047619047619,
+   "acc_norm_stderr,none": 0.039325376803928724
+  },
+  "mmlu_high_school_european_history_continuation": {
+   "acc,none": 0.296969696969697,
+   "acc_stderr,none": 0.03567969772268046,
+   "acc_norm,none": 0.40606060606060607,
+   "acc_norm_stderr,none": 0.03834816355401181
+  },
+  "mmlu_high_school_us_history_continuation": {
+   "acc,none": 0.28921568627450983,
+   "acc_stderr,none": 0.031822318676475524,
+   "acc_norm,none": 0.28921568627450983,
+   "acc_norm_stderr,none": 0.031822318676475524
+  },
+  "mmlu_high_school_world_history_continuation": {
+   "acc,none": 0.29535864978902954,
+   "acc_stderr,none": 0.029696338713422817,
+   "acc_norm,none": 0.2869198312236287,
+   "acc_norm_stderr,none": 0.02944377302259465
+  },
+  "mmlu_international_law_continuation": {
+   "acc,none": 0.1652892561983471,
+   "acc_stderr,none": 0.03390780612972774,
+   "acc_norm,none": 0.24793388429752067,
+   "acc_norm_stderr,none": 0.03941897526516304
+  },
+  "mmlu_jurisprudence_continuation": {
+   "acc,none": 0.18518518518518517,
+   "acc_stderr,none": 0.03755265865037181,
+   "acc_norm,none": 0.2962962962962963,
+   "acc_norm_stderr,none": 0.04414343666854928
+  },
+  "mmlu_logical_fallacies_continuation": {
+   "acc,none": 0.25153374233128833,
+   "acc_stderr,none": 0.03408997886857529,
+   "acc_norm,none": 0.31901840490797545,
+   "acc_norm_stderr,none": 0.03661997551073836
+  },
+  "mmlu_moral_disputes_continuation": {
+   "acc,none": 0.2514450867052023,
+   "acc_stderr,none": 0.023357365785874006,
+   "acc_norm,none": 0.22254335260115607,
+   "acc_norm_stderr,none": 0.022394215661942808
+  },
+  "mmlu_moral_scenarios_continuation": {
+   "acc,none": 0.23798882681564246,
+   "acc_stderr,none": 0.014242630070574904,
+   "acc_norm,none": 0.27039106145251396,
+   "acc_norm_stderr,none": 0.014854993938010158
+  },
+  "mmlu_philosophy_continuation": {
+   "acc,none": 0.2508038585209003,
+   "acc_stderr,none": 0.024619771956697113,
+   "acc_norm,none": 0.24437299035369775,
+   "acc_norm_stderr,none": 0.024406162094668955
+  },
+  "mmlu_prehistory_continuation": {
+   "acc,none": 0.3333333333333333,
+   "acc_stderr,none": 0.02622964917882113,
+   "acc_norm,none": 0.24691358024691357,
+   "acc_norm_stderr,none": 0.023993501709042173
+  },
+  "mmlu_professional_law_continuation": {
+   "acc,none": 0.24967405475880053,
+   "acc_stderr,none": 0.011054538377832279,
+   "acc_norm,none": 0.26727509778357234,
+   "acc_norm_stderr,none": 0.011302607515637565
+  },
+  "mmlu_world_religions_continuation": {
+   "acc,none": 0.27485380116959063,
+   "acc_stderr,none": 0.03424042924691578,
+   "acc_norm,none": 0.3567251461988304,
+   "acc_norm_stderr,none": 0.03674013002860956
+  },
+  "mmlu_continuation::stem": {
+   "acc,none": 0.24770060260069776,
+   "acc_stderr,none": 0.007632006095578792
+  },
+  "mmlu_continuation::other": {
+   "acc,none": 0.3057611844222723,
+   "acc_stderr,none": 0.008205282318516275
+  },
+  "mmlu_continuation::social sciences": {
+   "acc,none": 0.30224244393890154,
+   "acc_stderr,none": 0.008243132057337007
+  },
+  "mmlu_continuation::humanities": {
+   "acc,none": 0.2565356004250797,
+   "acc_stderr,none": 0.006358672447400839
+  },
+  "mmlu_continuation": {
+   "acc,none": 0.2754593362768836,
+   "acc_stderr,none": 0.003746364221738901
+  }
+ },
+ "openbookqa": {
+  "openbookqa": {
+   "acc,none": 0.204,
+   "acc_stderr,none": 0.01803936910413861,
+   "acc_norm,none": 0.312,
+   "acc_norm_stderr,none": 0.020740596536488017
+  }
+ },
+ "piqa": {
+  "piqa": {
+   "acc,none": 0.6420021762785637,
+   "acc_stderr,none": 0.0111854604166172,
+   "acc_norm,none": 0.6354733405875952,
+   "acc_norm_stderr,none": 0.011229456510295745
+  }
+ },
+ "qa_wikidata": {
+  "qa_wikidata": {
+   "perplexity,none": 480.97309979561743,
+   "perplexity_stderr,none": 22.585320074620988,
+   "acc,none": 0.07578740157480315,
+   "acc_stderr,none": 0.004152035323361805
+  }
+ },
+ "qasc": {
+  "qasc": {
+   "acc,none": 0.2786177105831533,
+   "acc_stderr,none": 0.01474063631075694,
+   "acc_norm,none": 0.28509719222462204,
+   "acc_norm_stderr,none": 0.014843937090119153
+  }
+ },
+ "scienceqa_nat": {
+  "scienceqa_nat": {
+   "acc,none": 0.5189003436426117,
+   "acc_stderr,none": 0.014651080181395423,
+   "acc_norm,none": 0.5412371134020618,
+   "acc_norm_stderr,none": 0.014611609786947038
+  }
+ },
+ "sciq": {
+  "sciq": {
+   "acc,none": 0.811,
+   "acc_stderr,none": 0.01238678458811779,
+   "acc_norm,none": 0.739,
+   "acc_norm_stderr,none": 0.013895037677965183
+  }
+ },
+ "social_iqa": {
+  "social_iqa": {
+   "acc,none": 0.38485158648925283,
+   "acc_stderr,none": 0.011009953204615489
+  }
+ },
+ "summary_g0": {
+  "_load_s": 2.3,
+  "_calib": "",
+  "_amp": "torch.float16",
+  "_vram_gb_after_load": 0.39,
+  "_test_bpb_1024": {
+   "bpb": 0.9176911932693779,
+   "tok_ppl": 17.875169917031478,
+   "total_tokens": 2000891,
+   "total_bytes": 9070019,
+   "n_docs": 2000
+  },
+  "_test_bpb_1024_s": 121.9,
+  "lambada_openai": {
+   "lambada_openai": {
+    "perplexity,none": 44.405873969894124,
+    "perplexity_stderr,none": 1.7793491850426466,
+    "acc,none": 0.32058994760333787,
+    "acc_stderr,none": 0.0065020904590403885
+   }
+  },
+  "_lambada_openai_s": 82.3,
+  "hellaswag": {
+   "hellaswag": {
+    "acc,none": 0.31089424417446726,
+    "acc_stderr,none": 0.004619136497359903,
+    "acc_norm,none": 0.3577972515435172,
+    "acc_norm_stderr,none": 0.0047837237982863556
+   }
+  },
+  "_hellaswag_s": 210.7,
+  "piqa": {
+   "piqa": {
+    "acc,none": 0.6420021762785637,
+    "acc_stderr,none": 0.0111854604166172,
+    "acc_norm,none": 0.6354733405875952,
+    "acc_norm_stderr,none": 0.011229456510295745
+   }
+  },
+  "_piqa_s": 24.9,
+  "arc_easy": {
+   "arc_easy": {
+    "acc,none": 0.5681818181818182,
+    "acc_stderr,none": 0.010163945352271771,
+    "acc_norm,none": 0.5134680134680135,
+    "acc_norm_stderr,none": 0.010256060854840914
+   }
+  },
+  "_arc_easy_s": 40.3,
+  "arc_challenge": {
+   "arc_challenge": {
+    "acc,none": 0.22610921501706485,
+    "acc_stderr,none": 0.012224202097063337,
+    "acc_norm,none": 0.2568259385665529,
+    "acc_norm_stderr,none": 0.012766923794116735
+   }
+  },
+  "_arc_challenge_s": 26.2,
+  "winogrande": {
+   "winogrande": {
+    "acc,none": 0.5043409629044988,
+    "acc_stderr,none": 0.014051956064076884
+   }
+  },
+  "_winogrande_s": 16.6,
+  "openbookqa": {
+   "openbookqa": {
+    "acc,none": 0.204,
+    "acc_stderr,none": 0.01803936910413861,
+    "acc_norm,none": 0.312,
+    "acc_norm_stderr,none": 0.020740596536488017
+   }
+  },
+  "_openbookqa_s": 16.9,
+  "sciq": {
+   "sciq": {
+    "acc,none": 0.811,
+    "acc_stderr,none": 0.01238678458811779,
+    "acc_norm,none": 0.739,
+    "acc_norm_stderr,none": 0.013895037677965183
+   }
+  },
+  "_sciq_s": 34.1,
+  "_prefix_map": {
+   "file": "",
+   "entries": 0,
+   "hits": 0
+  },
+  "_peak_vram_gb": 1.63
+ },
+ "summary_g1": {
+  "_load_s": 2.4,
+  "_calib": "",
+  "_amp": "torch.float16",
+  "_vram_gb_after_load": 0.39,
+  "qasc": {
+   "qasc": {
+    "acc,none": 0.2786177105831533,
+    "acc_stderr,none": 0.01474063631075694,
+    "acc_norm,none": 0.28509719222462204,
+    "acc_norm_stderr,none": 0.014843937090119153
+   }
+  },
+  "_qasc_s": 29.4,
+  "scienceqa_nat": {
+   "scienceqa_nat": {
+    "acc,none": 0.5189003436426117,
+    "acc_stderr,none": 0.014651080181395423,
+    "acc_norm,none": 0.5412371134020618,
+    "acc_norm_stderr,none": 0.014611609786947038
+   }
+  },
+  "_scienceqa_nat_s": 21.4,
+  "csqa_cloze": {
+   "csqa_cloze": {
+    "acc,none": 0.30303030303030304,
+    "acc_stderr,none": 0.013157399541131674,
+    "acc_norm,none": 0.2972972972972973,
+    "acc_norm_stderr,none": 0.013085833107934118
+   }
+  },
+  "_csqa_cloze_s": 26.3,
+  "social_iqa": {
+   "social_iqa": {
+    "acc,none": 0.38485158648925283,
+    "acc_stderr,none": 0.011009953204615489
+   }
+  },
+  "_social_iqa_s": 45.2,
+  "xstorycloze_en": {
+   "xstorycloze_en": {
+    "acc,none": 0.5837193911317009,
+    "acc_stderr,none": 0.012685473350967405
+   }
+  },
+  "_xstorycloze_en_s": 25.8,
+  "cbt_cn": {
+   "cbt_cn": {
+    "acc,none": 0.8736,
+    "acc_stderr,none": 0.0066473220740612925
+   }
+  },
+  "_cbt_cn_s": 593.7,
+  "cbt_ne": {
+   "cbt_ne": {
+    "acc,none": 0.7864,
+    "acc_stderr,none": 0.008198591510808699
+   }
+  },
+  "_cbt_ne_s": 557.8,
+  "codah": {
+   "codah": {
+    "acc,none": 0.3673174258857556,
+    "acc_stderr,none": 0.009167821201309212,
+    "acc_norm,none": 0.36695589298626174,
+    "acc_norm_stderr,none": 0.009165926081761578
+   }
+  },
+  "_codah_s": 31.8,
+  "art": {
+   "art": {
+    "acc,none": 0.5234986945169713,
+    "acc_stderr,none": 0.01276445432276936,
+    "acc_norm,none": 0.5398172323759791,
+    "acc_norm_stderr,none": 0.012737991437793968
+   }
+  },
+  "_art_s": 29.9,
+  "qa_wikidata": {
+   "qa_wikidata": {
+    "perplexity,none": 480.97309979561743,
+    "perplexity_stderr,none": 22.585320074620988,
+    "acc,none": 0.07578740157480315,
+    "acc_stderr,none": 0.004152035323361805
+   }
+  },
+  "_qa_wikidata_s": 45.9,
+  "dpr": {
+   "dpr": {
+    "acc,none": 0.700354609929078,
+    "acc_stderr,none": 0.019306724469310345
+   }
+  },
+  "_dpr_s": 14.2,
+  "mmlu_continuation": {
+   "mmlu_abstract_algebra_continuation": {
+    "acc,none": 0.11,
+    "acc_stderr,none": 0.031446603773522014,
+    "acc_norm,none": 0.15,
+    "acc_norm_stderr,none": 0.035887028128263665
+   },
+   "mmlu_anatomy_continuation": {
+    "acc,none": 0.3333333333333333,
+    "acc_stderr,none": 0.04072314811876841,
+    "acc_norm,none": 0.362962962962963,
+    "acc_norm_stderr,none": 0.041539484047424
+   },
+   "mmlu_astronomy_continuation": {
+    "acc,none": 0.26973684210526316,
+    "acc_stderr,none": 0.036117805602848975,
+    "acc_norm,none": 0.3223684210526316,
+    "acc_norm_stderr,none": 0.03803510248351587
+   },
+   "mmlu_college_biology_continuation": {
+    "acc,none": 0.3125,
+    "acc_stderr,none": 0.038760854559127644,
+    "acc_norm,none": 0.3263888888888889,
+    "acc_norm_stderr,none": 0.03921067198982268
+   },
+   "mmlu_college_chemistry_continuation": {
+    "acc,none": 0.26,
+    "acc_stderr,none": 0.0440844002276808,
+    "acc_norm,none": 0.22,
+    "acc_norm_stderr,none": 0.041633319989322654
+   },
+   "mmlu_college_computer_science_continuation": {
+    "acc,none": 0.25,
+    "acc_stderr,none": 0.04351941398892446,
+    "acc_norm,none": 0.26,
+    "acc_norm_stderr,none": 0.0440844002276808
+   },
+   "mmlu_college_mathematics_continuation": {
+    "acc,none": 0.15,
+    "acc_stderr,none": 0.035887028128263665,
+    "acc_norm,none": 0.24,
+    "acc_norm_stderr,none": 0.04292346959909278
+   },
+   "mmlu_college_physics_continuation": {
+    "acc,none": 0.18627450980392157,
+    "acc_stderr,none": 0.03873958714149351,
+    "acc_norm,none": 0.13725490196078433,
+    "acc_norm_stderr,none": 0.0342408466989152
+   },
+   "mmlu_computer_security_continuation": {
+    "acc,none": 0.21,
+    "acc_stderr,none": 0.040936018074033236,
+    "acc_norm,none": 0.25,
+    "acc_norm_stderr,none": 0.04351941398892446
+   },
+   "mmlu_conceptual_physics_continuation": {
+    "acc,none": 0.3404255319148936,
+    "acc_stderr,none": 0.0309766929985344,
+    "acc_norm,none": 0.2297872340425532,
+    "acc_norm_stderr,none": 0.0275017529444124
+   },
+   "mmlu_electrical_engineering_continuation": {
+    "acc,none": 0.2620689655172414,
+    "acc_stderr,none": 0.03664666337225255,
+    "acc_norm,none": 0.296551724137931,
+    "acc_norm_stderr,none": 0.038061426873099886
+   },
+   "mmlu_elementary_mathematics_continuation": {
+    "acc,none": 0.23809523809523808,
+    "acc_stderr,none": 0.0219358780811847,
+    "acc_norm,none": 0.23809523809523808,
+    "acc_norm_stderr,none": 0.0219358780811847
+   },
+   "mmlu_high_school_biology_continuation": {
+    "acc,none": 0.3032258064516129,
+    "acc_stderr,none": 0.026148685930671777,
+    "acc_norm,none": 0.3387096774193548,
+    "acc_norm_stderr,none": 0.02692344605930289
+   },
+   "mmlu_high_school_chemistry_continuation": {
+    "acc,none": 0.19704433497536947,
+    "acc_stderr,none": 0.027986724666736233,
+    "acc_norm,none": 0.2315270935960591,
+    "acc_norm_stderr,none": 0.029678333141444423
+   },
+   "mmlu_high_school_computer_science_continuation": {
+    "acc,none": 0.21,
+    "acc_stderr,none": 0.040936018074033236,
+    "acc_norm,none": 0.24,
+    "acc_norm_stderr,none": 0.04292346959909278
+   },
+   "mmlu_high_school_mathematics_continuation": {
+    "acc,none": 0.14444444444444443,
+    "acc_stderr,none": 0.021433761274104856,
+    "acc_norm,none": 0.2222222222222222,
+    "acc_norm_stderr,none": 0.025348097468097908
+   },
+   "mmlu_high_school_physics_continuation": {
+    "acc,none": 0.2781456953642384,
+    "acc_stderr,none": 0.03658603262763744,
+    "acc_norm,none": 0.2781456953642384,
+    "acc_norm_stderr,none": 0.03658603262763744
+   },
+   "mmlu_high_school_statistics_continuation": {
+    "acc,none": 0.26851851851851855,
+    "acc_stderr,none": 0.030225226160012435,
+    "acc_norm,none": 0.2824074074074074,
+    "acc_norm_stderr,none": 0.03070137211151092
+   },
+   "mmlu_machine_learning_continuation": {
+    "acc,none": 0.2767857142857143,
+    "acc_stderr,none": 0.04246624336697625,
+    "acc_norm,none": 0.25,
+    "acc_norm_stderr,none": 0.04109974682633932
+   },
+   "mmlu_business_ethics_continuation": {
+    "acc,none": 0.48,
+    "acc_stderr,none": 0.05021167315686783,
+    "acc_norm,none": 0.36,
+    "acc_norm_stderr,none": 0.048241815132442176
+   },
+   "mmlu_clinical_knowledge_continuation": {
+    "acc,none": 0.22264150943396227,
+    "acc_stderr,none": 0.025604233470899053,
+    "acc_norm,none": 0.33584905660377357,
+    "acc_norm_stderr,none": 0.02906722014664489
+   },
+   "mmlu_college_medicine_continuation": {
+    "acc,none": 0.26011560693641617,
+    "acc_stderr,none": 0.03345036916788986,
+    "acc_norm,none": 0.24277456647398843,
+    "acc_norm_stderr,none": 0.03269263806141769
+   },
+   "mmlu_global_facts_continuation": {
+    "acc,none": 0.28,
+    "acc_stderr,none": 0.045126085985421296,
+    "acc_norm,none": 0.28,
+    "acc_norm_stderr,none": 0.045126085985421296
+   },
+   "mmlu_human_aging_continuation": {
+    "acc,none": 0.33183856502242154,
+    "acc_stderr,none": 0.03160295143776678,
+    "acc_norm,none": 0.3004484304932735,
+    "acc_norm_stderr,none": 0.030769352008229164
+   },
+   "mmlu_management_continuation": {
+    "acc,none": 0.2621359223300971,
+    "acc_stderr,none": 0.04354631077260595,
+    "acc_norm,none": 0.33980582524271846,
+    "acc_norm_stderr,none": 0.046897659372781356
+   },
+   "mmlu_marketing_continuation": {
+    "acc,none": 0.358974358974359,
+    "acc_stderr,none": 0.0314261699379193,
+    "acc_norm,none": 0.3974358974358974,
+    "acc_norm_stderr,none": 0.03205953453789298
+   },
+   "mmlu_medical_genetics_continuation": {
+    "acc,none": 0.26,
+    "acc_stderr,none": 0.0440844002276808,
+    "acc_norm,none": 0.33,
+    "acc_norm_stderr,none": 0.04725815626252609
+   },
+   "mmlu_miscellaneous_continuation": {
+    "acc,none": 0.37292464878671777,
+    "acc_stderr,none": 0.017292868269453785,
+    "acc_norm,none": 0.34355044699872284,
+    "acc_norm_stderr,none": 0.01698214563265254
+   },
+   "mmlu_nutrition_continuation": {
+    "acc,none": 0.24509803921568626,
+    "acc_stderr,none": 0.024630048979824716,
+    "acc_norm,none": 0.3137254901960784,
+    "acc_norm_stderr,none": 0.026568921015457186
+   },
+   "mmlu_professional_accounting_continuation": {
+    "acc,none": 0.25886524822695034,
+    "acc_stderr,none": 0.026129572527180806,
+    "acc_norm,none": 0.2375886524822695,
+    "acc_norm_stderr,none": 0.02538951255272987
+   },
+   "mmlu_professional_medicine_continuation": {
+    "acc,none": 0.2757352941176471,
+    "acc_stderr,none": 0.02714627193662515,
+    "acc_norm,none": 0.29044117647058826,
+    "acc_norm_stderr,none": 0.027576468622740512
+   },
+   "mmlu_virology_continuation": {
+    "acc,none": 0.26506024096385544,
+    "acc_stderr,none": 0.034360240379449694,
+    "acc_norm,none": 0.3253012048192771,
+    "acc_norm_stderr,none": 0.03647168523683226
+   },
+   "mmlu_econometrics_continuation": {
+    "acc,none": 0.17543859649122806,
+    "acc_stderr,none": 0.03577954813948367,
+    "acc_norm,none": 0.21052631578947367,
+    "acc_norm_stderr,none": 0.03835153954399423
+   },
+   "mmlu_high_school_geography_continuation": {
+    "acc,none": 0.2828282828282828,
+    "acc_stderr,none": 0.032087795587867514,
+    "acc_norm,none": 0.3434343434343434,
+    "acc_norm_stderr,none": 0.03383201223244441
+   },
+   "mmlu_high_school_government_and_politics_continuation": {
+    "acc,none": 0.29533678756476683,
+    "acc_stderr,none": 0.032922966391551386,
+    "acc_norm,none": 0.32124352331606215,
+    "acc_norm_stderr,none": 0.03369950868549069
+   },
+   "mmlu_high_school_macroeconomics_continuation": {
+    "acc,none": 0.2692307692307692,
+    "acc_stderr,none": 0.022489389793654807,
+    "acc_norm,none": 0.28205128205128205,
+    "acc_norm_stderr,none": 0.02281581309889655
+   },
+   "mmlu_high_school_microeconomics_continuation": {
+    "acc,none": 0.2689075630252101,
+    "acc_stderr,none": 0.028801392193631228,
+    "acc_norm,none": 0.3487394957983193,
+    "acc_norm_stderr,none": 0.03095663632856658
+   },
+   "mmlu_high_school_psychology_continuation": {
+    "acc,none": 0.3779816513761468,
+    "acc_stderr,none": 0.020789187066728193,
+    "acc_norm,none": 0.3412844036697248,
+    "acc_norm_stderr,none": 0.020328612816592314
+   },
+   "mmlu_human_sexuality_continuation": {
+    "acc,none": 0.3816793893129771,
+    "acc_stderr,none": 0.04260735157644566,
+    "acc_norm,none": 0.366412213740458,
+    "acc_norm_stderr,none": 0.0422587545196964
+   },
+   "mmlu_professional_psychology_continuation": {
+    "acc,none": 0.2908496732026144,
+    "acc_stderr,none": 0.018373116915903997,
+    "acc_norm,none": 0.25980392156862747,
+    "acc_norm_stderr,none": 0.017740899509177833
+   },
+   "mmlu_public_relations_continuation": {
+    "acc,none": 0.39090909090909093,
+    "acc_stderr,none": 0.04673752333670237,
+    "acc_norm,none": 0.21818181818181817,
+    "acc_norm_stderr,none": 0.03955932861795833
+   },
+   "mmlu_security_studies_continuation": {
+    "acc,none": 0.2979591836734694,
+    "acc_stderr,none": 0.029279567411065615,
+    "acc_norm,none": 0.22448979591836735,
+    "acc_norm_stderr,none": 0.02671143055553837
+   },
+   "mmlu_sociology_continuation": {
+    "acc,none": 0.2537313432835821,
+    "acc_stderr,none": 0.030769444967295972,
+    "acc_norm,none": 0.3034825870646766,
+    "acc_norm_stderr,none": 0.03251006816458615
+   },
+   "mmlu_us_foreign_policy_continuation": {
+    "acc,none": 0.27,
+    "acc_stderr,none": 0.04461960433384737,
+    "acc_norm,none": 0.26,
+    "acc_norm_stderr,none": 0.0440844002276808
+   },
+   "mmlu_formal_logic_continuation": {
+    "acc,none": 0.25396825396825395,
+    "acc_stderr,none": 0.038932596106046706,
+    "acc_norm,none": 0.2619047619047619,
+    "acc_norm_stderr,none": 0.039325376803928724
+   },
+   "mmlu_high_school_european_history_continuation": {
+    "acc,none": 0.296969696969697,
+    "acc_stderr,none": 0.03567969772268046,
+    "acc_norm,none": 0.40606060606060607,
+    "acc_norm_stderr,none": 0.03834816355401181
+   },
+   "mmlu_high_school_us_history_continuation": {
+    "acc,none": 0.28921568627450983,
+    "acc_stderr,none": 0.031822318676475524,
+    "acc_norm,none": 0.28921568627450983,
+    "acc_norm_stderr,none": 0.031822318676475524
+   },
+   "mmlu_high_school_world_history_continuation": {
+    "acc,none": 0.29535864978902954,
+    "acc_stderr,none": 0.029696338713422817,
+    "acc_norm,none": 0.2869198312236287,
+    "acc_norm_stderr,none": 0.02944377302259465
+   },
+   "mmlu_international_law_continuation": {
+    "acc,none": 0.1652892561983471,
+    "acc_stderr,none": 0.03390780612972774,
+    "acc_norm,none": 0.24793388429752067,
+    "acc_norm_stderr,none": 0.03941897526516304
+   },
+   "mmlu_jurisprudence_continuation": {
+    "acc,none": 0.18518518518518517,
+    "acc_stderr,none": 0.03755265865037181,
+    "acc_norm,none": 0.2962962962962963,
+    "acc_norm_stderr,none": 0.04414343666854928
+   },
+   "mmlu_logical_fallacies_continuation": {
+    "acc,none": 0.25153374233128833,
+    "acc_stderr,none": 0.03408997886857529,
+    "acc_norm,none": 0.31901840490797545,
+    "acc_norm_stderr,none": 0.03661997551073836
+   },
+   "mmlu_moral_disputes_continuation": {
+    "acc,none": 0.2514450867052023,
+    "acc_stderr,none": 0.023357365785874006,
+    "acc_norm,none": 0.22254335260115607,
+    "acc_norm_stderr,none": 0.022394215661942808
+   },
+   "mmlu_moral_scenarios_continuation": {
+    "acc,none": 0.23798882681564246,
+    "acc_stderr,none": 0.014242630070574904,
+    "acc_norm,none": 0.27039106145251396,
+    "acc_norm_stderr,none": 0.014854993938010158
+   },
+   "mmlu_philosophy_continuation": {
+    "acc,none": 0.2508038585209003,
+    "acc_stderr,none": 0.024619771956697113,
+    "acc_norm,none": 0.24437299035369775,
+    "acc_norm_stderr,none": 0.024406162094668955
+   },
+   "mmlu_prehistory_continuation": {
+    "acc,none": 0.3333333333333333,
+    "acc_stderr,none": 0.02622964917882113,
+    "acc_norm,none": 0.24691358024691357,
+    "acc_norm_stderr,none": 0.023993501709042173
+   },
+   "mmlu_professional_law_continuation": {
+    "acc,none": 0.24967405475880053,
+    "acc_stderr,none": 0.011054538377832279,
+    "acc_norm,none": 0.26727509778357234,
+    "acc_norm_stderr,none": 0.011302607515637565
+   },
+   "mmlu_world_religions_continuation": {
+    "acc,none": 0.27485380116959063,
+    "acc_stderr,none": 0.03424042924691578,
+    "acc_norm,none": 0.3567251461988304,
+    "acc_norm_stderr,none": 0.03674013002860956
+   },
+   "mmlu_continuation::stem": {
+    "acc,none": 0.24770060260069776,
+    "acc_stderr,none": 0.007632006095578792
+   },
+   "mmlu_continuation::other": {
+    "acc,none": 0.3057611844222723,
+    "acc_stderr,none": 0.008205282318516275
+   },
+   "mmlu_continuation::social sciences": {
+    "acc,none": 0.30224244393890154,
+    "acc_stderr,none": 0.008243132057337007
+   },
+   "mmlu_continuation::humanities": {
+    "acc,none": 0.2565356004250797,
+    "acc_stderr,none": 0.006358672447400839
+   },
+   "mmlu_continuation": {
+    "acc,none": 0.2754593362768836,
+    "acc_stderr,none": 0.003746364221738901
+   }
+  },
+  "_mmlu_continuation_s": 348.0,
+  "blimp": {
+   "blimp_adjunct_island": {
+    "acc,none": 0.866,
+    "acc_stderr,none": 0.010777762298369738
+   },
+   "blimp_anaphor_gender_agreement": {
+    "acc,none": 0.968,
+    "acc_stderr,none": 0.005568393575081328
+   },
+   "blimp_anaphor_number_agreement": {
+    "acc,none": 0.993,
+    "acc_stderr,none": 0.002637794146243781
+   },
+   "blimp_animate_subject_passive": {
+    "acc,none": 0.747,
+    "acc_stderr,none": 0.013754278613587126
+   },
+   "blimp_animate_subject_trans": {
+    "acc,none": 0.878,
+    "acc_stderr,none": 0.010354864712936776
+   },
+   "blimp_causative": {
+    "acc,none": 0.733,
+    "acc_stderr,none": 0.013996674851796299
+   },
+   "blimp_complex_NP_island": {
+    "acc,none": 0.539,
+    "acc_stderr,none": 0.015771104201283047
+   },
+   "blimp_coordinate_structure_constraint_complex_left_branch": {
+    "acc,none": 0.675,
+    "acc_stderr,none": 0.01481872445909548
+   },
+   "blimp_coordinate_structure_constraint_object_extraction": {
+    "acc,none": 0.816,
+    "acc_stderr,none": 0.01225945734093864
+   },
+   "blimp_determiner_noun_agreement_1": {
+    "acc,none": 0.986,
+    "acc_stderr,none": 0.003717232548256541
+   },
+   "blimp_determiner_noun_agreement_2": {
+    "acc,none": 0.975,
+    "acc_stderr,none": 0.004939574819698493
+   },
+   "blimp_determiner_noun_agreement_irregular_1": {
+    "acc,none": 0.924,
+    "acc_stderr,none": 0.008384169266796462
+   },
+   "blimp_determiner_noun_agreement_irregular_2": {
+    "acc,none": 0.962,
+    "acc_stderr,none": 0.0060491811505849775
+   },
+   "blimp_determiner_noun_agreement_with_adj_2": {
+    "acc,none": 0.94,
+    "acc_stderr,none": 0.007513751157474971
+   },
+   "blimp_determiner_noun_agreement_with_adj_irregular_1": {
+    "acc,none": 0.901,
+    "acc_stderr,none": 0.009449248027662746
+   },
+   "blimp_determiner_noun_agreement_with_adj_irregular_2": {
+    "acc,none": 0.932,
+    "acc_stderr,none": 0.007964887911291624
+   },
+   "blimp_determiner_noun_agreement_with_adjective_1": {
+    "acc,none": 0.952,
+    "acc_stderr,none": 0.006763264133666652
+   },
+   "blimp_distractor_agreement_relational_noun": {
+    "acc,none": 0.845,
+    "acc_stderr,none": 0.011450157470799522
+   },
+   "blimp_distractor_agreement_relative_clause": {
+    "acc,none": 0.75,
+    "acc_stderr,none": 0.013699915608779773
+   },
+   "blimp_drop_argument": {
+    "acc,none": 0.741,
+    "acc_stderr,none": 0.013860415257527861
+   },
+   "blimp_ellipsis_n_bar_1": {
+    "acc,none": 0.839,
+    "acc_stderr,none": 0.011628164696727263
+   },
+   "blimp_ellipsis_n_bar_2": {
+    "acc,none": 0.917,
+    "acc_stderr,none": 0.008728527206074756
+   },
+   "blimp_existential_there_object_raising": {
+    "acc,none": 0.896,
+    "acc_stderr,none": 0.009658016218524242
+   },
+   "blimp_existential_there_quantifiers_1": {
+    "acc,none": 0.969,
+    "acc_stderr,none": 0.005483527064679181
+   },
+   "blimp_existential_there_quantifiers_2": {
+    "acc,none": 0.259,
+    "acc_stderr,none": 0.013860415257527861
+   },
+   "blimp_existential_there_subject_raising": {
+    "acc,none": 0.884,
+    "acc_stderr,none": 0.010131468138756922
+   },
+   "blimp_expletive_it_object_raising": {
+    "acc,none": 0.782,
+    "acc_stderr,none": 0.013063179040595235
+   },
+   "blimp_inchoative": {
+    "acc,none": 0.69,
+    "acc_stderr,none": 0.014632638658632766
+   },
+   "blimp_intransitive": {
+    "acc,none": 0.79,
+    "acc_stderr,none": 0.012886662332274642
+   },
+   "blimp_irregular_past_participle_adjectives": {
+    "acc,none": 0.885,
+    "acc_stderr,none": 0.010093407594904551
+   },
+   "blimp_irregular_past_participle_verbs": {
+    "acc,none": 0.854,
+    "acc_stderr,none": 0.011171786285496551
+   },
+   "blimp_irregular_plural_subject_verb_agreement_1": {
+    "acc,none": 0.911,
+    "acc_stderr,none": 0.009008893392651516
+   },
+   "blimp_irregular_plural_subject_verb_agreement_2": {
+    "acc,none": 0.904,
+    "acc_stderr,none": 0.009320454434783257
+   },
+   "blimp_left_branch_island_echo_question": {
+    "acc,none": 0.495,
+    "acc_stderr,none": 0.015818508944436743
+   },
+   "blimp_left_branch_island_simple_question": {
+    "acc,none": 0.697,
+    "acc_stderr,none": 0.014539683710535193
+   },
+   "blimp_matrix_question_npi_licensor_present": {
+    "acc,none": 0.694,
+    "acc_stderr,none": 0.014580006055436898
+   },
+   "blimp_npi_present_1": {
+    "acc,none": 0.65,
+    "acc_stderr,none": 0.015090650341444127
+   },
+   "blimp_npi_present_2": {
+    "acc,none": 0.679,
+    "acc_stderr,none": 0.01477082181793475
+   },
+   "blimp_only_npi_licensor_present": {
+    "acc,none": 0.934,
+    "acc_stderr,none": 0.007855297938697532
+   },
+   "blimp_only_npi_scope": {
+    "acc,none": 0.711,
+    "acc_stderr,none": 0.014341711358296287
+   },
+   "blimp_passive_1": {
+    "acc,none": 0.895,
+    "acc_stderr,none": 0.00969892102602496
+   },
+   "blimp_passive_2": {
+    "acc,none": 0.905,
+    "acc_stderr,none": 0.009276910103103353
+   },
+   "blimp_principle_A_c_command": {
+    "acc,none": 0.63,
+    "acc_stderr,none": 0.015275252316519466
+   },
+   "blimp_principle_A_case_1": {
+    "acc,none": 1.0,
+    "acc_stderr,none": 0.0
+   },
+   "blimp_principle_A_case_2": {
+    "acc,none": 0.96,
+    "acc_stderr,none": 0.006199874066337028
+   },
+   "blimp_principle_A_domain_1": {
+    "acc,none": 0.968,
+    "acc_stderr,none": 0.005568393575081328
+   },
+   "blimp_principle_A_domain_2": {
+    "acc,none": 0.712,
+    "acc_stderr,none": 0.01432694179723158
+   },
+   "blimp_principle_A_domain_3": {
+    "acc,none": 0.581,
+    "acc_stderr,none": 0.015610338967577953
+   },
+   "blimp_principle_A_reconstruction": {
+    "acc,none": 0.308,
+    "acc_stderr,none": 0.01460648312734278
+   },
+   "blimp_regular_plural_subject_verb_agreement_1": {
+    "acc,none": 0.951,
+    "acc_stderr,none": 0.006829761756140959
+   },
+   "blimp_regular_plural_subject_verb_agreement_2": {
+    "acc,none": 0.885,
+    "acc_stderr,none": 0.010093407594904551
+   },
+   "blimp_sentential_negation_npi_licensor_present": {
+    "acc,none": 0.979,
+    "acc_stderr,none": 0.0045364721513065165
+   },
+   "blimp_sentential_negation_npi_scope": {
+    "acc,none": 0.708,
+    "acc_stderr,none": 0.014385511563477433
+   },
+   "blimp_sentential_subject_island": {
+    "acc,none": 0.423,
+    "acc_stderr,none": 0.015630589090476255
+   },
+   "blimp_superlative_quantifiers_1": {
+    "acc,none": 0.867,
+    "acc_stderr,none": 0.010743669132397295
+   },
+   "blimp_superlative_quantifiers_2": {
+    "acc,none": 0.718,
+    "acc_stderr,none": 0.01423652621529138
+   },
+   "blimp_tough_vs_raising_1": {
+    "acc,none": 0.63,
+    "acc_stderr,none": 0.015275252316519466
+   },
+   "blimp_tough_vs_raising_2": {
+    "acc,none": 0.898,
+    "acc_stderr,none": 0.009575368801653944
+   },
+   "blimp_transitive": {
+    "acc,none": 0.873,
+    "acc_stderr,none": 0.010534798620855644
+   },
+   "blimp_wh_island": {
+    "acc,none": 0.8,
+    "acc_stderr,none": 0.012655439943366653
+   },
+   "blimp_wh_questions_object_gap": {
+    "acc,none": 0.788,
+    "acc_stderr,none": 0.01293148186493811
+   },
+   "blimp_wh_questions_subject_gap": {
+    "acc,none": 0.921,
+    "acc_stderr,none": 0.00853415677333337
+   },
+   "blimp_wh_questions_subject_gap_long_distance": {
+    "acc,none": 0.867,
+    "acc_stderr,none": 0.010743669132397295
+   },
+   "blimp_wh_vs_that_no_gap": {
+    "acc,none": 0.979,
+    "acc_stderr,none": 0.0045364721513065165
+   },
+   "blimp_wh_vs_that_no_gap_long_distance": {
+    "acc,none": 0.941,
+    "acc_stderr,none": 0.007454835650406693
+   },
+   "blimp_wh_vs_that_with_gap": {
+    "acc,none": 0.536,
+    "acc_stderr,none": 0.015778243024904673
+   },
+   "blimp_wh_vs_that_with_gap_long_distance": {
+    "acc,none": 0.41,
+    "acc_stderr,none": 0.015560917136921659
+   },
+   "blimp": {
+    "acc,none": 0.8014328358208955,
+    "acc_stderr,none": 0.001395430366276974
+   }
+  },
+  "_blimp_s": 356.1,
+  "_prefix_map": {
+   "file": "",
+   "entries": 0,
+   "hits": 0
+  },
+  "_peak_vram_gb": 2.18
+ },
+ "winogrande": {
+  "winogrande": {
+   "acc,none": 0.5043409629044988,
+   "acc_stderr,none": 0.014051956064076884
+  }
+ },
+ "xstorycloze_en": {
+  "xstorycloze_en": {
+   "acc,none": 0.5837193911317009,
+   "acc_stderr,none": 0.012685473350967405
+  }
+ }
+}

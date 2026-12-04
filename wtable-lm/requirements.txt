@@ -1,0 +1,15 @@
+# Training / evaluation (Python 3.10-3.12). The paper runs used torch 2.5.1 (CUDA 12.4, A100 bf16),
+# torch 2.6.0 + torch_xla 2.6.0 (TPU v6e, baseline), and Kaggle T4 (fp16) for evaluation and editing.
+torch>=2.5
+numpy
+tokenizers
+pyarrow
+huggingface_hub
+# benchmarks (custom tasks live in wtable/lm_tasks)
+lm_eval==0.4.13
+datasets
+# Qwen BPB reference (eval_bpb_hf.py)
+transformers
+# table compiler only (compile_fw.py / compile_scale_tpu.py); compile_scale_tpu.py also needs g++ with OpenMP
+scipy
+scikit-learn

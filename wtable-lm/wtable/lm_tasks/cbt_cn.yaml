@@ -1,0 +1,15 @@
+# Children's Book Test (Hill et al. 2016), CN subset: pick the word for XXXXX given 20 context sentences. LAMBADA-like dev task.
+task: cbt_cn
+dataset_path: cam-cst/cbt
+dataset_name: CN
+output_type: multiple_choice
+training_split: train
+validation_split: validation
+test_split: test
+process_docs: !function utils.cbt
+doc_to_text: "{{ctx}}"
+doc_to_target: gold
+doc_to_choice: "{{filled}}"
+metric_list:
+  - {metric: acc, aggregation: mean, higher_is_better: true}
+metadata: {version: 1.0}

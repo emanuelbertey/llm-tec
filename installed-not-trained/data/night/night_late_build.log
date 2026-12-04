@@ -1,0 +1,12 @@
+W1125 00:07:51.229000 45960 .venv/lib/python3.12/site-packages/torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/426 [00:00<?, ?it/s]Loading weights:   0%|          | 1/426 [00:01<07:35,  1.07s/it]Loading weights:  56%|█████▌    | 238/426 [00:01<00:00, 273.25it/s]Loading weights:  84%|████████▎ | 356/426 [00:01<00:00, 277.84it/s]Loading weights: 100%|██████████| 426/426 [00:01<00:00, 225.46it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is not installed. This is correct but much slower; install `flash-linear-attention` for the optimized kernel.
+late announcer: 2 program(s), 191 table entries of 256, 382 last-layer neurons, relays [(29, 186), (30, 551)], answer gain 8.15
+1. {'hanoi': {'exact': 1792, 'of': 1792, 'margin': 35.2}, 'rule110': {'exact': 17600, 'of': 17600, 'margin': 1.8}, 'kl': 0.012310795485973358, 'agree': 0.964657723903656} (94s)
+2. {'megabytes': 32.9, 'installed from file': {'hanoi': {'exact': 320, 'of': 320, 'margin': 35.2}, 'rule110': {'exact': 2200, 'of': 2200, 'margin': 45.1}}, 'after uninstall': {'tensors bit-identical': 13, 'of': 77, 'largest difference': 1.4901161193847656e-08, 'kl': 7.81276987549262e-10, 'agree': 1.0}}
+late announcer: 1 program(s), 111 table entries of 128, 222 last-layer neurons, relays [(29, 186), (30, 551)], answer gain 8.15
+3. {'exact': 3320, 'of': 3320, 'margin': 35.2, 'kl': 0.009863216429948807, 'agree': 0.9698660969734192}
+late announcer: 1 program(s), 101 table entries of 128, 202 last-layer neurons, relays [(29, 186), (30, 551)], answer gain 8.15
+4. {'exact': 1792, 'of': 1792, 'margin': 35.2, 'kl': 0.006782875396311283, 'agree': 0.9735863208770752} {'exact': 19, 'of': 320, 'margin': 0.0}
+saved late_build

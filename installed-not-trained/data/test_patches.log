@@ -1,0 +1,55 @@
+other-language page: 907 tokens, 81 of them are tape symbols
+
+building patches
+program 'tower of hanoi' in head 5: 100 tape tokens, 134 of 256 value channels, 11 columns
+audit over all 248320 tokens, arriving on an empty memory (ordinary residual norm is ~3):
+  stray write: max 1.98e-04, median 1.7e-12, tokens above 0.01: 0
+  worst: [("' ح'", '2.0e-04'), ("' et'", '1.8e-04'), ("' <'", '1.7e-04'), ("' H'", '1.7e-04'), ("'\\xa0'", '1.6e-04'), ("'O'", '1.5e-04')]
+  ordinary tokens that would keep more than 1% of the memory instead of wiping it: 284
+  a tape letter right after an ordinary token writes: max 8.96e-01, median 3.9e-03
+  patches/hanoi.safetensors: head 5, 100 tape symbols, 2.63M numbers, 10.6 MB, built in 38s; model restored: True
+program 'rule 110' in head 11: 90 tape tokens, 114 of 256 value channels, 11 columns
+audit over all 248320 tokens, arriving on an empty memory (ordinary residual norm is ~3):
+  stray write: max 3.77e-04, median 7.5e-13, tokens above 0.01: 0
+  worst: [("' L'", '3.8e-04'), ("' α'", '3.3e-04'), ("' l'", '3.3e-04'), ("' +'", '2.9e-04'), ("' &'", '2.6e-04'), ("' St'", '2.1e-04')]
+  ordinary tokens that would keep more than 1% of the memory instead of wiping it: 151
+  a tape letter right after an ordinary token writes: max 9.12e-01, median 2.7e-03
+  patches/rule110.safetensors: head 11, 90 tape symbols, 2.63M numbers, 10.6 MB, built in 36s; model restored: True
+program 'binary adder' in head 11: 110 tape tokens, 180 of 256 value channels, 11 columns
+audit over all 248320 tokens, arriving on an empty memory (ordinary residual norm is ~3):
+  stray write: max 3.19e-04, median 5.4e-12, tokens above 0.01: 0
+  worst: [("' ≈'", '3.2e-04'), ("' ['", '2.5e-04'), ("' /'", '2.5e-04'), ("'4'", '2.5e-04'), ("' $'", '2.4e-04'), ("' non'", '2.2e-04')]
+  ordinary tokens that would keep more than 1% of the memory instead of wiping it: 295
+  a tape letter right after an ordinary token writes: max 8.90e-01, median 5.1e-03
+  patches/adder.safetensors: head 11, 110 tape symbols, 2.63M numbers, 10.6 MB, built in 32s; model restored: True
+
+1. install hanoi from its file
+  [hanoi] hanoi, 1-7 disks: 2112/2112 steps exact, smallest margin 35.2 logits
+  [hanoi] free-running, 6 disks: wrote 448 tokens, identical to the reference: True
+  [hanoi] english and code: mean KL 0.0026, max KL 0.81, top-1 agreement 0.9833
+  [hanoi] twelve other scripts: mean KL 0.0237, max KL 6.18, top-1 agreement 0.9658
+
+2. install rule 110 on top (a different head)
+  [hanoi + rule 110] hanoi, 1-7 disks: 2112/2112 steps exact, smallest margin 35.2 logits
+  [hanoi + rule 110] rule 110, 40 start patterns x 40 generations: 10400/10400 steps exact, smallest margin 45.1 logits
+  [hanoi + rule 110] rule 110 free-running, 30 generations: wrote 330 tokens, identical to the reference: True
+  [hanoi + rule 110] english and code: mean KL 0.0072, max KL 0.92, top-1 agreement 0.9728
+  [hanoi + rule 110] twelve other scripts: mean KL 0.0429, max KL 6.34, top-1 agreement 0.9394
+
+3. remove hanoi, keep rule 110
+  [rule 110 only] rule 110, 40 start patterns x 40 generations: 10400/10400 steps exact, smallest margin 45.1 logits
+  [rule 110 only] the hanoi tape is no longer continued: 119/192 steps match
+
+4. remove rule 110
+  every touched tensor is bit-identical to the original: True
+
+5. swap the adder into the second head
+  [adder] 464 sums (all 3-bit pairs, 400 random up to 10 bits): 3320/3320 steps exact, smallest margin 35.2 logits
+  [adder] free-running, 20 random 10-bit sums: 20/20 correct
+  [adder] english and code: mean KL 0.0050, max KL 0.87, top-1 agreement 0.9821
+  [adder] twelve other scripts: mean KL 0.0330, max KL 6.14, top-1 agreement 0.9537
+  removed; bit-identical to the original: True
+
+6. hanoi patch stored at half precision (rounded to bfloat16, as the published checkpoint is)
+  [hanoi, bf16-stored] hanoi, 1-5 disks: 446/640 steps exact, smallest margin 0.3 logits
+  removed; bit-identical to the original: True

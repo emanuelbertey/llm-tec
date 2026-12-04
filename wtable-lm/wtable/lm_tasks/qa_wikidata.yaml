@@ -1,0 +1,15 @@
+# BIG-bench qa_wikidata (also in DCLM CORE): fact-completion "The sport played by X is" -> " basketball".
+# Dev-only knowledge diagnostic: acc = greedy exact continuation, plus mean log-likelihood of the target.
+task: qa_wikidata
+dataset_path: tasksource/bigbench
+dataset_name: qa_wikidata
+output_type: loglikelihood
+training_split: train
+validation_split: validation
+doc_to_text: "{{inputs}}"
+doc_to_target: "{{' ' + targets[0]}}"
+target_delimiter: ""
+metric_list:
+  - {metric: acc, aggregation: mean, higher_is_better: true}
+  - {metric: perplexity, aggregation: perplexity, higher_is_better: false}
+metadata: {version: 1.0}
