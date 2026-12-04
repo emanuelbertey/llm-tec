@@ -37,6 +37,17 @@ python -m atencion_ssa_mla.metricas
 Muestra parámetros, caché por token, tokens vistos por consulta, % del
 contexto, bloques usados y ms de forward para los 4 tipos.
 
+## Test con Wikipedia
+
+```bash
+python -m atencion_ssa_mla.test_wiki
+```
+
+Descarga ~16 KB de Wikipedia (cachea `wiki_16kb.txt`), tokeniza con el
+bpe32k de HuggingFace del repo y mide sobre texto real: % de contexto
+atendido, Jaccard entre máscaras de las variantes, diferencia relativa
+de salida con las mismas proyecciones Q/K/V/O y velocidad.
+
 ## Correr los tests
 
 ```bash

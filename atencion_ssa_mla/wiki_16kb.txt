@@ -1,0 +1,110 @@
+El '''aprendizaje automático''' ('''AA'''; del inglés {{lang|en|machine learning}}, '''ML'''), también denominado '''aprendizaje de máquinas''', es una rama de la [[inteligencia artificial]] y un campo de las [[ciencias de la computación]] dedicado al estudio de algoritmos y modelos que mejoran su desempeño en determinadas tareas a partir de datos y experiencia. En lugar de establecer manualmente todas las reglas necesarias para resolver un problema, estos métodos permiten estimar patrones, relaciones o estrategias mediante un proceso de aprendizaje.<ref name="Mitchell">{{cita libro|apellidos=Mitchell|nombre=Tom M.|título=Machine Learning|editorial=McGraw-Hill|año=1997|isbn=9780070428072|idioma=en}}</ref><ref name="Russell">{{cita libro|apellidos=Russell|nombre=Stuart J.|apellidos2=Norvig|nombre2=Peter|título=Artificial Intelligence: A Modern Approach|edición=4.ª|editorial=Pearson|año=2021|isbn=9780134610993|idioma=en}}</ref>
+
+En una formulación clásica, un programa aprende a partir de la experiencia <math>E</math> respecto de una tarea <math>T</math> y una medida de rendimiento <math>P</math> si su rendimiento en <math>T</math>, medido mediante <math>P</math>, mejora con <math>E</math>.<ref name="Mitchell"/> Entre sus aplicaciones se encuentran la [[clasificación estadística|clasificación]], la [[regresión (estadística)|regresión]], la [[agrupamiento de datos|agrupación de datos]], la [[detección de anomalías]], el [[reconocimiento del habla]], la [[visión artificial]], los [[sistema de recomendación|sistemas de recomendación]] y el [[procesamiento de lenguaje natural]].
+
+En muchas ocasiones el campo de actuación del aprendizaje automático se solapa con el de la [[estadística inferencial]], ya que las dos disciplinas se basan en el [[análisis de datos]]. Sin embargo, el aprendizaje automático incorpora las preocupaciones de la [[complejidad computacional]] de los problemas. El aprendizaje automático también está estrechamente relacionado con el [[reconocimiento de patrones]].<ref name="Bishop">{{cita libro|apellidos=Bishop|nombre=Christopher M.|título=Pattern Recognition and Machine Learning|editorial=Springer|año=2006|isbn=9780387310732|idioma=en}}</ref> El aprendizaje automático no se limita a los métodos estadísticos: también comprende técnicas de optimización, representación del conocimiento y toma de decisiones secuenciales.
+
+[[Archivo:Supervised machine learning in a nutshell.svg|miniatura|upright=1.6|Esquema de un procedimiento de aprendizaje supervisado: se utilizan datos de entrenamiento para construir un modelo que posteriormente realiza predicciones sobre nuevas entradas.]]
+
+== Historia ==
+Los antecedentes del aprendizaje automático se encuentran en la [[estadística]], el [[reconocimiento de patrones]] y las primeras investigaciones sobre [[inteligencia artificial]]. Durante la década de 1950 se desarrollaron programas capaces de modificar su comportamiento a partir de la experiencia y modelos inspirados en el funcionamiento de las neuronas. En 1958, [[Frank Rosenblatt]] presentó el [[perceptrón]], un modelo temprano de aprendizaje neuronal.<ref name="Rosenblatt">{{cita publicación|apellidos=Rosenblatt|nombre=Frank|título=The perceptron: A probabilistic model for information storage and organization in the brain|publicación=Psychological Review|volumen=65|número=6|páginas=386-408|año=1958|doi=10.1037/h0042519|idioma=en}}</ref>
+
+La expresión inglesa ''machine learning'' se popularizó a partir de los trabajos de [[Arthur Samuel]], quien publicó en 1959 un estudio sobre un programa de [[damas]] que mejoraba su juego mediante la experiencia acumulada.<ref name="Samuel">{{cita publicación|apellidos=Samuel|nombre=Arthur L.|título=Some Studies in Machine Learning Using the Game of Checkers|publicación=IBM Journal of Research and Development|volumen=3|número=3|páginas=210-229|año=1959|doi=10.1147/rd.33.0210|idioma=en}}</ref>
+
+En las décadas siguientes avanzaron distintos enfoques, entre ellos los sistemas de aprendizaje de reglas, los [[árbol de decisión|árboles de decisión]], los modelos probabilísticos y las [[red neuronal artificial|redes neuronales artificiales]]. La difusión de la [[retropropagación]] durante la década de 1980 favoreció el entrenamiento de redes con capas intermedias; más adelante adquirieron importancia las [[máquina de vectores de soporte|máquinas de vectores de soporte]] y los métodos de combinación de modelos, como los [[bosque aleatorio|bosques aleatorios]].<ref name="Rumelhart">{{cita publicación|apellidos=Rumelhart|nombre=David E.|apellidos2=Hinton|nombre2=Geoffrey E.|apellidos3=Williams|nombre3=Ronald J.|título=Learning representations by back-propagating errors|publicación=Nature|volumen=323|páginas=533-536|año=1986|doi=10.1038/323533a0|idioma=en}}</ref><ref name="Breiman">{{cita publicación|apellidos=Breiman|nombre=Leo|título=Random Forests|publicación=Machine Learning|volumen=45|páginas=5-32|año=2001|doi=10.1023/A:1010933404324|idioma=en}}</ref>
+
+A partir de la década de 2010, la disponibilidad de conjuntos de datos extensos, los avances algorítmicos y el empleo de [[unidad de procesamiento gráfico|procesadores gráficos]] favorecieron la expansión del [[aprendizaje profundo]], particularmente en el reconocimiento de imágenes, voz y lenguaje.<ref name="Deep">{{cita publicación|apellidos=LeCun|nombre=Yann|apellidos2=Bengio|nombre2=Yoshua|apellidos3=Hinton|nombre3=Geoffrey|título=Deep learning|publicación=Nature|volumen=521|páginas=436-444|año=2015|doi=10.1038/nature14539|idioma=en}}</ref> En 2017 se presentó la arquitectura de [[transformador (modelo de aprendizaje automático)|transformadores]], basada en mecanismos de atención, que tuvo una influencia destacada en el desarrollo de modelos de lenguaje y otros sistemas generativos.<ref name="Transformer">{{cita publicación|apellidos=Vaswani|nombre=Ashish|apellidos2=Shazeer|nombre2=Noam|apellidos3=Parmar|nombre3=Niki|apellidos4=Uszkoreit|nombre4=Jakob|apellidos5=Jones|nombre5=Llion|apellidos6=Gomez|nombre6=Aidan N.|apellidos7=Kaiser|nombre7=Łukasz|apellidos8=Polosukhin|nombre8=Illia|título=Attention Is All You Need|publicación=Advances in Neural Information Processing Systems|volumen=30|año=2017|url=https://arxiv.org/abs/1706.03762|idioma=en}}</ref>
+
+== Fundamentos ==
+=== Datos, características y modelos ===
+El aprendizaje automático suele partir de un conjunto de observaciones o ejemplos. Cada observación puede describirse mediante un vector de '''características''' o variables de entrada <math>\mathbf{x}</math>. En el aprendizaje supervisado se dispone además de una salida objetivo <math>y</math>, que puede ser una categoría o un valor numérico.
+
+El resultado del entrenamiento es un '''modelo''', es decir, una representación matemática o computacional que permite relacionar las entradas con determinadas salidas, identificar estructuras en los datos o seleccionar acciones. En los modelos predictivos puede escribirse, de manera general:
+
+<math display="block">\hat{y}=f_{\boldsymbol{\theta}}(\mathbf{x})</math>
+
+donde <math>\boldsymbol{\theta}</math> representa los parámetros aprendidos a partir de los datos. En otros paradigmas, el modelo puede representar una distribución de probabilidad, una agrupación de observaciones, una representación interna de los datos o una política de actuación.<ref name="Bishop"/><ref name="Russell"/>
+
+El aprendizaje automático tiene como resultado un modelo para resolver una tarea dada. Entre los modelos se distinguen<ref name="Flach">{{cita libro|apellidos=Flach|nombre=Peter|título=Machine Learning: The Art and Science of Algorithms that Make Sense of Data|editorial=Cambridge University Press|año=2012|isbn=9781107422223|idioma=en}}</ref> los enfoques geométricos, probabilísticos y lógicos, aunque no constituyen categorías excluyentes.
+
+=== Ejemplo introductorio ===
+Un ejemplo de aprendizaje supervisado es un filtro de [[correo no deseado]]. Para entrenarlo se recopilan mensajes previamente etiquetados como deseados o no deseados. El algoritmo identifica relaciones entre ciertas características de los mensajes y las etiquetas conocidas, y ajusta un modelo para estimar la categoría de correos nuevos.
+
+A diferencia de una lista fija de reglas elaboradas manualmente, el filtro puede obtener parte de sus criterios a partir de las observaciones. Sin embargo, su funcionamiento depende de la calidad y representatividad de los ejemplos: si los mensajes cambian con el tiempo, el modelo puede necesitar una nueva evaluación o entrenamiento. Otros paradigmas persiguen objetivos distintos, como descubrir grupos sin etiquetas o aprender una estrategia mediante recompensas.<ref name="Mitchell"/><ref name="Russell"/>
+
+=== Entrenamiento e inferencia ===
+Durante el '''entrenamiento''', el algoritmo ajusta el modelo mediante datos y un criterio de aprendizaje. Por ejemplo, un clasificador puede modificar sus parámetros para reducir los errores cometidos sobre ejemplos cuya clase se conoce. Una vez entrenado, el modelo se utiliza durante la fase de '''inferencia''' para analizar entradas nuevas y generar predicciones u otras salidas.
+
+Esta distinción es importante: entrenar un modelo no equivale a ejecutar un conjunto fijo de instrucciones sobre nuevos datos. La calidad de un sistema depende tanto del procedimiento de aprendizaje como de la representatividad de las observaciones y de su comportamiento fuera del conjunto utilizado para entrenarlo.<ref name="Mitchell"/><ref name="GoogleGeneral">{{cita web|url=https://developers.google.com/machine-learning/crash-course/overfitting/overfitting|título=Overfitting|obra=Machine Learning Crash Course|editorial=Google for Developers|idioma=en|fechaacceso=3 de noviembre de 2026}}</ref>
+
+== Paradigmas de aprendizaje ==
+Los métodos de aprendizaje automático pueden clasificarse según la información disponible durante el entrenamiento y la forma en que se obtiene la señal de aprendizaje. Las categorías habituales no son necesariamente excluyentes y pueden combinarse dentro de un mismo sistema.<ref name="Russell"/><ref name="Flach"/>
+
+{| class="wikitable"
+! Paradigma
+! Información utilizada
+! Ejemplo de tarea
+|-
+| [[Aprendizaje supervisado|Supervisado]]
+| Ejemplos con entradas y salidas conocidas
+| Clasificar correos como deseados o no deseados
+|-
+| [[Aprendizaje no supervisado|No supervisado]]
+| Observaciones sin etiquetas objetivo
+| Encontrar grupos de clientes con comportamientos similares
+|-
+| Semisupervisado
+| Ejemplos etiquetados y no etiquetados
+| Clasificar imágenes con pocas etiquetas manuales
+|-
+| [[Aprendizaje autosupervisado|Autosupervisado]]
+| Señales de aprendizaje obtenidas de los propios datos
+| Predecir palabras ocultas en un texto
+|-
+| [[Aprendizaje por refuerzo|Por refuerzo]]
+| Acciones, estados y recompensas al interactuar con un entorno
+| Aprender una estrategia de control
+|}
+
+=== Aprendizaje supervisado ===
+{{AP|Aprendizaje supervisado}}
+El algoritmo produce una función que establece una correspondencia entre las entradas y las salidas deseadas del sistema. Un ejemplo de este tipo de algoritmo es el problema de [[Clasificación de documentos|clasificación]], donde el sistema de aprendizaje trata de etiquetar (clasificar) una serie de vectores utilizando una entre varias categorías (clases). La base de conocimiento del sistema está formada por ejemplos de etiquetados anteriores.
+
+Además de la clasificación, comprende problemas de [[regresión (estadística)|regresión]], en los que la salida es una magnitud continua, como una temperatura o una demanda eléctrica prevista. Este tipo de aprendizaje puede llegar a ser muy útil en problemas de investigación biológica, [[biología computacional]] y [[bioinformática]].
+
+[[Archivo:Linear regression.svg|miniatura|Ejemplo de [[regresión lineal]]: una recta aproxima la relación entre dos variables observadas.]]
+
+=== Aprendizaje no supervisado ===
+{{AP|Aprendizaje no supervisado}}
+Todo el proceso de modelado se lleva a cabo sobre un conjunto de ejemplos formado tan solo por entradas al sistema. No se tiene información sobre las categorías de esos ejemplos. En consecuencia, el objetivo puede ser descubrir regularidades, identificar grupos o construir representaciones más compactas, sin que necesariamente exista una etiqueta que deba predecirse.
+
+El [[agrupamiento de datos]] y ciertas técnicas de [[reducción de dimensionalidad]], como el [[análisis de componentes principales]], son ejemplos habituales de aprendizaje no supervisado.<ref name="Bishop"/>
+
+[[Archivo:Clusters.svg|miniatura|Ejemplo de grupos de observaciones en un espacio bidimensional, representativos de una tarea de agrupamiento de datos.]]
+
+=== Aprendizaje semisupervisado ===
+El aprendizaje semisupervisado combina observaciones etiquetadas y no etiquetadas para aprender una tarea predictiva. Es especialmente útil cuando obtener etiquetas fiables resulta costoso, aunque su eficacia depende de las relaciones entre ambos conjuntos de datos.<ref name="Flach"/>
+
+=== Aprendizaje autosupervisado ===
+{{AP|Aprendizaje autosupervisado}}
+El '''aprendizaje autosupervisado''' obtiene señales de entrenamiento a partir de los propios datos, sin exigir que cada ejemplo cuente con una etiqueta externa elaborada manualmente. Algunas estrategias consisten en ocultar partes de una entrada y entrenar el modelo para reconstruirlas, o en predecir relaciones entre diferentes representaciones de una misma observación.
+
+Este enfoque se utiliza en la adquisición de representaciones para imágenes, audio y texto. Puede combinarse después con aprendizaje supervisado para adaptar el modelo a tareas concretas y es importante en el preentrenamiento de diversos modelos de lenguaje.<ref name="Deep"/><ref name="Transformer"/>
+
+=== Aprendizaje por refuerzo ===
+{{AP|Aprendizaje por refuerzo}}
+En el aprendizaje por refuerzo, un [[agente inteligente (inteligencia artificial)|agente]] interactúa con un entorno, recibe información sobre su estado, selecciona acciones y obtiene recompensas como [[retroalimentación]] sobre sus consecuencias. Su objetivo es aprender una '''política''' que maximice una medida de recompensa acumulada, teniendo en cuenta que las consecuencias de una acción pueden manifestarse más adelante.<ref name="Sutton">{{cita libro|apellidos=Sutton|nombre=Richard S.|apellidos2=Barto|nombre2=Andrew G.|título=Reinforcement Learning: An Introduction|edición=2.ª|editorial=MIT Press|año=2018|url=http://incompleteideas.net/book/the-book-2nd.html|idioma=en}}</ref>
+
+Una parte importante de la teoría del aprendizaje por refuerzo utiliza [[proceso de decisión de Márkov|procesos de decisión de Markov]], las ecuaciones de Bellman y las funciones de valor. Entre sus familias se encuentran la [[programación dinámica]], los [[método de Montecarlo|métodos de Montecarlo]] y el [[aprendizaje por diferencias temporales]].<ref name="Sutton"/>
+
+[[Archivo:Reinforcement learning diagram.svg|miniatura|Esquema de aprendizaje por refuerzo: un agente realiza acciones sobre un entorno y recibe observaciones y recompensas.]]
+
+== Tareas, modelos y técnicas ==
+=== Clasificación y regresión ===
+La '''clasificación''' consiste en asignar una observación a una o varias categorías, mientras que la '''regresión''' busca estimar un valor numérico. Ambas son tareas características del aprendizaje supervisado, aunque una misma familia de modelos puede utilizarse para las dos.
+
+Los '''modelos geométricos''', construidos en el espacio de instancias, pueden tener una, dos o múltiples dimensiones. Si existe una '''frontera de decisión''' lineal entre las clases, se dice que los datos son linealmente separables. Un límite de decisión lineal se define como <math>\mathbf{w}\cdot\mathbf{x}=t</math>, donde <math>\mathbf{w}</math> es un vector perpendicular al límite de decisión, <math>\mathbf{x}</math> es un punto arbitrario situado en dicho límite y <math>t</math> es el umbral de decisión.<ref name="Flach"/>
+
+=== Árboles de decisión ===
+{{AP|Árbol de decisión}}
+Este tipo de aprendizaje usa un árbol de decisiones como mod
