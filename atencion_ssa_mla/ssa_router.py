@@ -12,6 +12,16 @@ todos los pares. Acá, con dos niveles jerárquicos:
 El router es una proyección de baja dimensión (``d_router``) separada de
 Q/K de atención: es el "ruteo aprendido" que distingue esto de MoBA, donde
 el puntaje de bloques usa las mismas Q/K de la atención.
+
+Cómo se entrena el router: el top-k es discreto y no da gradiente, así
+que la pérdida del LM sola no toca ``w_qr``/``w_kr``. Se agrega una
+pérdida auxiliar estilo MoE/MoBA (balanceo de carga):
+
+    aux = coef * n_bloques * sum(fraccion_elegida * importancia_media)
+
+donde ``importancia_media`` es el softmax de los puntajes del router
+(diferenciable). Entrenar con ``loss_lm + aux`` (coef 0.01 típico) sí
+actualiza el router. Queda en ``self.aux`` tras cada forward.
 """
 
 import torch
@@ -29,7 +39,7 @@ from .comun import (
 class AtencionSSARouter(nn.Module):
     def __init__(self, d_model=256, n_cabezas=8, tam_bloque=16,
                  bloques_por_cluster=4, top_clusters=2, top_bloques=4,
-                 ventana=16, globales=4, d_router=32):
+                 ventana=16, globales=4, d_router=32, coef_aux=0.01):
         super().__init__()
         assert d_model % n_cabezas == 0, "d_model debe dividir a n_cabezas"
         self.n_cabezas = n_cabezas
@@ -41,6 +51,8 @@ class AtencionSSARouter(nn.Module):
         self.ventana = ventana
         self.globales = globales
         self.d_router = d_router
+        self.coef_aux = coef_aux
+        self.aux = torch.zeros(())
         self.w_q = nn.Linear(d_model, d_model, bias=False)
         self.w_k = nn.Linear(d_model, d_model, bias=False)
         self.w_v = nn.Linear(d_model, d_model, bias=False)
@@ -92,6 +104,15 @@ class AtencionSSARouter(nn.Module):
         cluster_de_bloque = torch.arange(br.shape[1], device=x.device) // g
         perm_b = perm_b & sel_c[:, :, cluster_de_bloque]
         sel_b = topk_con_permitidos(punt_b, self.top_bloques, perm_b)
+
+        # Pérdida auxiliar del router (balanceo estilo MoE/MoBA): el
+        # top-k no es diferenciable, pero la importancia (softmax de los
+        # puntajes) sí, así que esto entrena w_qr/w_kr.
+        frac_elegida = sel_b.float().mean(dim=(0, 1))              # (nb,)
+        importancia = torch.softmax(punt_b, dim=-1).mean(dim=(0, 1))
+        self.aux = (self.coef_aux * frac_elegida.numel()
+                    * (frac_elegida * importancia).sum())
+        self.ultima_seleccion = sel_b.detach()
 
         m = mascara_desde_bloques(sel_b, s, Tall)             # (B, T, Tall)
         m = m | mascara_local_y_globales(

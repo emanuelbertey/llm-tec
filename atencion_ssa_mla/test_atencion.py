@@ -81,6 +81,26 @@ def test_ssa_mascara_ventana_y_globales():
 
 # --------------------------------------------------------- SSA router
 
+def test_router_aux_entrena_router():
+    """El top-k no da gradiente: la pérdida auxiliar sí entrena w_qr/w_kr."""
+    modelo = ModeloTest(tipo="ssa_router", vocab=128)
+    idx = torch.randint(0, 128, (2, 16))
+    logits, _ = modelo(idx)
+    aux = modelo.perdida_aux()
+    assert aux is not None and aux.requires_grad
+    (logits.float().pow(2).mean() + aux).backward()
+    attn = modelo.bloques[0].attn
+    assert attn.w_qr.weight.grad is not None
+    assert attn.w_kr.weight.grad is not None
+
+
+def test_solo_router_tiene_aux():
+    for tipo in ("ssa", "moba", "mla"):
+        modelo = ModeloTest(tipo=tipo, vocab=128)
+        modelo(torch.randint(0, 128, (1, 16)))
+        assert modelo.perdida_aux() is None, tipo
+
+
 def test_router_dispersion_y_limites():
     attn = AtencionSSARouter(256, 8, ventana=8, globales=2)
     x = torch.randn(1, 64, 256)

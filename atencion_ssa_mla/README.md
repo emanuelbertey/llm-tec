@@ -13,6 +13,30 @@ para testearlas (`ModeloTest`, **4 capas**, **dim 256**, 8 cabezas):
 Las tres dispersas comparten helpers en `comun.py` y todas soportan
 caché incremental `(k, v[, ...])`.
 
+## Entrenar el router de `ssa_router`
+
+El top-k es discreto: la pérdida del LM **no** da gradiente a `w_qr`/`w_kr`.
+La atención calcula una pérdida auxiliar de balanceo (estilo MoE/MoBA) en
+`attn.aux`; se entrena con:
+
+```python
+loss = loss_lm + modelo.perdida_aux()
+loss.backward()
+```
+
+LR sugerido: grupo AdamW propio para el router, `lr` 6e-4 a 1e-3, weight
+decay 0.01 y `coef_aux` 0.01 (0.005–0.05). Sin la auxiliar el router se
+queda en la inicialización.
+
+## Métricas
+
+```bash
+python -m atencion_ssa_mla.metricas
+```
+
+Muestra parámetros, caché por token, tokens vistos por consulta, % del
+contexto, bloques usados y ms de forward para los 4 tipos.
+
 ## Correr los tests
 
 ```bash

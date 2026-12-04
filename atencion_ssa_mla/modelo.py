@@ -82,3 +82,15 @@ class ModeloTest(nn.Module):
             x, c = bloque(x, entrada)
             nuevos.append(c)
         return self.cabeza(self.norm_final(x)), nuevos
+
+    def perdida_aux(self):
+        """Suma de las pérdidas auxiliares de router (None si no hay).
+
+        Entrenar con ``loss_lm + modelo.perdida_aux()``: es lo que da
+        gradiente a las proyecciones del router (el top-k no lo hace).
+        """
+        aux = [b.attn.aux for b in self.bloques
+               if isinstance(getattr(b.attn, "aux", None), torch.Tensor)]
+        if not aux:
+            return None
+        return sum(aux)
