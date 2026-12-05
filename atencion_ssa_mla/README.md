@@ -28,6 +28,17 @@ LR sugerido: grupo AdamW propio para el router, `lr` 6e-4 a 1e-3, weight
 decay 0.01 y `coef_aux` 0.01 (0.005–0.05). Sin la auxiliar el router se
 queda en la inicialización.
 
+La auxiliar tiene dos partes: balanceo (`aux_balanceo`, reparte el uso de
+bloques) y **destilación de importancia** (`aux_importancia`): el router
+aprende a imitar `q·media(K)` de la atención, que sí entrena el LM. Esa
+segunda señal es la que mejora la precisión del ruteo.
+
+Variantes (comparadas con `python -m atencion_ssa_mla.probar_router`):
+
+- `peso_suave=True`: straight-through; la atención pesa los bloques
+  elegidos con pesos diferenciables, así el LM entrena al router.
+- `router_compartido=True`: router con las Q/K de la atención (MoBA).
+
 ## Métricas
 
 ```bash

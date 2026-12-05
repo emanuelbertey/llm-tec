@@ -169,6 +169,11 @@ def medir(tokens, vocab):
 
     precision = {}
     masa = {}
+    acierto = {}
+    sb = 16
+    nb = T // sb
+    masa_b = pesos.reshape(pesos.shape[0], T, nb, sb).sum(-1)
+    top_b = masa_b.argmax(-1)                          # (H, T)
     for tipo, mask in mascaras.items():
         h = mask.shape[0]
         m = mask.expand(pesos.shape[0], -1, -1) if h == 1 else mask
@@ -178,6 +183,9 @@ def medir(tokens, vocab):
         precision[tipo] = float(
             ((m & topn).sum(-1).float() / n.clamp(min=1)).mean())
         masa[tipo] = float((p * m).sum(-1).mean().detach())
+        mb = m.reshape(m.shape[0], T, nb, sb).any(-1)
+        acierto[tipo] = float(
+            mb.gather(-1, top_b[: m.shape[0], :, None]).float().mean())
 
     return {
         "filas": filas,
@@ -194,6 +202,7 @@ def medir(tokens, vocab):
         },
         "precision": precision,
         "masa": masa,
+        "acierto": acierto,
     }
 
 
@@ -225,8 +234,15 @@ def _eval_router(modelo, idx):
         topn = rango < n[None, :, None]
         prec = float(((m[None] & topn).sum(-1).float()
                       / n.clamp(min=1)[None]).mean())
+        # Acierto: ¿eligió el bloque con más masa de atención?
+        sb = 16
+        nb = T // sb
+        masa_b = pesos.reshape(H, T, nb, sb).sum(-1)
+        top_b = masa_b.argmax(-1)                      # (H, T)
+        mb = m.reshape(1, T, nb, sb).expand(H, T, nb, sb).any(-1)
+        acierto = float(mb.gather(-1, top_b[..., None]).float().mean())
     modelo.train()
-    return pct, prec
+    return pct, prec, acierto
 
 
 def entrenar_router_rapido(tokens, vocab, pasos=100, T=256, B=2, cada=10):
@@ -248,9 +264,10 @@ def entrenar_router_rapido(tokens, vocab, pasos=100, T=256, B=2, cada=10):
     t0 = time.perf_counter()
     for paso in range(pasos + 1):
         if paso % cada == 0:
-            pct, prec = _eval_router(modelo, idx_eval)
+            pct, prec, acierto = _eval_router(modelo, idx_eval)
             historia.append({
                 "paso": paso, "pct": pct, "precision": prec,
+                "acierto": acierto,
                 "lm": historia[-1]["lm"] if historia else None,
                 "aux": historia[-1]["aux"] if historia else None,
             })
@@ -268,8 +285,8 @@ def entrenar_router_rapido(tokens, vocab, pasos=100, T=256, B=2, cada=10):
             grad_router = float(torch.stack(
                 [p.grad.norm() for p in router_params]).norm())
         opt.step()
-        historia[-1]["lm"] = float(lm)
-        historia[-1]["aux"] = float(aux)
+        historia[-1]["lm"] = float(lm.detach())
+        historia[-1]["aux"] = float(aux.detach())
     seg = time.perf_counter() - t0
     return {
         "pasos": pasos, "seg_total": seg, "seg_paso": seg / pasos,
@@ -298,7 +315,7 @@ def main():
     print("\nPrecisión del ruteo y masa de atención capturada:")
     for tipo in r["precision"]:
         print(f"  {tipo:12s} precisión={r['precision'][tipo]:.3f}  "
-              f"masa={r['masa'][tipo]:.3f}")
+              f"masa={r['masa'][tipo]:.3f}  acierto={r['acierto'][tipo]:.3f}")
     print("\nDiferencia relativa de salida (mismas Q/K/V/O):")
     for k, v in r["dif_salida"].items():
         print(f"  {k:14s} {v:.3f}")
@@ -307,12 +324,12 @@ def main():
     print(f"\nRouter: {e['pasos']} pasos en {e['seg_total']:.2f}s "
           f"({1000 * e['seg_paso']:.0f} ms/paso) | "
           f"|grad router| paso0 = {e['grad_router_paso0']:.4f}")
-    print(" paso |    lm  |   aux  | % contexto | precisión")
+    print(" paso |    lm  |   aux  | % contexto | precisión | acierto")
     for h in e["historia"]:
         lm = "-" if h["lm"] is None else f"{h['lm']:.3f}"
         aux = "-" if h["aux"] is None else f"{h['aux']:.4f}"
         print(f" {h['paso']:4d} | {lm:>6s} | {aux:>6s} | "
-              f"{h['pct']:9.1f}% | {h['precision']:.3f}")
+              f"{h['pct']:9.1f}% | {h['precision']:9.3f} | {h['acierto']:.3f}")
 
 
 if __name__ == "__main__":

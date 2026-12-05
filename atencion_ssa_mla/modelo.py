@@ -17,16 +17,17 @@ class Bloque(nn.Module):
     """Pre-norm: atención (uno de los 4 tipos) + MLP."""
 
     def __init__(self, tipo="mla", d_model=D_MODEL_TEST, n_cabezas=8,
-                 ventana=64, globales=4):
+                 ventana=64, globales=4, attn_kwargs=None):
         super().__init__()
         self.norm1 = nn.LayerNorm(d_model)
+        kw = attn_kwargs or {}
         if tipo == "ssa":
             self.attn = AtencionSSA(
                 d_model, n_cabezas, ventana=ventana, globales=globales
             )
         elif tipo == "ssa_router":
             self.attn = AtencionSSARouter(
-                d_model, n_cabezas, ventana=ventana, globales=globales
+                d_model, n_cabezas, ventana=ventana, globales=globales, **kw
             )
         elif tipo == "moba":
             self.attn = AtencionMoBA(
@@ -53,7 +54,8 @@ class ModeloTest(nn.Module):
     """Transformer mínimo: 4 capas y dim 256 por defecto."""
 
     def __init__(self, tipo="mla", vocab=128, n_capas=N_CAPAS_TEST,
-                 d_model=D_MODEL_TEST, n_cabezas=8, max_pos=512):
+                 d_model=D_MODEL_TEST, n_cabezas=8, max_pos=512,
+                 attn_kwargs=None):
         super().__init__()
         self.tipo = tipo
         self.n_capas = n_capas
@@ -61,7 +63,8 @@ class ModeloTest(nn.Module):
         self.embed = nn.Embedding(vocab, d_model)
         self.pos = nn.Embedding(max_pos, d_model)
         self.bloques = nn.ModuleList(
-            [Bloque(tipo, d_model, n_cabezas) for _ in range(n_capas)]
+            [Bloque(tipo, d_model, n_cabezas, attn_kwargs=attn_kwargs)
+             for _ in range(n_capas)]
         )
         self.norm_final = nn.LayerNorm(d_model)
         self.cabeza = nn.Linear(d_model, vocab, bias=False)
